@@ -441,3 +441,71 @@ body:has(.story) .skip:focus {
     scroll-padding-top:7rem
   }
 }
+
+/* Desktop blog typography: exactly 80% of the normal font sizes.
+   Keep the content column, images, and mobile layout at their existing sizes. */
+@media(min-width:681px) {
+  body:has(.story, #blog) {
+    font-size:.8rem
+  }
+
+  body:has(.story, #blog) .page-label {
+    font-size:1.4rem
+  }
+
+  body:has(.story, #blog) nav a {
+    font-size:.768rem
+  }
+
+  body:has(.story, #blog) .secondary {
+    font-size:.736rem
+  }
+
+  body:has(.story, #blog) footer {
+    font-size:.72rem
+  }
+
+  .story .prose {
+    font-size:.8rem
+  }
+
+  .story h1 {
+    font-size:clamp(1.4rem,2vw,1.8rem)
+  }
+
+  .story .prose h2 {
+    font-size:clamp(1.12rem,1.52vw,1.3rem)
+  }
+
+  .story .prose h3 {
+    font-size:clamp(.96rem,1.2vw,1.1rem)
+  }
+
+  .story .prose h4 {
+    font-size:clamp(.88rem,1.08vw,.95rem)
+  }
+
+  .story .prose :is(h5,h6) {
+    font-size:.85rem
+  }
+
+  .story figcaption {
+    font-size:.72rem
+  }
+
+  body:has(#blog) h2.essay-title {
+    font-size:clamp(1.24rem,2.24vw,1.72rem)
+  }
+
+  body:has(#blog) .post-preview p {
+    font-size:clamp(.84rem,1.04vw,.896rem)
+  }
+
+  body:has(#blog) .post-preview .read {
+    font-size:.768rem
+  }
+
+  body:has(#blog) .post-preview .date {
+    font-size:.72rem
+  }
+}
