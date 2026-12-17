@@ -537,7 +537,7 @@ In other words, instantaneous information captures precisely those continuous di
 
 ## 3 Examples
 
-This section contains a few interesting examples. However, I invite you to test the definition against other examples that occur naturally!
+A wise man once told me: with great abstraction comes great responsibility. For that reason, I tested the definitions against a host of examples that I consider instructive, and collected some where I find the results particularly pleasing (selection bias alarm). You can find them in this section. I invite you to test the definition against other examples that occur naturally and let me know in the comments what happens!
 
 ### 3.1 A booby trap
 
