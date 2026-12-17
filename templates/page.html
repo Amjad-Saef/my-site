@@ -25,7 +25,6 @@ $endif$
 <main id="content" tabindex="-1" class="shell$if(home)$$else$ inner$endif$">
 $if(story)$
 <aside class="article-toc" aria-label="Article contents" hidden>
-  <div class="toc-title" aria-hidden="true">Contents</div>
   <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="article-toc-links">Contents</button>
   <nav class="toc-links" id="article-toc-links" aria-label="Table of contents">
     <ul class="toc-list toc-sections"></ul>
@@ -90,6 +89,7 @@ $body$
     function setOpen(open) {
       toc.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", String(open));
+      if (open) requestAnimationFrame(revealActive);
     }
     toggle.addEventListener("click", () => setOpen(!toc.classList.contains("is-open")));
     nav.addEventListener("click", event => {
@@ -117,13 +117,15 @@ $body$
       const link = links[current];
       link.setAttribute("aria-current", "location");
 
-      // Keep the active item visible within a long contents list, not by scrolling the page.
-      if (wide.matches && sections[current] !== discussion) {
-        const panel = list.getBoundingClientRect();
-        const bounds = link.getBoundingClientRect();
-        if (bounds.top < panel.top) list.scrollTop += bounds.top - panel.top - 8;
-        else if (bounds.bottom > panel.bottom) list.scrollTop += bounds.bottom - panel.bottom + 8;
-      }
+      revealActive();
+    }
+    // Keep the highlighted item visible when the contents open or the page scrolls.
+    function revealActive() {
+      if (!wide.matches || active < 0 || !toc.classList.contains("is-open") || sections[active] === discussion) return;
+      const panel = list.getBoundingClientRect();
+      const bounds = links[active].getBoundingClientRect();
+      if (bounds.top < panel.top) list.scrollTop += bounds.top - panel.top - 8;
+      else if (bounds.bottom > panel.bottom) list.scrollTop += bounds.bottom - panel.bottom + 8;
     }
     function schedule() {
       if (!scheduled) {
@@ -136,6 +138,11 @@ $body$
     window.addEventListener("hashchange", schedule);
     window.addEventListener("load", schedule, { once: true });
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(schedule).observe(story);
+    wide.addEventListener("change", event => {
+      setOpen(event.matches);
+      schedule();
+    });
+    setOpen(wide.matches);
     schedule();
   })();
 </script>
