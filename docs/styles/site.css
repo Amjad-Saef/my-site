@@ -595,7 +595,7 @@ body:has(.story) .skip:focus {
   overflow:auto;
   overscroll-behavior:contain;
   max-height:55vh;
-  scrollbar-width:thin;
+  scrollbar-width:none;
   padding:.4rem 0
 }
 
@@ -684,11 +684,11 @@ body:has(.story) .skip:focus {
     top:6.4rem;
     align-self:start;
     justify-self:end;
-    width:100%;
-    max-width:15rem;
+    width:calc(100% + 1rem);
+    max-width:16rem;
     max-height:calc(100dvh - 14rem);
     margin:0;
-    padding-right:1.15rem;
+    padding-right:2.75rem;
     display:flex;
     flex-direction:column;
     min-height:0
@@ -703,7 +703,8 @@ body:has(.story) .skip:focus {
     display:none
   }
 
-  .article-toc .toc-links {
+  .article-toc .toc-links,
+  .article-toc.is-open .toc-links {
     display:flex;
     flex-direction:column;
     padding:0;
@@ -717,7 +718,7 @@ body:has(.story) .skip:focus {
     flex:1 1 auto;
     overflow-y:auto;
     overscroll-behavior:contain;
-    scrollbar-width:thin
+    scrollbar-width:none
   }
 
   .article-toc .toc-discussion {
@@ -735,4 +736,10 @@ body:has(.story) .skip:focus {
 /* Reserve the initial discussion space while the external widget lazy-loads. */
 #hakanai-connect {
   min-height:14rem
+}
+
+/* Keep overflow accessible without a visible scrollbar. */
+.article-toc .toc-links::-webkit-scrollbar,
+.article-toc .toc-sections::-webkit-scrollbar {
+  display:none
 }
