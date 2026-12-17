@@ -24,6 +24,13 @@ $endif$
 </nav></div></header>
 <main id="content" tabindex="-1" class="shell$if(home)$$else$ inner$endif$">
 $if(story)$
+<aside class="article-toc" aria-label="Article contents" hidden>
+  <div class="toc-title" aria-hidden="true">Contents</div>
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="article-toc-links">Contents</button>
+  <nav class="toc-links" id="article-toc-links" aria-label="Table of contents">
+    <ul class="toc-list"></ul>
+  </nav>
+</aside>
 <article class="story">
 <a class="secondary" href="../blog.html?v=$site-version$">All posts</a>
 <h1>$title$</h1>
@@ -31,7 +38,7 @@ $if(date)$<p class="secondary">$date$</p>$endif$
 <div class="prose">
 $body$
 </div>
-<section class="post-comments" aria-label="Comments">
+<section id="discussion" class="post-comments" aria-label="Discussion">
   <div id="hakanai-connect"></div>
   <noscript>Enable JavaScript to read or leave comments.</noscript>
   <script>
@@ -50,6 +57,84 @@ $body$
   </script>
 </section>
 </article>
+<script>
+  (() => {
+    const toc = document.querySelector(".article-toc");
+    const story = document.querySelector(".story");
+    const list = toc.querySelector(".toc-list");
+    const nav = toc.querySelector(".toc-links");
+    const toggle = toc.querySelector(".toc-toggle");
+    const header = document.querySelector(".top");
+    const wide = window.matchMedia("(min-width:960px)");
+    const sections = Array.from(story.querySelectorAll(".prose :is(h2,h3,h4,h5,h6)[id]"));
+    const discussion = document.getElementById("discussion");
+    if (discussion) sections.push(discussion);
+    if (!sections.length) return;
+
+    const links = sections.map(section => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      const level = section === discussion ? 2 : Number(section.tagName.slice(1));
+      item.dataset.level = String(level);
+      link.href = "#" + encodeURIComponent(section.id);
+      link.textContent = section === discussion ? "Discussion" : section.textContent.trim().replace(/\s+/g, " ");
+      item.appendChild(link);
+      list.appendChild(item);
+      return link;
+    });
+    toc.hidden = false;
+
+    function setOpen(open) {
+      toc.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    }
+    toggle.addEventListener("click", () => setOpen(!toc.classList.contains("is-open")));
+    nav.addEventListener("click", event => {
+      if (event.target.closest("a") && !wide.matches) setOpen(false);
+    });
+
+    let active = -1;
+    let scheduled = false;
+    function update() {
+      scheduled = false;
+      const cutoff = (header ? header.getBoundingClientRect().bottom : 0) + 48;
+      let current = 0;
+      for (let i = 0; i < sections.length; i++) {
+        if (sections[i].getBoundingClientRect().top <= cutoff) current = i;
+        else break;
+      }
+      // The final section may be too short to reach the sticky-header threshold.
+      if (discussion && Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 8) {
+        current = sections.length - 1;
+      }
+      if (current === active) return;
+      if (active >= 0) links[active].removeAttribute("aria-current");
+      active = current;
+      const link = links[current];
+      link.setAttribute("aria-current", "location");
+
+      // Keep the active item visible within a long contents list, not by scrolling the page.
+      if (wide.matches) {
+        const panel = nav.getBoundingClientRect();
+        const bounds = link.getBoundingClientRect();
+        if (bounds.top < panel.top) nav.scrollTop += bounds.top - panel.top - 8;
+        else if (bounds.bottom > panel.bottom) nav.scrollTop += bounds.bottom - panel.bottom + 8;
+      }
+    }
+    function schedule() {
+      if (!scheduled) {
+        scheduled = true;
+        requestAnimationFrame(update);
+      }
+    }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    window.addEventListener("hashchange", schedule);
+    window.addEventListener("load", schedule, { once: true });
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(schedule).observe(story);
+    schedule();
+  })();
+</script>
 $else$
 $body$
 $endif$
