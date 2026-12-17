@@ -515,3 +515,23 @@ body:has(.story) .skip:focus {
     font-size:.72rem
   }
 }
+
+/* Keep the discussion within the article's reading column. */
+.post-comments {
+  margin-top:3rem;
+  padding-top:1.75rem;
+  border-top:1px solid var(--rule)
+}
+
+#hakanai-connect {
+  --hkc-accent:var(--accent);
+  --hkc-accent-text:#fff;
+  --hkc-text:var(--ink);
+  --hkc-muted:var(--muted);
+  --hkc-faint:var(--muted);
+  --hkc-border:var(--rule);
+  --hkc-surface:var(--paper);
+  --hkc-bg:transparent;
+  --hkc-radius:4px;
+  --hkc-font:var(--sans)
+}

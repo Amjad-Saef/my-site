@@ -30,10 +30,26 @@ $if(story)$
 $if(date)$<p class="secondary">$date$</p>$endif$
 <div class="prose">
 $body$
-</div></article>
-$if(disfora-enabled)$
-<div data-disfora-comments></div><script src="https://disfora.com/public/disfora.js" async></script>
-$endif$
+</div>
+<section class="post-comments" aria-label="Comments">
+  <div id="hakanai-connect"></div>
+  <noscript>Enable JavaScript to read or leave comments.</noscript>
+  <script>
+    (() => {
+      const widget = document.createElement("script");
+      widget.async = true;
+      widget.src = "https://connect.hakanai.io/embed.js";
+      widget.dataset.key = "7604cb3c-c055-40b8-aa87-ee15ec643759";
+      // Keep each thread stable across cache-busting revisions and anchor links.
+      widget.dataset.pageId = location.pathname.split("/").pop().replace(".html", "");
+      widget.dataset.url = location.origin + location.pathname;
+      widget.dataset.theme = "light";
+      widget.dataset.locale = "en";
+      document.head.appendChild(widget);
+    })();
+  </script>
+</section>
+</article>
 $else$
 $body$
 $endif$

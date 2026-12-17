@@ -12,6 +12,8 @@ For a new essay, copy the existing essay to a new filename in the drafts folder.
 
 ## Comments
 
-The essay template includes a Disfora widget controlled by `disfora-enabled`. To enable it, register the site's domain with Disfora, configure Turnstile in its dashboard, enable guest comments, and select **Approve comments before they're public** for all readers. Set `disfora-enabled: true` in the essay front matter (or in `posts/_metadata.yml` for all essays), render, and check a guest submission followed by moderator approval. Turnstile secrets belong in the provider dashboard.
+All published essays use Hakanai Connect. The public site key is configured in the article template, and each discussion is identified by the post's filename (without the HTML extension), independently of query strings or anchor links. Keep existing post filenames stable to retain their discussions. The comment widget loads only on essays, not on the home or blog listing pages.
 
-[Disfora installation](https://disfora.com/docs) · [Guest commenting and approval](https://admin.disfora.com/docs/guest-comments)
+In the [Hakanai dashboard](https://connect.hakanai.io/), set the allowed domain to `amjad-saef.github.io` and choose **Moderate everything** under site settings so guest comments wait for your approval. The service supplies spam protection and sends moderation notifications by email; you can also manage comments in its dashboard. Guest commenters need no account. The public embed key is not a private API token.
+
+[Installation](https://connect.hakanai.io/docs/getting-started/installation) · [Moderation](https://connect.hakanai.io/docs/features/moderation) · [Spam protection](https://connect.hakanai.io/docs/features/spam-protection)
