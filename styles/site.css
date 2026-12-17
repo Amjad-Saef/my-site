@@ -467,7 +467,8 @@ body:has(.story) .skip:focus {
 
   /* Match the 80% font scale to the reading column to preserve line lengths. */
   .story {
-    width:min(calc(80% - 2.4rem),52rem)
+    width:80%;
+    margin-inline:auto
   }
 
   .story .prose {
