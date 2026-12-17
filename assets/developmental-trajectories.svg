@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="title desc">
+  <title id="title">Divergence and developmental canalisation</title>
+  <desc id="desc">Two schematic panels. On the left, five trajectories diverge from a common initial state. On the right, five trajectories converge toward a common organised form. Time increases from left to right in each panel.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#373b40"/></marker>
+    <marker id="green-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#46704f"/></marker>
+  </defs>
+  <rect width="900" height="340" fill="white"/>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#24272b" text-anchor="middle">
+    <text x="225" y="36" font-size="22">Divergent physical evolution</text>
+    <text x="675" y="36" font-size="22">Biological development</text>
+    <text x="225" y="326" font-size="16" font-style="italic">Time</text>
+    <text x="675" y="326" font-size="16" font-style="italic">Time</text>
+  </g>
+  <path d="M450 57V274" stroke="#d7d9d8" stroke-width="1"/>
+  <g fill="none" stroke="#373b40" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)">
+    <path d="M65 165 C200 165 235 74 379 74"/>
+    <path d="M65 165 C200 165 235 119 379 119"/>
+    <path d="M65 165 H379"/>
+    <path d="M65 165 C200 165 235 211 379 211"/>
+    <path d="M65 165 C200 165 235 256 379 256"/>
+  </g>
+  <g fill="#373b40">
+    <circle cx="65" cy="165" r="5"/>
+    <circle cx="391" cy="74" r="4.7"/><circle cx="391" cy="119" r="4.7"/><circle cx="391" cy="165" r="4.7"/><circle cx="391" cy="211" r="4.7"/><circle cx="391" cy="256" r="4.7"/>
+  </g>
+  <g fill="none" stroke="#46704f" stroke-width="1.7" stroke-linecap="round" marker-end="url(#green-arrow)">
+    <path d="M509 74 C650 74 698 151 816 157"/>
+    <path d="M509 119 C650 119 698 155 815 161"/>
+    <path d="M509 165 H815"/>
+    <path d="M509 211 C650 211 698 175 815 169"/>
+    <path d="M509 256 C650 256 698 179 816 173"/>
+  </g>
+  <g fill="#46704f">
+    <circle cx="509" cy="74" r="4.7"/><circle cx="509" cy="119" r="4.7"/><circle cx="509" cy="165" r="4.7"/><circle cx="509" cy="211" r="4.7"/><circle cx="509" cy="256" r="4.7"/>
+    <circle cx="835" cy="165" r="12"/>
+  </g>
+  <g fill="none" stroke="#373b40" stroke-width="1.1" marker-end="url(#arrow)"><path d="M65 300H391"/><path d="M509 300H835"/></g>
+</svg>

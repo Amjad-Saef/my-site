@@ -8,8 +8,14 @@ local function list_posts(div)
       local source = file:read("*a")
       file:close()
       local post = pandoc.read(source, "markdown+yaml_metadata_block")
-      local opening = post.blocks[1]
-      assert(opening and opening.t == "Para", name .. " must start with a paragraph")
+      local opening
+      for _, block in ipairs(post.blocks) do
+        if block.t == "Para" then
+          opening = block
+          break
+        end
+      end
+      assert(opening, name .. " must contain a paragraph")
       table.insert(posts, {
         name = name, title = assert(post.meta.title), opening = opening,
         date = post.meta.date and pandoc.utils.stringify(post.meta.date) or ""

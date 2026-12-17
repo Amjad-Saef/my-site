@@ -1,0 +1,728 @@
+---
+title: What makes an intelligence?
+story: true
+blog: true
+prefix: ../
+---
+
+## 1. What unites biological intelligence and machine intelligence?
+
+The scientific and technological rollercoaster of the last year forced me (and many others) to abandon some longheld beliefs. I watched with a mix of awe, shock and amusement as LLMs bulldozed longstanding mathematical conjectures, showing that the capabilities far overreached any kind of the ceiling that I had expected.
+
+From all I know, only at the start of this year, public models started reliably correcting false pushbacks against their statements. And I know first hand that GPT 5.6 Sol still spat out a non-negligible amount of unqualified statements when it came to research level mathematics. With Astra, this has been all but eliminated.
+
+In a sense, we could witness live – though with a delay to the frontier – how an advanced intelligence was built from something closer to the "stochastic parrot" trope. And it led me to reflect: Is there something that distinguishes this intelligence from ours? *What makes an intelligence artificial?*
+
+The writing of this essay didn't quite go as planned, though. That latter question should originally have been the title of this post. Not surprisingly for anyone who I talked to about this, I got caught up in a more fundamental question: *What makes an intelligence*?
+
+### 1.1 What do a neuron and a thermometer have in common?
+
+In the first part of this post, I will (mostly philosophically) investigate whether the following systems exhibit some more-or-less rudimentary notion of intelligence:
+
+::: {style="text-align: center;"}
+cells, viruses, ants, perceptrons, ant states, thermometers, transistors, neurons, ...
+:::
+
+These stand in contrast to things that I don't consider even somewhat "intelligent":
+
+::: {style="text-align: center;"}
+a rock, a swimming pool, a coffee mug, a ball rolling down a hill, diffusing potassium ions, ...
+:::
+
+There are, of course, examples that I am decidedly undecided about:
+
+::: {style="text-align: center;"}
+a language, a culture, an ideology, a nation state, ...
+:::
+
+It should be evident from this that I do not consider **consciousness** a prerequisite for intelligence whatsoever. Neither do I find the following notions relevant, right now:
+
+::: {style="text-align: center;"}
+autonomy, memory, whatever notion of rationality, ...
+:::
+
+So I will first ask: *What do a neuron and a thermometer have in common*? I can already spoiler you – I do think there is a qualitative differences between a thermometer and a neuron; be it biological and artifical. But I don't think the difference is very large.\
+
+![My current journey. Source: some comment on twitter](../assets/everything-computer.webp){fig-align="center" width="50%"}
+
+### 1.2 Doubts, doubts
+
+Not too long ago, I myself would have denied attributing any form of intelligence to a measuring device. It does not really *adapt* to information of its environment in the same way that an animal does – or even a cell. Its behaviour is designed to reproduce properties of the environment in a way that is understandable to an observer; its expressivity depends entirely on the understanding of the observer.
+
+My problem is that I felt similarly about different machine learning architectures. Sure, a neural net captures statistical relations in language, but its just a mirror image. The speakers of a language carry the semantics that this network captures. It's just a word game, the words bear no meaning to this computer program. It doesn't *understand* the way we do.
+
+The common thread of both arguments is that machines are designed to adapt to the environmental relationships perceived by something external to them. In contrast, a motile cell senses a biochemical gradient irrespective of any observer. At first glance, there seems to be something intrinsic about the way in which a cell interacts with its environment, and something extrinsic about the way a machine does.
+
+As capabilities of LLMs progress, I find it difficult to argue that this excludes intelligent behaviour.
+
+### 1.3 Intelligent adaptation?
+
+I want to first start with a criterion that, in my opinion, does not determine intelligence.
+
+**Claim 1:** Reactions to some selected properties of the environment cannot alone determine intelligence.
+
+For the sake of the argument, consider again the thermometer. Regardless of whether anyone is there to interpret its readout, its internal organisation changes in a manner that systematically distinguishes different environmental circumstances. And the same can be said about a cell: the presence of a chemical gradients induces certain reorganisations of its biochemical constitution. So, maybe, exactly this mirroring of environmental properties is key – similar to the idea that [every good regulator of a system must be a model of that system](https://www.tandfonline.com/doi/abs/10.1080/00207727008920220)?
+
+This alone cannot be what distinguishes an actively adapting or intelligent system. Any physical system is affected by its environment in more or less structured ways, which reflect properties of the larger system. Just because a rock expands when heated, I do not consider the rock intelligent by itself. Can we maybe find another criterion that distinguishes the intelligence(s) of biological life, e.g. [phylogenetic & ontogenetic intelligence](https://doi.org/10.7551/mitpress/11810.003.0015)?
+
+### 1.4 Life has a purpose
+
+You heard it from me first. Jokes aside, I now aim to differentiate biological life from inanimate matter. This will serve as a foundation for the conception of intelligence discussed in this post.
+
+**Claim 2:** There is a kind of direction that life strives towards, a *teleology*.
+
+Biological organisms remarkably manage to exploit symmetries of physical systems which allow for repeated generation of complex spatiotemporal structures. This, in some sense, defies intuition. Depending on the evolution of the environment, inanimate objects end up in a variety of shapes, so over time there is a differentiation of outcomes. Living matter, on the other hand, ends up in a similar organisation despite the variety of starting points.
+
+![](../assets/developmental-trajectories.svg){#fig-canalisation width="100%"}
+
+\
+In the [*Critique of Judgement*](https://www.gutenberg.org/files/48433/48433-h/48433-h.htm), Immanuel Kant pinpoints this tension in the **Antinomy of Teleological Judgment** (§70). He identifies two conflicting principles:
+
+- **Mechanism:** All natural phenomena must be investigated according to mechanical laws of causation.
+
+- **Teleology:** Biological phenomena cannot be adequately understood through mechanical laws alone.
+
+He distinguishes biological life from inanimate matter, which is purely intelligible by the laws of nature, through its purposiveness – also called *teleology*. As he puts it:
+
+::: {style="text-align: center;"}
+*Ein organisiertes Produkt der Natur ist das, in welchem alles Zweck und wechselseitig auch Mittel ist. Nichts in ihm ist umsonst, zwecklos, oder einem blinden Naturmechanism zuzuschreiben.*
+
+— Kant, *Critique of Judgement*, §66
+:::
+
+So, in his view, "an organised product of nature is one in which everything is an end and reciprocally also a means". In historical context, this was remarkable. The scholastic tradition, which explained natural phenomena through their *final causes* – by their teleology – had by then largely been replaced in favour of mechanistic explanations by the likes of Descartes and Spinoza.\
+\
+In the same paragraph, he elaborates on the relation to the laws of nature.
+
+::: {style="text-align: center;"}
+*It may well be that, for instance, certain parts of an animal body (such as skin, bones and hair) can be understood as concretions formed according to merely mechanical laws. Yet the cause which supplies the appropriate matter, modifies and shapes it, and deposits it in its proper places must always be judged teleologically, such that everything in the body must be regarded as organised, and everything, in a certain relation to the whole itself, is in turn an organ.*
+:::
+
+So, despite changing conditions and the limits imposed by the laws of nature, a biological organism develops towards a characteristic form; and, in turn, its constituent parts [generally](https://en.wikipedia.org/wiki/Vestigiality) grow and organise themselves in ways that serve the organism as a whole.
+
+**Philosophical side note:** I am no fan of reductionist views which simply identify "replication" as the goal that's common to all biological life as we know it. My personal conception of the teleology of life is more in terms of an abstract interpretation of Nietzsche's *Will To Power*: Life incorporates what is other.
+
+**P.P.S.:** It is worthwhile to also read §80, where Kant comes scarily close to a theory of Darwinian evolution.
+
+### 1.5 Intelligent adaptation!
+
+For me, the picture painted in Section 1.3 changes if we account for this goal-orientedness.
+
+According to the teleological perspective on biological life, the reconfiguration of biochemical components in a cell accomplishes certain goals. These include [avoidance of thermodynamic equilibrium, and propagation of its representation in the realm of information](https://scalar.fas.harvard.edu/the-river-divides-into-thousands-of-branches/chapter-1-schrdinger-asks-what-is-life) (also known as DNA). So there is some kind of *directedness* of the changes, which distinguishes its changes under the environment from those of an inanimate object.
+
+I claim that this is the core property of intelligence.
+
+**Definition 1 (Intelligence):** Intelligence is the capacity of a system to reorganise teleologically concurrently with sensations.
+
+Then, the common aspects of environments which induce functionally (*teleologically*) similar reconfigurations is the **information** which the cell processes.
+
+You can play some word games to support this. Pure *adaptation* is meaningless; adaptation is always related to some focal point. Similarly, *information* does not make sense without knowing what it relates to. And, although the [distinctions are disputed](https://doi.org/10.1037/a0034755), many people subdivide intelligences and e.g. call others *emotionally intelligent,* instead of just *intelligent*. As another example, I'm sure we all heard someone described as "very smart but not very practical". So intuitively, we already grasp that an intelligence is also relative to some goal.
+
+And yes, derived from this, **any entity which we consider alive is intelligent to me.** So are communicating collectives, such as ant states or species. After all, even our bodies are huge collectives of living beings (though a fascinating question is [why they are so dependent on each other](https://doi.org/10.1007/s00294-021-01193-0)). I would also say viruses are intelligent, regardless of their status in the [directed acyclic graph of life](#0). There are [good reasons](https://doi.org/10.1126/science.1183218) to even include prion (populations?) in this.
+
+**Note:** This is not a completely new idea, like everything else in this post up until now. During the process of writing this, a researcher at a conference told me, to my excitement, that the [synthetic biologist](https://pmc.ncbi.nlm.nih.gov/articles/PMC6994979/) Michael Levin discusses intelligence in similar terms. Indeed, just this year, he published [an article](https://pmc.ncbi.nlm.nih.gov/articles/PMC13197194/) which touches on many aspects of the above sections. It is very worthwhile to check it out.
+
+### 1.6 Actually, machines have a purpose too?
+
+It is not a particularly new insight that teleology applies to machine design as well. They are designed with a purpose, and their purpose is directly linked to a designer.
+
+And a natural follow up question is: must a machine pursue a teleology of its own desire to be intelligent? I posit that this is not necessary!
+
+**Claim 3:** A system's teleology need not be intrinsic for the system to be intelligent.
+
+I take direct inspiration from the concept of computation here. Maybe [some people disagree](https://plato.stanford.edu/entries/computation-physicalsystems/#EvePhySysCom), but to me, fluids are not designed to be a computer – yet they can (in theory) [perform computation](https://doi.org/10.1093/pnasnexus/pgag131). What matters is whether its physical transformations reliably realise the relevant informational relationships.
+
+Also, I find it again inspiring to look into biology. In a process called [neural induction](https://www.ncbi.nlm.nih.gov/books/NBK10823/), stem cells specialise to grow into neurons.\
+
+![Source: OpenStax, Anatomy and Physiology, Figure 3.36.](../assets/neurogenesis.webp){fig-align="center" width="50%"}
+
+Though alive, already formed neurons cannot replicate themselves (not surprising considering their intricate position inside a huge network). Their purpose, arguably, is only to assist the larger organism in its function; neurons themselves exited the cell cycle. And yet I think it is difficult to deny a neuron's information processing capability.
+
+An even better case is made by so-called extracellular vesicles. These are [membrane-enclosed particles released by cells, which can carry proteins, lipids and even genetic material to other cells](https://pmc.ncbi.nlm.nih.gov/articles/PMC5318253/). It actually boggles my mind that there is some kind of mechanism like this. And it can actually get surprisingly autonomous: some extracellular vesicles are [their own metabolic units](https://www.nature.com/articles/nchembio.2422)! And they can [receive signals](https://doi.org/10.1073/pnas.2424678122)!
+
+I struggle to differentiate such a vesicle from a little machine that was produced by the cell. It might be wrong to say that a vesicles purpose is "imposed" by the cell, but it certainly fits to say that it is *derived* from it. In any case, I find it difficult to describe the purpose of such a vesicle without reference to a cell of origin.
+
+Provided that we attribute some form of intelligence to such systems, why should we deny it to machines? I, personally, grant an extracellular vesicle some form of teleologically relevant reactions to different sensations, which is synonymous with intelligence to me.
+
+**Claim 4:** Machines that reorganise in a goal-oriented manner also possess some form of intelligence.
+
+Autonomous machines are weirdly similar to extracellular vesicles. They are produced by humans, and their autonomous behaviour in turn aids humans in their navigation of the world. It's a kind of symbiotic relationship where humans make more machines spawn and machines make more humans spawn.
+
+### 1.7 Teleologically reorganising systems
+
+At this point, I think I should describe in more detail what my understanding of a "systems which reorganise teleologically concurrently with sensations" is.
+
+**Reorganisation.** Every intelligence is physically manifested and its processes are embedded into the flow of the physical system it is part of. This imposes some arrow of time, in which sensations arise continuously.
+
+*Reorganisation* encompasses both *response* and *learning.* For example, if you prompt an LLM, there is an actual physical system that processes an electric representation of the input, writes the response into some database, and sends a representation of the output onto your screen. In this framework, every technical unit involved is part of the intelligent system, including your own screen. And the response counts as a reorganisation, regardless of any modification of the underlying neural net (for example the weights).
+
+The definition is supposed to apply to non-learning systems like a thermometer, a calculator or an extracellular vesicle. But it should also apply to learning systems, such as a cell culture or a chatbot (as an embodied physical system).
+
+**Sensation.** The word *sensation* is an extremely broad umbrella term that is supposed to encompass visual information, biochemical gradients, temperature, electric currents, thoughts, a growling stomach, ...\
+\
+Sensations can be both extrinsically or intrinsically arising. They should respect the arrow of time.
+
+**Teleology.** The teleology is the least clear aspect, in particular for biological lifeforms. For learning algorithms and machines, it is more accessible, since we designed them. Major example include the minimisation of generalisation error of a machine learning system, or the minimisation of measurement accuracy of a sensor. And even in the case of machine intelligence, it gets less clear when we include modeling error.
+
+Importantly, the teleology need not be totally ordered. It should be perfectly fine to have goals which are incomparable or incompatible.
+
+### 1.8 CIDAB?
+
+To avoid talking about round squares, marvelling at tautologies, or gazing at [featherless bipeds](https://en.wiktionary.org/wiki/featherless_biped) after a harsh application of Occam's razor, there need to be some criteria fulfilled by any intelligence. After some pondering, it came down for me to one basic question:
+
+::: {style="text-align: center;"}
+*Can it distinguish a bit?*
+:::
+
+The goal-oriented reorganisations of an intelligent system must be able to answer a yes/no question about the environment. This is the absolute minimum I would need to call anything "intelligent". Correspondingly, the **space of information** and **space of organisations** should both **contain more than two elements**.\
+\
+A transistor satisfies this, and it is at the very edge of the criterion. Measuring intelligence in terms of distinguished bits inspires some more relational definition of intelligence.
+
+**Definition 2 (Intelligence):** An intelligence is anything that you can outsource some of your thinking to.
+
+Though it is both circular and vague, I consider this almost a more robust definition of intelligence than the first one. It naturally leads to the follow up question: how much of my thinking can I outsource to it?
+
+From this, we arrive at a second empirical criterion, of emergent computational capabilities.
+
+::: {style="text-align: center;"}
+*Larger collections of intelligences should distinguish more bits*
+:::
+
+And here is the point where I draw the line between a thermometer and a cell. Sure, a larger collection of thermometers might provide more accurate measurement of the heat distribution. But I cannot imagine that one can build any sophisticated information processing system from thermometers. On the other hand, through the workings of evolution, cell populations can accomplish quite a bit of computation.
+
+Much of the mathematics that I developed while writing this post was connected to the emergent capabilities of networks of learners. Specifically, I wanted to show that one can encode arbitrary boolean circuit computation in a variety of systems – including cell populations. And I am happy to say that this can indeed be done for many interesting examples! Feel free to skip to Section 4 for a short overview.
+
+### 1.9 What makes a definition?
+
+For me, the holy grail of a definition is that of computation – where equivalent notions were independently defined by Gödel, Church and at last Turing. Turing, in particular, derived his conception with an [admirable philosophical backbone](https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf#page=20). The resulting theory is surprisingly robust until this day.
+
+Another piece of work that keeps inspiring me over the last years is Gromov's [Great Circle of Mysteries](https://doi.org/10.1007/978-3-319-53049-9) and other related articles concerning ergosystems and information processing in humans, animals and cells.
+
+Though I've attempted to include a detailed philosophical examination of what I aim to formalise, this discussion lacks a clear derivation of how an intelligence is supposed to transform. For this reason, I currently consider the mathematics as an interesting pet theory with surprisingly nice mathematical properties. I would not defend it with my whole heart, though.
+
+But there's an upside. During my AI-assisted search for a satisfactory definition, it was surprising how robust the core results were. I extensively tested against examples and revised the definitions. Dozens of attempted definitions included undesirable edge cases or lacked intuitive merit. But through each iteration, there was a host of results – concerning e.g. collectives on compatible intelligences – which allowed for a rephrasing in the updated definition.
+
+And the final theory I arrived at is, at least from a formal perspective, quite nice. This strengthens my belief that there is a true core to this description of biological- and machine intelligence.
+
+There were a few conditions I had on any candidate definition:
+
+- It should be dynamical and agnostic towards determinism
+
+- It should not hard-code strong topological or probabilistic assumptions. Most importantly, the real numbers, and by extension metrics, should be avoided like the plague.
+
+- There should not be any specific assumptions on adaptation in response to sensations. Minimisation dynamics like strict monotonicity of learning, asymptotic approachment of an admissible neighbourhood of outcomes, or tending to a steady state, should all be covered, but not imposed.
+
+- There should be no assumption on the state-space of an intelligence.
+
+- The concept of information should be derived, not posited.
+
+- There needs to be some yes/no question that an intelligence can decide on, by means of a sensation. In other words, it needs to be able to distinguish a bit, and reorganise on that basis.
+
+- Any "unintelligent" dynamics should be isomorphic to the trivial dynamics: the state space is a singleton, any action fulfills the goal.
+
+- Most importantly, for all the examples I considered, it should yield intuitively pleasing results. These include: A simple steering system, the Kalman filter, mutation-selection models, ...
+
+I am not super happy with imposing just some preorder for desirability of reorganisations; I like to say that this is *1960s maths.* However, in this case, the framework itself seemed abstract enough, and a preorder surely must be a special case of any good description of desirable reorganisations.
+
+## 2. A mathematical theory of discriminating systems
+
+I again want to make a **disclaimer** that I do not think I have found *the* final definition of an intelligence. The more fitting description of the object of study is *discriminating system*, which I will use henceforth. This has the benefit of not being such a loaded term.\
+\
+I would be happy if you look at the mathematics of it and maybe grow a little bit more confident that we can find a more descriptive mathematical theory of intelligent systems outside of statistical learning theory, computability or game theory.
+
+A bit of guidance:
+
+- The upcoming section will cover purely theory.
+
+- The one afterwards will cover a small subset of examples that I investigated while writing this post.
+
+- I encourage you to check out the examples before you check out the mathematics, because the search for a definition was a ping-pong between philosophical reasoning, mathematical aesthetics and sanity checks with examples.
+
+- However, I will not go through the calculations from examples in detail. Instead, I will try to give sufficient information in instructive examples so that an LLM can reconstruct the calculations for you.
+
+- Afterwards, I will present a nice result: we can encode arbitrary computation in networks of identical "intelligent" units, under some intrinsic assumptions on the communication and discrimination capabilities of one unit. There are some small caveats, due to the complexity of modelling assumptions, but it is still a nice result.
+
+### 2.1 Discriminators
+
+Let $X$ be the nonempty **space of possible physical organisations** of a system. A simple model of the space of sensation histories is a **monoid** $M$. The **physical reorganisation** of the system under sensations is described by
+
+$$
+\Phi:X\times M\rightarrow X,
+$$
+
+which satisfies $\Phi(x,e) = x$, for the identity $e \in M$, and the **flow property**\
+$$ \Phi(x,\sigma\tau)=\Phi(\Phi(x,\sigma),\tau). $$Let $H=M\times X$ denote the space of **contexts**. Instead of requiring a system to have one particular desirable state, we equip it with a **desirability preorder** $\mathcal D\subseteq H \times H$.
+
+For a machine learning system, desirability might be measured by magnitude of generalisation error, or accuracy of measurements. For a cell, it might be the determined by maintenance of certain biochemical relationships under changing environmental circumstances.
+
+Naturally, $\preceq_{\mathcal D}$ induces a preorder $\preceq_\eta$ on $X$ for any $\eta \in M$: $$x \preceq_\eta y \iff (\eta,x) \preceq_{\mathcal D} (\eta, y)$$We will use this notation to simplify comparisons in the context of the same sensation history.
+
+**Remark.** One can make all of this section relative to certain **readouts** or measurements of the organisation, so that we can access $X$ only through maps\
+$$ (r_i)_{i }:X\rightarrow Y_i. $$into e.g. some Hausdorff spaces $(Y_i)_i$. For example, these can correspond to a response to a query, the weights of a neural network, the height of the mercury column in a thermometer or the concentration of a particular protein within a cell. This will become relevant for networks of discriminators.
+
+Again, instead of using the loaded term *intelligence*, I will use the term *discriminator.*
+
+**Definition 2 (discriminator).** The reorganising system $I = (X,M,\Phi, \mathcal D)$ is a discriminator if\
+$$(\eta a, \Phi(x_0,\eta)) \prec_{\mathcal D} (\eta a,\Phi(x_0,\eta a))$$for some initial value $x_0$ and sensation sequences $\eta, a \in M$.
+
+This formalises the notion of "having the capacity to reorganise teleologically concurrently with sensations". In modal logic, the corresponding formula is "there is a possible world in which the system changes to a state that fulfills the goal better than the previous one".
+
+The main result of this section is a characterisation of discriminators for whom canonical quotient spaces of organisation $\mathcal O$ and information $\mathcal I$ exist. Our goal is to find canonical quotients
+
+$$(\pi_\mathcal{O},\pi_\mathcal{I} ) \colon X \times M \rightarrow \mathcal O \times \mathcal I$$ and a map $\overline{\Phi}$ such that the following diagram commutes and preserves desirable reorganisations: $$
+\begin{array}{ccc}
+X \times M
+& \xrightarrow{\quad\Phi\quad} &
+X
+\\[4pt]
+\llap{\scriptstyle(\pi_{\mathcal O},\pi_{\mathcal I})\,}
+\Big\downarrow
+&&
+\Big\downarrow
+\rlap{\,\scriptstyle\pi_{\mathcal O}}
+\\[4pt]
+\mathcal O\times\mathcal I
+& \xrightarrow{\quad\overline{\Phi}\quad} &
+\mathcal O
+\end{array}
+$$
+
+To state this main result, we first introduce **admissible organisation quotients**.
+
+**Definition 3 (admissible quotient).** Let $p:X\rightarrow Y$ be a surjection. For any $\eta \in M$, equip $Y$ with the quotient preorder $\preceq'_{\eta}$ induced by $p$. Then p is *admissible* if
+
+- it is compatible with the dynamics of $\Phi$, so for all $a \in M$,\
+  $$p(x)=p(y)\implies p(\Phi(x,a))=p(\Phi(y,a))$$
+
+- it preserves desirable reorganisations, so for all $x \in X$ and $\eta,a\in M$
+
+$$ \Phi(x,\eta) \prec_{\eta a} \Phi(x,\eta a) \implies p( \Phi(x,\eta))\prec'_{\eta a} p(\Phi(x,\eta a)).$$
+
+**Theorem 1 (Characterisation of reduced information-organisation dynamics).** Let $I = (X,M,\Phi, \mathcal D)$ be a reorganising system; not necessarily a discriminator. Then the following are equivalent:
+
+- There exists a simultaneously canonical pair of surjections $$(\pi_\mathcal{O},\pi_\mathcal{I} ) \colon X \times M \rightarrow \mathcal O \times \mathcal I$$\
+  such that $\pi_\mathcal{O}$ is admissible and $\pi_\mathcal{O} \circ \Phi$ factors through $(\pi_\mathcal{O},\pi_\mathcal{I})$. Explicitly, $\pi_\mathcal{O} \circ \Phi = \overline{\Phi} \circ (\pi_\mathcal{O},\pi_\mathcal{I})$ for some $\overline{\Phi} \colon \mathcal O \times \mathcal I \rightarrow \mathcal O$.\
+  \
+  This pair satisfies a **universal property**: every other pair $(p,q)$ with the above properties admits a unique factorisation $(f,g)$ such that the following diagram commutes:\
+  $$
+  \begin{array}{ccc}
+  X \times M
+  & \xrightarrow{\quad\Phi\quad} &
+  X
+  \\[4pt]
+  \llap{\scriptstyle (p,q)\,}
+  \Big\downarrow
+  &&
+  \Big\downarrow
+  \rlap{\,\scriptstyle p}
+  \\[4pt]
+  Y \times N
+  & \xrightarrow{\quad\Psi\quad} &
+  Y
+  \\[4pt]
+  \llap{\scriptstyle (f,g)\,}
+  \Big\downarrow
+  &&
+  \Big\downarrow
+  \rlap{\,\scriptstyle f}
+  \\[4pt]
+  \mathcal O \times \mathcal I
+  & \xrightarrow{\quad\overline{\Phi}\quad} &
+  \mathcal O
+  \end{array}
+  $$\
+  with $\pi_\mathcal{O} = f \circ p$ and $\pi_\mathcal{I} = g \circ q$.
+
+- For every desirable reorganisation $\Phi(x,\eta) \prec_{\eta a} \Phi(x,\eta a)$, there exists a binary function $b \colon X \rightarrow \{0,1\}$ that is $\preceq_{\eta a}$-monotone with $b(\Phi(x,\eta)) = 0$ and $b(\Phi(x,\eta a)) = 1$, which factors through every admissible organisation quotient $p \colon X \rightarrow Y$, i.e. $b = \overline{b}_p \circ p$ for some $\overline{b}_p \colon Y \rightarrow \{0,1\}$.
+
+Additionally, if either one is satisfied, the universal property implies that
+
+- $\mathcal I$ is a monoid.
+- $\pi_{\mathcal I}$ is a monoid homomorphism.
+- $\overline\Phi$ satisfies the flow property.
+- if $i \neq j$, then $\overline\Phi(\omega, i) \neq \overline\Phi(\omega, j)$ for some $\omega \in \mathcal O$.
+
+In intuitive words, the physical dynamics $\Phi$ admit a canonical coarsest quotient which preserves desirable reorganisations if and only if, for every desirable reorganisation, there is a monotone separation of $X$ which is stable under admissible quotients.
+
+**Corollary 1 (Characterisation of discriminators).** Let $I = (X,M,\Phi, \mathcal D)$ be a reorganising system. Suppose that one of the above conditions is fulfilled. Then $$
+I\text{ is a discriminator}
+\iff|\mathcal O|\geq2
+\iff|\mathcal I|\geq2.
+$$\
+*Proof.* This follows since every nondiscriminator automatically satisfies the condition of the theorem, and we can choose any map $p$ into the trivial singleton space $\{\ast\}$, which forces that $I$ is not a discriminator iff $|\mathcal O|=1$ iff $|\mathcal I| = 1$.
+
+*Proof of the main result.* $(\Rightarrow)$ Fix a desirable reorganisation $u\prec_s v$. Admissibility gives $\pi_{\mathcal O}(u)\prec_s^{\pi_{\mathcal O}}\pi_{\mathcal O}(v)$. We show existence of the desired separator. Set $$ b(z)=\begin{cases} 1 & \pi_{\mathcal O}(v)\preceq_s^{\pi_{\mathcal O}}\pi_{\mathcal O}(z) \\ 0 & \text{else}\end{cases}. $$\
+This map is monotone with respect to $\preceq_s^{\pi_{\mathcal O}}$ and has the required evaluations. The factorisation property follows by noting that $b = \bar b \circ \pi_\mathcal{O}$. Thus, the universal property, applied to $(p,\mathrm{id}_M)$, yields $\pi_{\mathcal O}=f\circ p$ and thereby $b = (\bar b \circ f) \circ p$.
+
+$(\Leftarrow)$ Let $R$ be the equivalence relation generated by all pairs identified by some admissible quotient, so $$
+R=\operatorname{Eq}\left(\bigcup_{p\text{ admissible}}\ker p\right)
+$$\
+Thus $x\,R\,y$ means that a finite chain connects $x$ to $y$, with each consecutive pair identified by an admissible quotient that may vary along the chain. Applying a sensation sequence $a$ to every term of a chain gives another such chain by dynamical compatibility. Hence $x\,R\,y$ implies $xa\,R\,ya$. Put $\mathcal O=X/R$ and let $\pi_{\mathcal O}$ be the projection.
+
+We show that $\pi_{\mathcal O}$ is admissible. Fix a desirable reorganisation $u\prec_s v$ and its separator $b$. Since $b$ factors through every admissible quotient, we have
+
+$$R\subseteq\ker b.$$
+
+By the universal property of the quotient preorder, $b$ therefore induces a monotone map $\bar b:\mathcal O\to\{0,1\}$. In particular,
+
+$$ \bar b(\pi_{\mathcal O}(u))=0 < 1=\bar b(\pi_{\mathcal O}(v)).$$
+
+Together with the monotonicity of $\pi_{\mathcal O}$, this implies
+
+$$\pi_{\mathcal O}(u)\prec_s^{\pi\_{\mathcal O}}\pi_{\mathcal O}(v).$$
+
+Hence $\pi_{\mathcal O}$ is admissible.. By construction, every admissible $p$ admits a unique factorisation $\pi_{\mathcal O}=f\circ p$. For each $a\in M$, define the transformation $T_a:\mathcal O\to\mathcal O$ by
+
+$$
+T_a(\pi_{\mathcal O}(x))=\pi_{\mathcal O}(\Phi(x,a)).
+$$
+
+Dynamical compatibility of $R$ ensures that $T_a$ is well defined. We define
+
+$$
+\mathcal I=\{T_a:a\in M\}
+$$
+
+with projection $\pi_{\mathcal I}(a)=T_a$ and reduced dynamics $\overline\Phi(\omega,T)=T(\omega)$. By the flow property,
+
+$$
+T_a\cdot T_b:=T_b\circ T_a=T_{ab}.
+$$
+
+Thus $\mathcal I$ is a monoid, $\pi_{\mathcal I}$ is a monoid homomorphism, and $\overline\Phi$ defines a faithful right action of $\mathcal I$ on $\mathcal O$. It remains to establish the universal property. Let $(p,q)$ be another compatible pair. By construction of $R$, there exists a unique map $f$ satisfying $\pi_{\mathcal O}=f\circ p$. Moreover,
+
+$$
+q(a)=q(b)
+\implies p(\Phi(x,a))=p(\Phi(x,b))
+$$
+
+for every $x\in X$. Applying $f$ yields $T_a=T_b$. Therefore,
+
+$$
+\ker q\subseteq\ker\pi_{\mathcal I},
+$$
+
+giving the unique factorisation $\pi_{\mathcal I}=g\circ q$. Finally, both $f\circ\Psi$ and $\overline\Phi\circ(f,g)$, when composed with $(p,q)$, equal $\pi_{\mathcal O}\circ\Phi$. By surjectivity,
+
+$$
+f\circ\Psi=\overline\Phi\circ(f,g).
+$$
+
+This proves the universal property. Uniqueness up to canonical isomorphism follows immediately. $\square$
+
+### 2.2 What if one discrimination is not enough to be intelligent?
+
+Okay, okay, that was now quite a bit of abstract machinery. Even if you agree that the results are pretty, you might ask: "What use is this framework if I do not agree with the definition?".\
+\
+Because again, even if you agree that the capacity to reorganise towards a more desirable state is a **necessary** condition, you might reasonably disagree that it is sufficient. After all, you can design some easy counterexamples to the intuition. Attach a light to a clock, which flashes every two seconds, mechanically. Now say that its purpose is to show the time and flash the light when the sun is shining. On average, it reorganises into a more desirable state for around half the year.\
+\
+This example is a bit of an unfavourable; one can say "But light is not part of the sensation space, there is never a reorganisation in reaction to light exposure – only in reaction to passing time!". Another rebuttal is: "The clock is already a discriminator of time; the thought experiment is paradoxical. It defines a nondiscriminating discriminator."
+
+But I think the general point of the example is valid. But there are good news - you can strengthen conditions on discriminators and *still* obtain the same information space! Define the predicates $$
+\begin{aligned}
+F(x,\eta,a)&\iff \Phi(x,\eta)\prec_{\eta a}\Phi(x,\eta a)\\
+G(x,\eta,a)&\iff \Phi(x,\eta)\preceq_{\eta a}\Phi(x,\eta a).
+\end{aligned}
+$$ These express improvement or absence of deterioration, respectively. Note that $$\mathsf D \iff  \exists x \in X\, \exists \eta, a \in M \colon F(x,\eta,a)$$\
+is the defining property of a discriminator from the previous section.
+
+**Theorem 2 (invariance under logical strengthening).** Let $\varphi$ be any sentence constructed from $F$ and $G$ using $\land,\lor,\forall,\exists$. Strengthen the discrimination condition to\
+$$
+\mathsf D_\varphi \iff \mathsf D \land\varphi.
+$$\
+Then every admissible quotient of a strengthened discriminator is itself a strengthened discriminator. Moreover, $\mathcal O_\varphi, \mathcal I_\varphi$ exist if and only if $\mathcal O, \mathcal I$ exist. In that case, $\mathcal O_\varphi\cong\mathcal O$ and $\mathcal I_\varphi\cong\mathcal I.$
+
+*Proof*. Every admissible quotient preserves (F) by definition and (G) by monotonicity. Preservation under conjunction and disjunction is immediate. Preservation under existential quantification follows by projecting witnesses, and preservation under universal quantification follows from surjectivity. Structural induction completes the proof. Hence the restriction leaves the class of admissible quotients unchanged, and the assertion follows from the universal properties of both spaces. $\square$
+
+So, if you believe an intelligence never reorganises into a strictly less desirable state than the previous one would have been, then the information-organisation quotient is exactly the same as before and exists under exactly the same conditions.
+
+**Remark.** We can extend almost all of the results of the previous sections from the category **Set** to more general elementary toposes. This works particularly well because the logical language we consider in this section can be stated in terms of the modal logic corresponding to a coalgebra (in the internal logic of the topos). I decided against this level of generality, since I have no clear motivation to do so. It might, however, be interesting to see which consequences arise when we ditch classical logic.
+
+### 2.3 It gets even better!
+
+In Theorem 1, it was left open how much structure survives when we lose the equivalent property. The answer to this is reassuring – there is a generalisation of both information and organisation space, which is reasonably canonical and applies to *all* discriminators!
+
+We have to sacrifice some of the joint structure that $\mathcal O \times \mathcal I$ had. However, when the equivalent conditions of Theorem 1 hold, the unconditional construction recovers both spaces together with their entire reduced dynamics, up to canonical isomorphism.
+
+**Definition 2 (unconditional information and organisation space).** Fix a reorganising system $I = (X,M,\Phi, \mathcal D)$.
+
+1.  We call an equivalence relation $R$ on $X$ an **admissible organisational congruence** if the canonical projection onto the quotient space $X/R$ is admissible, so that this equivalence relation respects the structure of desirable reorganisation.
+
+2.  We then call a monoid congruence $S$ on $M$ an **admissible information congruence** if the generated equivalence relation\
+    $$ R_S\colon =\operatorname{Eq}\bigl\{(\Phi(x,a),\Phi(x,b)):x\in X,\ aSb\bigr\} $$\
+    is an admissible organisational congruence.
+
+Let $\mathfrak M_{\mathcal O}$ and $\mathfrak M_{\mathcal I}$ denote the sets of maximal admissible organisational and informational congruences, respectively, ordered by inclusion. We define the **unconditional organisational space** and the **unconditional information space** by the quotients $$\mathcal O_\ast\colon = X\bigg/\bigcap_{R\in\mathfrak M_{\mathcal O}}R, \qquad \mathcal I_\ast\colon = M\bigg/\bigcap_{S\in\mathfrak M_{\mathcal I}}S.$$\
+**Remark.** By Zorn's Lemma, the set of maximal organisational and informational congruences is nonempty.
+
+This definition captures the following intuition: the unconditional organisation space is the coarsest dynamically well-behaved quotient that is compatible with every admissible organisational reduction. Likewise, the unconditional information space is the coarsest monoid quotient that is compatible with every admissible informational reduction. Here, compatibility means that imposing both reductions simultaneously preserves admissibility.
+
+**Theorem 2 (Consistency of the unconditional spaces).** Suppose either of the equivalent conditions of Theorem 1 holds. Then $\mathfrak M_{\mathcal O}=\{\ker\pi_{\mathcal O}\}$ and $\mathfrak M_{\mathcal I}=\{\ker\pi_{\mathcal I}\}.$ Consequently, there are canonical isomorphisms $\mathcal O_\ast \cong \mathcal O$ and $\mathcal I_\ast\cong\mathcal I$ of simultaneously preordered sets and of monoids, respectively. Moreover, these isomorphisms intertwine the reduced dynamics.
+
+*Proof.* Write $R_0\colon =\ker\pi_{\mathcal O}$ and $S_\mathcal{O}\colon =\ker\pi_{\mathcal I}.$
+
+**Claim 1:** $R_\mathcal{O}$ is the largest admissible organisational congruence and hence the unique maximal one.\
+\
+By definition, the projection $\pi_\mathcal{O}$ is admissible, and hence $\mathrm{ker}\,\pi_\mathcal{O}$ is admissible. Now let $R$ be any admissible organisational congruence and let $\pi_R\colon X\rightarrow X/R$ denote the corresponding canonical projection. By admissibility, this projection preserves the flow property. Therefore, the universal property of Theorem 1, applied to the pair $(p_R,\operatorname{id}_M)$, implies existence of a unique map $f$ such that $\pi_{\mathcal O}=f\circ p_R$. In particular, if $p_R$ identifies two elements, so does $\pi_\mathcal{O}$ and hence $R\subseteq R_\mathcal{O}$.
+
+**Claim 2:** $S_\mathcal{I}$ is an admissible informational congruence. Recall from the proof of Theorem 1 that $$
+aS_\mathcal{I}b
+\iff
+\forall x\in X\colon \,
+\Phi(x,a)\,R_\mathcal{O}\,\Phi(x,b).
+$$In particular, $R_{S_\mathcal{I}}\subseteq R_\mathcal{O}.$ We claim that $R_{S_\mathcal{I}}$ is admissible. Note that it respects the dynamics, since for every generating pair and every $c\in M$, $$
+\begin{aligned}
+\Phi(\Phi(x,a),c)&=\Phi(x,ac),\\
+\Phi(\Phi(x,b),c)&=\Phi(x,bc),
+\end{aligned}
+$$and $ac\,S_\mathcal{I}\,bc$ by the congruence property of $S_\mathcal{I}$. This then extends to the generated equivalence relation. Moreover, since $R_{S_\mathcal{I}}\subseteq R_\mathcal{O}$, there is a canonical surjection $$
+h:X/R_{S_\mathcal{I}}\longrightarrow X/R_\mathcal{O}
+$$which is monotone with respect to every quotient preorder. Consequently, every desirable reorganisation preserved by the projection onto $X/R_\mathcal{O}$ is already preserved by the projection onto $X/R_{S_\mathcal{I}}$.
+
+**Claim 3:** $S_\mathcal{I}$ is maximal. Let $S$ be any admissible informational congruence. By the first part of the proof, $$
+R_S\subseteq R_\mathcal{O}.
+$$ It follows that $$
+\begin{aligned}
+aSb
+\implies
+\forall x\in X:\;
+\Phi(x,a)\,R_S\,\Phi(x,b)
+\implies
+\forall x\in X:\;
+\Phi(x,a)\,R_\mathcal{O}\,\Phi(x,b)\implies aS_\mathcal{I}b.
+\end{aligned}
+$$ Hence $S\subseteq S_\mathcal{I}$, so $S_\mathcal{I}$ is the greatest admissible informational congruence.
+
+We conclude that $\mathcal O_\ast=X/R_\mathcal{O}$ and $\mathcal I_\ast=M/S_\mathcal{I}$. The rest of the properties follows directly. Keeping in mind that any surjection factors bijectively through the quotient map induced by its kernel, we obtain bijections $F\colon \mathcal O_\ast\rightarrow\mathcal O$ and $G\colon \mathcal I_\ast\rightarrow\mathcal I$. By construction, $F$ preserves and reflects every quotient preorder, while $G$ is a monoid isomorphism, where the transformation monoid carries the multiplication $T_a\cdot T_b=T_b\circ T_a=T_{ab}$ corresponding to the right action of $M$. Finally, the action $$ \overline\Phi_\ast([x]_{R_\mathcal{O}},[a]_{S_\mathcal{I}}) \colon =[\Phi(x,a)]_{R_\mathcal{O}} $$ is well defined and satisfies $F\circ\overline\Phi_\ast=\overline\Phi\circ(F, G).$ This finishes the proof $\square$
+
+On top of it, we once again get a characterisation of discriminators in terms of the size of the unconditional organisation and information spaces.
+
+**Theorem 3 (Unconditional characterisation of discriminators).** Let $I=(X,M,\Phi,\mathcal D)$ be a reorganising system. Then\
+$$
+I\text{ is a discriminator}
+\iff |\mathcal O_\ast|\geq 2
+\iff |\mathcal I_\ast|\geq 2.
+$$
+
+### 2.4 The instantaneous organisation and information space
+
+The spaces we have defined so far capture information about the **whole dynamics** of a discriminator. Meanwhile, the concept of information is, I think, often rather pointwise. For example, the information that a thermometer receives at any point in time should be a real number, and not a whole function of temperatures.
+
+For this reason, we now introduce a notion of instantaneous information, given a particular organisation. Write $$ R_\ast:=\bigcap_{R\in\mathfrak M_{\mathcal O}}R. $$
+
+Since intersections of dynamically compatible equivalence relations are dynamically compatible, we unconditionally obtain a canonical action $$
+\Phi_\ast:\mathcal O_\ast\times M\longrightarrow\mathcal O_\ast,
+\qquad
+([x]_{R_\ast},a)\longmapsto[\Phi(x,a)]_{R_\ast}.
+$$
+
+Moreover, $R_\ast$ is admissible by the refinement argument from the preceding proof. For every $s\in M$, let $\sim_s^\ast$ denote equivalence under the induced quotient preorder on $\mathcal O_\ast$.
+
+**Definition (instantaneous organisation space).** Define $$
+J_\ast:\mathcal O_\ast\longrightarrow
+\prod_{s\in M}\mathcal O_\ast/{\sim_s^\ast},
+\qquad
+J_\ast(\omega):=\big([\omega]_{\sim_s^\ast}\big)_{s\in M}.
+$$The unconditional instantaneous organisation space is then $\mathcal O_\ast^0:=\operatorname{im}J_\ast.$
+
+To capture instantaneous information, we now equip the space of nonempty sensation histories $M_+:=M\setminus\{e\}$ with a topology and assume that histories admit restrictions to initial segments. For a fixed organisation $\omega\in\mathcal O_\ast$, write $\Gamma_\omega(a)$ for the trajectory of instantaneous organisations induced by a sensation history $a$, i.e. $$ \Gamma_\omega(a):= \big(J_\ast(\Phi_\ast(\omega,a|_t))\big)_t, $$ where $a|_t$ denotes the initial segment of $a$ up to $t$.
+
+**Definition (instantaneous information space).** Consider all continuous maps $f:M_+\to Y$ into Hausdorff spaces $Y$ satisfying
+
+- $f(ab)=f(a)$ for every $a\in M_+$ and $b\in M$;
+- $\Gamma_\omega(a)=\Gamma_\omega(b)\implies f(a)=f(b)$.
+
+Then the unconditional instantaneous information space at $\omega$ is the quotient $$
+\mathcal I_{\ast,\omega}^0:=
+M_+\bigg/\bigcap_f\ker f,
+$$equipped with the quotient topology.
+
+In other words, instantaneous information captures precisely those continuous distinctions between sensation histories which can be recovered from their organisational consequences and which are unaffected by any subsequent sensations.
+
+## 3 Examples
+
+This section contains a few interesting examples. However, I invite you to test the definition against other examples that occur naturally!
+
+### 3.1 A booby trap
+
+Consider a device whose purpose it is to go off exactly once, only to be useless after. A mathematical model is $X=\{0,1\}$ with $M=\{0,1\}^\ast$ and $\Phi(x,a)=\max(x,a)$ for individual sensations $a$. Equip $X \times M$ with the desirability relation that only has one clear distinction: $(0,0^n1) \prec (1,0^n1)$.
+
+We then obtain $\mathcal O=\mathcal O^0\cong\{0,1\}$ and $\mathcal I\cong\{0,1\}$. Interestingly, $\mathcal I_0^0\cong\{0,1\}$, whereas $\mathcal I_1^0$ is trivial. Once it went off, the device cannot acquire any more information.
+
+#### 3.1.1 An indicator with unnecessary information
+
+Suppose we additionally equip the indicator with a register recording the entire history of sensations, so $\Phi((x,\eta),a) = (\max(x,a),\eta a)$. Neither its desirability relation nor its original dynamics are affected by this register. Then all four spaces remain unchanged, despite the physical organisation space now being infinite.
+
+### 3.2 An ODE model of a thermometer
+
+Let $X=\mathbb R$ and let $M$ consist of finite-duration piecewise continuous temperature histories under concatenation. We assume that the thermometer follows the ODE dynamics $$
+\dot x(t)=\lambda(u(t)-x(t))
+$$for some $\lambda >0$, with desirability determined by the distance to the current temperature $u_T$, so $x$ is more desirable than $y$ if $|x-u_T| < |y-u_T|$. Then the organisational space is $\mathcal O = \mathbb R$, and we get the information space\
+$$
+\mathcal I\cong
+\{x\mapsto\alpha x+\beta:0<\alpha<1,\;\beta\in\mathbb R\}
+\cup\{\operatorname{id}\},
+$$\
+which is rather unintuitive at first glance. This space of affine transformation comes about from the tension between **memory** of the thermometer ($\alpha x$) and the current desirable state $\beta$. However, if we consider the instantaneous information, we get a desirable example: $$ \mathcal O^0\cong\mathcal I_x^0\cong\mathbb R. $$
+
+This is exactly what one would like to see!
+
+### 3.3 The Kalman filter
+
+Consider a linear Kalman filter estimating a state in $\mathbb R^d$ from observations in $\mathbb R^p$. Let $M=(\mathbb R^p)^*$, equipped with the disjoint union topology, and represent the current organisation by the estimated mean $\mu$ and covariance $P$. Given an observation $s$, the reorganisation law is $$ \begin{aligned} P^-&=APA^\top+Q,\\ K&=P^-H^\top(HP^-H^\top+R)^{-1},\\ \Phi((\mu,P),s)&= \left(A\mu+K(s-HA\mu),(I-KH)P^-\right), \end{aligned} $$where $A,H,Q,R$ denote the state transition matrix, observation matrix, process noise covariance and measurement noise covariance, respectively.
+
+For a sensation sequence $\sigma$ of length $n$, equip the organisation space with the preorder $$
+(\mu,P)\preceq_\sigma(\nu,Q')
+\iff
+\mathbb E[\|z_n-\mu\|^2\mid\sigma]
+\geq
+\mathbb E[\|z_n-\nu\|^2\mid\sigma].
+$$
+
+Assuming every estimated mean is reachable from every reachable organisation, we obtain $$
+\mathcal O_\ast^0\cong\mathbb R^d,
+\qquad
+\mathcal I_{\ast,(\mu,P)}^0
+\cong\mathbb R^p/\ker K
+\cong\operatorname{im}K.
+$$
+
+In particular, $\dim\mathcal I_{\ast,(\mu,P)}^0 =\operatorname{rank}K\leq\min(d,p).$
+
+### 3.4 A neural network under deterministic gradient descent
+
+Consider a neural network $f_\theta$ with parameter space $X=\mathbb R^p$ and a space $\mathcal Z$ of labelled training examples. Let $M=\mathcal B^\ast$ be the free monoid over the space of training batches $\mathcal B=\coprod_{n\geq1}\mathcal Z^n$. The dynamics are given by gradient descent $$
+T_B(\theta):=\theta-\frac{\eta}{|B|}
+\sum_{z\in B}\nabla_\theta\ell(\theta,z).
+$$For a fixed distribution $P$ on $\mathcal Z$, we equip $X$ with the desirability preorder imposed by the generalisation error $L(\theta):=\mathbb E_{z\sim P}[\ell(\theta,z)]$, i.e. $$
+\theta\preceq_s\theta'
+\iff L(\theta)\geq L(\theta')
+$$for every $s\in M$. Assume that every open interval between two attained generalisation errors contains the initial and final errors of some strictly desirable reorganisation. Consequently, every admissible organisational congruence must distinguish parameters with different generalisation errors. Writing $T_a$ for the gradient descent updates induced by a training history $a\in M$, we obtain $$ \mathcal O_\ast\cong \left\{ \big(L(T_a(\theta))\big)_{a\in M}: \theta\in X \right\}. $$Indeed, equality of these families is the largest dynamically compatible equivalence relation preserving generalisation error. Accordingly, the information space is given by $\mathcal I_\ast=M/{\sim_{\mathcal I}}$, where $$ a\sim_{\mathcal I}b \iff \forall\theta\in X,\ c\in M:\quad L(T_{ac}(\theta))=L(T_{bc}(\theta)). $$
+
+Interestingly, we recover two familiar permutation invariances.
+
+- **Permutation of training examples.** Since the gradient update only depends on the empirical distribution of a batch, we have $$
+  \pi_{\mathcal I}(\sigma B)=\pi_{\mathcal I}(B)
+  $$for every permutation $\sigma\in S_{|B|}$. In fact, even duplicating the entire batch conveys no additional information. This invariance generally fails for permutations of successive batches.
+- **Permutation of hidden neurons.** Let $G$ denote the group of hidden neuron permutations acting on the parameters by simultaneously permuting weights and biases. Since $f_{g\theta}=f_\theta$ and gradient descent is equivariant under orthogonal parameter transformations that preserve the loss, we obtain\
+  $$
+  T_a(g\theta)=gT_a(\theta)
+  \quad\Longrightarrow\quad
+  \pi_{\mathcal O}(g\theta)=\pi_{\mathcal O}(\theta).
+  $$
+
+Finally, assuming continuity of the loss, its gradient and the generalisation error, and equipping histories with the disjoint-union topology, we obtain $\mathcal O_\ast^0\cong L(X)$ and $$\mathcal I_{\ast,[\theta]}^0
+\cong
+\left\{
+L\left(\theta-\frac{\eta}{|B|}
+\sum_{z\in B}\nabla_\theta\ell(\theta,z)\right):
+B\in\mathcal B
+\right\},
+$$ where the latter carries the quotient topology induced by the batch space.
+
+In particular, two entirely different gradients convey the same instantaneous information whenever they result in the same generalisation error. They may nevertheless convey different global information, since they may affect subsequent learning differently.
+
+## 4. Composition of discriminators
+
+In this section, I will – without proof – present a theorem about **computing power of interacting discriminators**. The actual proof and a detailed view of examples will be the subject of another post.\
+\
+The realisation which inspired this section was that several defective examples could be defused by incorporating outputs which could be reused by discriminators of the same kind. I have no perfect explanation for this, but I imagine that such a property induces some kind of mixing relationship on the signal space that prevents too high of a correlation of outputs.
+
+- Imagine a bunch of thermometers. If we assume some kind of measurement error, then sure, their average output can give a better estimate of the actual thermometer. But generally, you do not need more than one thermometer in one room, and if you do, their outputs are highly correlated.
+
+- Another example that inspired me was that of clocks with lights that blink in periods of prime number lengths, which leads to highly asynchronous behaviour. Again, you can make this some kind of "teleological behaviour" and it is not... indiscriminate... but it is still very chaotic. Here, also, we have a high "correlation" of inputs – basically, you cannot control time, so you cannot really feed different inputs to different clocks, and their readouts (time, light) are totally incompatible with their signal.
+
+So I decided to allow discriminators to **emit signals** that other discriminators can receive, and asked:\
+\
+**Question:** Can encode **arbitrary Boolean computation** to an arbitrary degree of accuracy into the dynamics of networks of identical discriminators?
+
+**Answer:** Yes, we can! And the result applies to a wide variety of relevant examples:
+
+- Transistors, of course
+
+- Perceptrons
+
+- Leaky Integrate-and-Fire Neurons
+
+- Finite populations undergoing mutation and selection
+
+To do this in any reasonable way, I now make the framework much less abstract. Let $S$ be a **Polish space** of signals equipped with a complete separable metric and its Borel $\sigma$-algebra. Fix $1 \leq p < \infty$ and denote by $\mathcal P_p(S)$ the space of **probability measures** with finite $p$-th moment, equipped with the **Wasserstein metric** $W_p$.
+
+We consider **finite acyclic networks** $\mathcal N$ **of discriminators**. We allow for each discriminator to receive $m$ signals, where $m$ is fixed across the network. At any point in time, the discriminators emit a readout $r \colon X \rightarrow S$. The corresponding behaviour of any unit $u \in \mathcal N$ can be described by a fixed **Markov kernel**
+
+$$
+K \colon S^m \rightarrow \mathcal P_p(S)
+$$
+
+We assume that the kernel is continuous. This kernel arises through the chain of transformations depicted in the following graphic:
+
+![](../assets/dynamics.svg){fig-align="center" width="70%"}
+
+**Assumption.** We assume that we can duplicate, permute and discard outputs, and supply constant inputs. Moreover, there is an extra-unrealistic condition: **we assume no flow of time here.** This means that we can supply signals to discriminators layer by layer, record the responses, and then feed them to the next layer. This is mainly for simplicity of exposition, since the criteria lose uniformity when a flow of time is respected. However, **the relevant examples seem to retain their computing power** even in the more complex case of signals flowing through the network constantly (in the right configurations).\
+\
+**Remark.** Since we can control constant inputs, this framework can allow for weights $(\mathbf w_u)_{u \in \mathcal N}$ between the outputs and inputs of discriminators, exactly as in a neural net. One just needs to enlarge the signal space with such weights.
+
+By composition of Markov kernels, every such network with $k$ inputs and one designated output induces a Markov kernel $\mathcal K \colon S^k \rightarrow \mathcal P(S)$. Now fix an initial organisation $x \in X$ and an input arity $k \geq 1$. Let $r:X\to S$ be the emitted signal of the organisation. Recall that every desirable reorganisation $z_0 \prec_\eta z_1$ admits a canonical monotone Boolean separator
+
+$$
+b(z)=\mathbf 1_{\{
+\pi_{\mathcal O}(z_1)
+\preceq'_\eta
+\pi_{\mathcal O}(z)
+\}}.
+$$\
+**Assumption.** We assume that there is a compact domain $D\subseteq S$ and a continuous surjection $b_D:D\rightarrow\{0,1\}$ such that $b_D \circ r = b$ on $r^{-1}(D)$. Write $D_i=b_D^{-1}(i)$. The following picture illustrates the behaviour, where the separation induced by $b$ can be reused.
+
+![](../assets/separation.svg){fig-align="center" width="70%"}
+
+**Definition.** A closed equivalence relation $E$ on $S$ is *compatible* if it satisfies
+
+$$
+a\,E^m\,b
+\implies
+(\pi_E)_\#K(a)=(\pi_E)_\#K(b),
+$$
+
+where $\pi_E:S\to S/E$ is the quotient projection. It is *separation-preserving* if
+
+$$
+a\,E\,b\implies b_D(a)=b_D(b)
+$$
+
+for all $a, b \in D$.
+
+In the following, by a *section* of a kernel, we mean an output obtained by fixing or identifying input arguments.
+
+**Assumption.** We impose two properties on the kernel $K$.
+
+1.  *Faithfulness.* There exists a section $R:S\to\mathcal P(D)$ which identifies the separation of $D_0$ and $D_1$, i.e.
+
+    $$
+    R(s)(D_1)\neq R(t)(D_1)
+    $$
+
+    for all $s \in D_0$, $t \in D_1$.
+
+2.  *Negation.* Suppose there exists a binary section $G:D^2\to\mathcal P(D)$ satisfying
+
+    $$\int_{D^2} G(s,t)(D_1)\mu(ds)\mu(dt) = 1-\mu(D_1) \quad\Longleftrightarrow\quad \mu(D_1)\in \{0,1\}.$$
+
+Write $\pi^0_{\mathcal I}$ for the projection onto the instantaneous information space.
+
+**Theorem (universal Boolean computation).** Under the above assumptions, the following are equivalent.
+
+- Every closed, compatible, separation-preserving equivalence $E$ on $S$ satisfies
+
+  $$
+  E^k\subseteq\ker\pi^0_{\mathcal I}.
+  $$
+
+- For every $n\geq1$, compact $C\subseteq(S^k)^n$ and continuous Boolean function $f:C\to\{0,1\}$ factoring through $(\pi^0_{\mathcal I})^{n}$, there exists, for every $\varepsilon>0$, a finite network $\mathcal N:S^{kn}\to\mathcal P(D)$ satisfying
+
+  $$
+  \sup_{u\in K}|\mathcal N(u)(D_{1})-f(u)|<\varepsilon.
+  $$
+
+**Corollary (Universality from individual discrimination).** Suppose that for every pair $u,v\in S^k$ carrying different instantaneous information, there exists a $k$-ary section $T:S^k\to\mathcal P(D)$ of $K$ such that $$
+T(u)(D_1)\neq T(v)(D_1).
+$$ Then universal Boolean computation on the instantaneous information space is possible.

@@ -343,3 +343,25 @@ footer a {
   padding-bottom:65vh
 }
 
+
+/* Keep essay figures within the text column and honor their source alignment. */
+.story figure {
+  margin:1.5rem 0;
+  text-align:center
+}
+
+.story img {
+  max-width:100%;
+  height:auto
+}
+
+.story img[data-fig-align="center"] {
+  display:block;
+  margin-inline:auto
+}
+
+.story .math.display {
+  display:block;
+  max-width:100%;
+  overflow-x:auto
+}
