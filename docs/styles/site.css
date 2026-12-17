@@ -523,7 +523,9 @@ body:has(.story) .skip:focus {
   border-top:1px solid var(--rule)
 }
 
-#hakanai-connect {
+/* Define the theme on the parent so the widget's shadow host cannot
+   introduce circular references to its own accent and muted variables. */
+.post-comments {
   --hkc-accent:var(--accent);
   --hkc-accent-text:#fff;
   --hkc-text:var(--ink);
