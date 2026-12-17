@@ -365,3 +365,26 @@ footer a {
   max-width:100%;
   overflow-x:auto
 }
+
+/* Keep the essay navigation visible while reading. */
+body:has(.story) .top {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:var(--paper)
+}
+
+body:has(.story) .skip:focus {
+  z-index:11
+}
+
+/* Leave space for the sticky navigation when following section links. */
+:root:has(.story) {
+  scroll-padding-top:6rem
+}
+
+@media(max-width:370px) {
+  :root:has(.story) {
+    scroll-padding-top:7rem
+  }
+}
