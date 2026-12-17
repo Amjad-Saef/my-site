@@ -334,7 +334,7 @@ footer a {
 }
 
 .story .prose {
-  font:normal 1.06rem/1.6 var(--serif)
+  font:normal 1rem/1.55 var(--serif)
 }
 
 .story .prose p {
@@ -344,7 +344,7 @@ footer a {
 
 .story h1 {
   font-weight:700;
-  font-size:clamp(1.9rem,3vw,2.4rem);
+  font-size:clamp(1.75rem,2.5vw,2.25rem);
   line-height:1.12;
   letter-spacing:-.04em
 }
@@ -358,28 +358,28 @@ footer a {
 }
 
 .story .prose h2 {
-  font-size:clamp(1.5rem,2vw,1.75rem);
+  font-size:clamp(1.4rem,1.9vw,1.625rem);
   margin:2rem 0 .65rem
 }
 
 .story .prose h3 {
-  font-size:clamp(1.25rem,1.55vw,1.4rem);
+  font-size:clamp(1.2rem,1.5vw,1.375rem);
   margin:1.55rem 0 .5rem
 }
 
 .story .prose h4 {
-  font-size:clamp(1.15rem,1.4vw,1.25rem);
+  font-size:clamp(1.1rem,1.35vw,1.1875rem);
   margin:1.2rem 0 .45rem
 }
 
 .story .prose :is(h5,h6) {
-  font-size:1.1rem;
+  font-size:1.0625rem;
   font-weight:700;
   margin:1.15rem 0 .4rem
 }
 
 .story figcaption {
-  font-size:.95rem;
+  font-size:.9rem;
   line-height:1.4;
   color:var(--muted);
   margin-top:.5rem
