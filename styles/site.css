@@ -443,7 +443,7 @@ body:has(.story) .skip:focus {
 }
 
 /* Desktop blog typography: exactly 80% of the normal font sizes.
-   Keep the content column, images, and mobile layout at their existing sizes. */
+   Keep the mobile layout at its existing sizes. */
 @media(min-width:681px) {
   body:has(.story, #blog) {
     font-size:.8rem
@@ -463,6 +463,11 @@ body:has(.story) .skip:focus {
 
   body:has(.story, #blog) footer {
     font-size:.72rem
+  }
+
+  /* Match the 80% font scale to the reading column to preserve line lengths. */
+  .story {
+    width:min(calc(80% - 2.4rem),52rem)
   }
 
   .story .prose {
