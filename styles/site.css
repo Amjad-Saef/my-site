@@ -330,7 +330,11 @@ footer a {
 }
 
 .story {
-  max-width:48rem
+  max-width:none
+}
+
+.story .prose p {
+  max-width:none
 }
 
 .story h1 {
