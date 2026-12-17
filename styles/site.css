@@ -640,7 +640,7 @@ body:has(.story) .skip:focus {
   background:color-mix(in srgb,var(--accent) 5%,transparent)
 }
 
-.article-toc .toc-list a[aria-current="location"] {
+.article-toc .toc-list li a[aria-current="location"] {
   border-left-color:var(--accent);
   color:var(--accent);
   background:color-mix(in srgb,var(--accent) 9%,transparent);
@@ -686,7 +686,7 @@ body:has(.story) .skip:focus {
     justify-self:end;
     width:100%;
     max-width:15rem;
-    max-height:calc(100dvh - 7.4rem);
+    max-height:calc(100dvh - 14rem);
     margin:0;
     padding-right:1.15rem;
     display:flex;
@@ -704,14 +704,35 @@ body:has(.story) .skip:focus {
   }
 
   .article-toc .toc-links {
-    display:block;
+    display:flex;
+    flex-direction:column;
     padding:0;
     max-height:none;
     min-height:0;
-    overflow-y:auto
+    overflow:hidden
+  }
+
+  .article-toc .toc-sections {
+    min-height:0;
+    flex:1 1 auto;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scrollbar-width:thin
+  }
+
+  .article-toc .toc-discussion {
+    flex:none;
+    border-top:1px solid var(--rule);
+    padding-top:.3rem;
+    margin-top:.35rem
   }
 
   .article-toc .toc-list a {
     font-size:.72rem
   }
+}
+
+/* Reserve the initial discussion space while the external widget lazy-loads. */
+#hakanai-connect {
+  min-height:14rem
 }

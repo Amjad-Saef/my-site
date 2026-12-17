@@ -28,7 +28,8 @@ $if(story)$
   <div class="toc-title" aria-hidden="true">Contents</div>
   <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="article-toc-links">Contents</button>
   <nav class="toc-links" id="article-toc-links" aria-label="Table of contents">
-    <ul class="toc-list"></ul>
+    <ul class="toc-list toc-sections"></ul>
+    <ul class="toc-list toc-discussion"></ul>
   </nav>
 </aside>
 <article class="story">
@@ -61,7 +62,8 @@ $body$
   (() => {
     const toc = document.querySelector(".article-toc");
     const story = document.querySelector(".story");
-    const list = toc.querySelector(".toc-list");
+    const list = toc.querySelector(".toc-sections");
+    const discussionList = toc.querySelector(".toc-discussion");
     const nav = toc.querySelector(".toc-links");
     const toggle = toc.querySelector(".toc-toggle");
     const header = document.querySelector(".top");
@@ -69,6 +71,7 @@ $body$
     const sections = Array.from(story.querySelectorAll(".prose :is(h2,h3,h4,h5,h6)[id]"));
     const discussion = document.getElementById("discussion");
     if (discussion) sections.push(discussion);
+    else discussionList.hidden = true;
     if (!sections.length) return;
 
     const links = sections.map(section => {
@@ -79,7 +82,7 @@ $body$
       link.href = "#" + encodeURIComponent(section.id);
       link.textContent = section === discussion ? "Discussion" : section.textContent.trim().replace(/\s+/g, " ");
       item.appendChild(link);
-      list.appendChild(item);
+      (section === discussion ? discussionList : list).appendChild(item);
       return link;
     });
     toc.hidden = false;
@@ -104,7 +107,8 @@ $body$
         else break;
       }
       // The final section may be too short to reach the sticky-header threshold.
-      if (discussion && Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 8) {
+      if (discussion && (Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 8 ||
+          (location.hash === "#discussion" && discussion.getBoundingClientRect().top < window.innerHeight - 64))) {
         current = sections.length - 1;
       }
       if (current === active) return;
@@ -114,11 +118,11 @@ $body$
       link.setAttribute("aria-current", "location");
 
       // Keep the active item visible within a long contents list, not by scrolling the page.
-      if (wide.matches) {
-        const panel = nav.getBoundingClientRect();
+      if (wide.matches && sections[current] !== discussion) {
+        const panel = list.getBoundingClientRect();
         const bounds = link.getBoundingClientRect();
-        if (bounds.top < panel.top) nav.scrollTop += bounds.top - panel.top - 8;
-        else if (bounds.bottom > panel.bottom) nav.scrollTop += bounds.bottom - panel.bottom + 8;
+        if (bounds.top < panel.top) list.scrollTop += bounds.top - panel.top - 8;
+        else if (bounds.bottom > panel.bottom) list.scrollTop += bounds.bottom - panel.bottom + 8;
       }
     }
     function schedule() {
