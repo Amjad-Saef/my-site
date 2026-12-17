@@ -343,6 +343,7 @@ footer a {
 }
 
 .story h1 {
+  font-weight:700;
   font-size:clamp(1.9rem,3vw,2.4rem);
   line-height:1.12;
   letter-spacing:-.04em
@@ -351,7 +352,7 @@ footer a {
 /* Explicit essay heading hierarchy, including nested subsections. */
 .story .prose :is(h2,h3,h4,h5,h6) {
   font-family:var(--serif);
-  font-weight:normal;
+  font-weight:700;
   line-height:1.24;
   text-wrap:balance
 }
@@ -373,7 +374,7 @@ footer a {
 
 .story .prose :is(h5,h6) {
   font-size:1.1rem;
-  font-weight:600;
+  font-weight:700;
   margin:1.15rem 0 .4rem
 }
 

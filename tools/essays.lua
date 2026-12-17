@@ -1,5 +1,27 @@
+-- Give the essay links and stylesheet a common revision, derived from source files.
+-- This avoids stale cached pages after an essay or site style changes.
+local function read_file(path)
+  local file = assert(io.open(path, "rb"))
+  local content = file:read("*a")
+  file:close()
+  return content
+end
+
+local function site_version()
+  local paths = {"index.qmd", "blog.qmd", "styles/site.css", "templates/page.html", "tools/essays.lua"}
+  for _, name in ipairs(pandoc.system.list_directory("posts")) do
+    if name:match("%.qmd$") then paths[#paths + 1] = "posts/" .. name end
+  end
+  table.sort(paths)
+  local parts = {}
+  for _, path in ipairs(paths) do
+    parts[#parts + 1] = path .. ":" .. pandoc.utils.sha1(read_file(path))
+  end
+  return pandoc.utils.sha1(table.concat(parts, "\n")):sub(1, 12)
+end
+
 -- Each preview comes from its essay's first paragraph, including inline formatting.
-local function list_posts(div)
+local function list_posts(div, revision)
   if not div.classes:includes("post-list") then return end
   local posts = {}
   for _, name in ipairs(pandoc.system.list_directory("posts")) do
@@ -33,7 +55,7 @@ local function list_posts(div)
   local limit = tonumber(div.attributes.limit) or #posts
   for i = 1, math.min(limit, #posts) do
     local post = posts[i]
-    local url = "posts/" .. post.name:gsub("%.qmd$", ".html")
+    local url = "posts/" .. post.name:gsub("%.qmd$", ".html") .. "?v=" .. revision
     local blocks = pandoc.List({
       pandoc.Header(2, {pandoc.Link(post.title, url)}, pandoc.Attr("", {"essay-title"}))
     })
@@ -48,6 +70,8 @@ local function list_posts(div)
 end
 
 function Pandoc(doc)
+  local revision = site_version()
+  doc.meta["site-version"] = pandoc.MetaString(revision)
   if doc.meta.story then
     local count = 0
     for i, block in ipairs(doc.blocks) do
@@ -61,5 +85,15 @@ function Pandoc(doc)
     end
     error("An essay needs a second paragraph for Continue reading.")
   end
-  return doc:walk({Div = list_posts})
+  local function version_raw_link(el)
+    if el.format == "html" then
+      el.text = el.text:gsub('href="blog%.html"', 'href="blog.html?v=' .. revision .. '"')
+    end
+    return el
+  end
+  return doc:walk({
+    Div = function(div) return list_posts(div, revision) end,
+    RawInline = version_raw_link,
+    RawBlock = version_raw_link
+  })
 end
