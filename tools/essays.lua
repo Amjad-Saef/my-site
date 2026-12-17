@@ -12,6 +12,9 @@ local function site_version()
   for _, name in ipairs(pandoc.system.list_directory("posts")) do
     if name:match("%.qmd$") then paths[#paths + 1] = "posts/" .. name end
   end
+  for _, name in ipairs(pandoc.system.list_directory("assets")) do
+    if name:match("%.svg$") then paths[#paths + 1] = "assets/" .. name end
+  end
   table.sort(paths)
   local parts = {}
   for _, path in ipairs(paths) do
@@ -79,7 +82,12 @@ function Pandoc(doc)
         count = count + 1
         if count == 2 then
           doc.blocks[i] = pandoc.Div({block}, pandoc.Attr("paragraph-two"))
-          return doc
+          return doc:walk({Image = function(img)
+            if img.src:match("^%.%./assets/") and not img.src:find("?", 1, true) then
+              img.src = img.src .. "?v=" .. revision
+            end
+            return img
+          end})
         end
       end
     end

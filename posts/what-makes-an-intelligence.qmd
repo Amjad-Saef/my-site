@@ -134,7 +134,7 @@ I take direct inspiration from the concept of computation here. Maybe [some peop
 
 Also, I find it again inspiring to look into biology. In a process called [neural induction](https://www.ncbi.nlm.nih.gov/books/NBK10823/), stem cells specialise to grow into neurons.\
 
-![Source: OpenStax, Anatomy and Physiology, Figure 3.36.](../assets/neurogenesis.webp){fig-align="center" width="50%"}
+![Adapted from OpenStax, Anatomy and Physiology, Figure 3.36.](../assets/neurogenesis.svg){fig-align="center" width="100%"}
 
 Though alive, already formed neurons cannot replicate themselves (not surprising considering their intricate position inside a huge network). Their purpose, arguably, is only to assist the larger organism in its function; neurons themselves exited the cell cycle. And yet I think it is difficult to deny a neuron's information processing capability.
 

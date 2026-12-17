@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="450" viewBox="0 0 760 450" role="img" aria-labelledby="title description">
+  <title id="title">Stem cell differentiation and induced pluripotency</title>
+  <desc id="description">A totipotent embryonic stem cell develops into a pluripotent embryonic stem cell. Three multipotent lineages differentiate into lung and pancreas, heart muscle and red blood cells, or skin and neurons. Reprogramming adult cells can yield induced pluripotent stem cells. Adapted from OpenStax Anatomy and Physiology, Figure 3.36.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5 0 7Z" fill="#625e57"/></marker>
+    <g id="stem">
+      <circle r="17" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.7"/>
+      <circle r="6.8" cx="-2" cy="1" fill="currentColor" fill-opacity=".45"/>
+    </g>
+    <g id="small-stem">
+      <circle r="11.5" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="1.45"/>
+      <circle r="4.3" cx="-1" cy="1" fill="currentColor" fill-opacity=".48"/>
+    </g>
+  </defs>
+  <g font-family="system-ui, Arial, sans-serif" fill="#282a26" font-size="16" stroke-linecap="round" stroke-linejoin="round">
+    <!-- The two early developmental states. -->
+    <g color="#4B9288">
+      <use href="#stem" x="325" y="35"/>
+      <use href="#stem" x="325" y="104"/>
+    </g>
+    <text x="354" y="40">Totipotent embryonic stem cell</text>
+    <text x="354" y="109">Pluripotent embryonic stem cell</text>
+    <g stroke="#625e57" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+      <path d="M325 54V84"/>
+      <path d="M325 123V141 Q325 150 315 150 H136 Q126 150 126 160 V182"/>
+      <path d="M325 123V182"/>
+      <path d="M325 141 Q325 150 335 150 H514 Q524 150 524 160 V182"/>
+    </g>
+    <!-- Three lineages, each represented by multipotent cells. -->
+    <g text-anchor="middle">
+      <text x="126" y="202" fill="#8b672b">Endoderm lineage</text>
+      <text x="325" y="202" fill="#a26258">Mesoderm lineage</text>
+      <text x="524" y="202" fill="#656db1">Ectoderm lineage</text>
+      <g font-size="13" fill="#625e57">
+        <text x="126" y="221">Multipotent stem cells</text>
+        <text x="325" y="221">Multipotent stem cells</text>
+        <text x="524" y="221">Multipotent stem cells</text>
+      </g>
+    </g>
+    <g color="#BB9049">
+      <use href="#small-stem" x="100" y="245"/><use href="#small-stem" x="126" y="245"/><use href="#small-stem" x="152" y="245"/>
+    </g>
+    <g color="#B7776C">
+      <use href="#small-stem" x="299" y="245"/><use href="#small-stem" x="325" y="245"/><use href="#small-stem" x="351" y="245"/>
+    </g>
+    <g color="#777FC2">
+      <use href="#small-stem" x="498" y="245"/><use href="#small-stem" x="524" y="245"/><use href="#small-stem" x="550" y="245"/>
+    </g>
+    <g stroke="#625e57" stroke-width="1.45" fill="none" marker-end="url(#arrow)">
+      <path d="M126 258V269 Q126 278 117 278 H86 Q80 278 80 285 V304"/>
+      <path d="M126 269 Q126 278 135 278 H166 Q172 278 172 285 V304"/>
+      <path d="M325 258V269 Q325 278 316 278 H285 Q279 278 279 285 V304"/>
+      <path d="M325 269 Q325 278 334 278 H365 Q371 278 371 285 V304"/>
+      <path d="M524 258V269 Q524 278 515 278 H484 Q478 278 478 285 V304"/>
+      <path d="M524 269 Q524 278 533 278 H564 Q570 278 570 285 V304"/>
+    </g>
+    <!-- Differentiated cell types: original, simple vector symbols. -->
+    <g transform="translate(80 335)" stroke="#BB9049" stroke-width="1.7">
+      <circle r="25" fill="#BB9049" fill-opacity=".08"/>
+      <path d="M-3 -13V1L-7 6M3 -13V1L7 6" fill="none"/>
+      <path d="M-5 -6 C-13 -13 -18 3 -17 11 Q-7 17 -5 7Z M5 -6 C13 -13 18 3 17 11 Q7 17 5 7Z" fill="#BB9049" fill-opacity=".35"/>
+    </g>
+    <g transform="translate(172 335)" stroke="#BB9049" stroke-width="1.7">
+      <circle r="25" fill="#BB9049" fill-opacity=".08"/>
+      <path d="M-16 7 C-22 0 -12 -8 -2 -5 C5 -11 17 -8 19 -1 C20 7 11 8 4 5 C-6 13 -15 12 -16 7Z" fill="#BB9049" fill-opacity=".35"/>
+      <path d="M-12 6 Q0 0 13 -1" fill="none" stroke-opacity=".7"/>
+    </g>
+    <g transform="translate(279 335)" stroke="#B7776C" stroke-width="1.5">
+      <circle r="25" fill="#B7776C" fill-opacity=".08"/>
+      <g transform="rotate(-27)">
+        <rect x="-18" y="-13" width="36" height="9" rx="4" fill="#B7776C" fill-opacity=".33"/>
+        <rect x="-18" y="0" width="36" height="9" rx="4" fill="#B7776C" fill-opacity=".33"/>
+        <path d="M-11 -13V-4 M-3 -13V-4 M5 -13V-4 M13 -13V-4 M-11 0V9 M-3 0V9 M5 0V9 M13 0V9" opacity=".8"/>
+      </g>
+    </g>
+    <g transform="translate(371 335)" stroke="#B7776C" stroke-width="1.6">
+      <circle r="25" fill="#B7776C" fill-opacity=".08"/>
+      <ellipse cx="-6" cy="-6" rx="12" ry="8" transform="rotate(-25)" fill="#B7776C" fill-opacity=".5"/>
+      <ellipse cx="-6" cy="-6" rx="5" ry="3" transform="rotate(-25)" fill="none"/>
+      <ellipse cx="6" cy="8" rx="12" ry="8" transform="rotate(18)" fill="#B7776C" fill-opacity=".45"/>
+      <ellipse cx="6" cy="8" rx="5" ry="3" transform="rotate(18)" fill="none"/>
+    </g>
+    <g transform="translate(478 335)" stroke="#777FC2" stroke-width="1.4">
+      <circle r="25" fill="#777FC2" fill-opacity=".08"/>
+      <path d="M-16 -12H16V-5H-16Z M-16 -3H16V5H-16Z M-16 7H16V13H-16Z" fill="#777FC2" fill-opacity=".27"/>
+      <path d="M-8 -12V-5 M4 -12V-5 M-11 -3V5 M0 -3V5 M10 -3V5 M-6 7V13 M6 7V13"/>
+    </g>
+    <g transform="translate(570 335)" stroke="#777FC2" stroke-width="1.7">
+      <circle r="25" fill="#777FC2" fill-opacity=".08"/>
+      <path d="M-4 -1 L-14 -14 M-10 -9L-17 -8 M-11 -10L-12 -17 M-6 1L-17 5 M-12 3L-18 1 M-3 5L-11 15 M-7 10L-6 17 M4 -4L13 -12 M9 -9L8 -17 M10 -9L17 -8 M5 2L21 6" fill="none"/>
+      <circle r="6" fill="#777FC2" fill-opacity=".45"/>
+      <circle r="2.5" fill="#777FC2" stroke="none"/>
+    </g>
+    <g text-anchor="middle" font-size="14.5">
+      <text x="80" y="381">Lung</text><text x="172" y="381">Pancreas</text>
+      <text x="279" y="381">Heart</text><text x="279" y="399">muscle</text><text x="371" y="381">Red blood</text><text x="371" y="399">cell</text>
+      <text x="478" y="381">Skin</text><text x="570" y="381">Neuron</text>
+    </g>
+    <!-- The distinct reprogramming pathway. -->
+    <path d="M709 319V145 Q709 130 694 130H366 Q354 130 345 118" fill="none" stroke="#625e57" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+    <g fill="#625e57" text-anchor="end" font-size="13.5">
+      <text x="700" y="160">Reprogramming</text>
+      <text x="700" y="178">to induced</text>
+      <text x="700" y="196">pluripotency</text>
+    </g>
+    <g transform="translate(709 333)" color="#4B9288"><use href="#small-stem"/></g>
+    <g text-anchor="middle" font-size="13" fill="#625e57">
+      <text x="680" y="368" font-size="14.5" fill="#282a26">Adult cells</text>
+      <text x="680" y="388">Bone marrow, skin,</text>
+      <text x="680" y="405">cord blood,</text>
+      <text x="680" y="422">deciduous teeth</text>
+    </g>
+  </g>
+</svg>
