@@ -253,7 +253,7 @@ $$
 which satisfies $\Phi(x,e) = x$, for the identity $e \in M$, and the **flow property**\
 $$ \Phi(x,\sigma\tau)=\Phi(\Phi(x,\sigma),\tau). $$Let $H=M\times X$ denote the space of **contexts**. Instead of requiring a system to have one particular desirable state, we equip it with a **desirability preorder** $\mathcal D\subseteq H \times H$.
 
-For a machine learning system, desirability might be measured by magnitude of generalisation error, or accuracy of measurements. For a cell, it might be the determined by maintenance of certain biochemical relationships under changing environmental circumstances.
+For a machine learning system, desirability might be measured by magnitude of generalisation error, or accuracy of measurements. For a cell, it might be determined by maintenance of certain biochemical relationships under changing environmental circumstances.
 
 Naturally, $\preceq_{\mathcal D}$ induces a preorder $\preceq_\eta$ on $X$ for any $\eta \in M$: $$x \preceq_\eta y \iff (\eta,x) \preceq_{\mathcal D} (\eta, y)$$We will use this notation to simplify comparisons in the context of the same sensation history.
 
@@ -289,7 +289,7 @@ $$
 
 To state this main result, we first introduce **admissible organisation quotients**.
 
-**Definition 3 (admissible quotient).** Let $p:X\rightarrow Y$ be a surjection. For any $\eta \in M$, equip $Y$ with the quotient preorder $\preceq'_{\eta}$ induced by $p$. Then p is *admissible* if
+**Definition 3 (admissible quotient).** Let $p:X\rightarrow Y$ be a surjection. For any $\eta \in M$, equip $Y$ with the quotient preorder $\preceq'_{\eta}$ induced by $p$. Then $p$ is *admissible* if
 
 - it is compatible with the dynamics of $\Phi$, so for all $a \in M$,\
   $$p(x)=p(y)\implies p(\Phi(x,a))=p(\Phi(y,a))$$
@@ -624,13 +624,13 @@ In this section, I will – without proof – present a theorem about **computin
 \
 The realisation which inspired this section was that several defective examples could be defused by incorporating outputs which could be reused by discriminators of the same kind. I have no perfect explanation for this, but I imagine that such a property induces some kind of mixing relationship on the signal space that prevents too high of a correlation of outputs.
 
-- Imagine a bunch of thermometers. If we assume some kind of measurement error, then sure, their average output can give a better estimate of the actual thermometer. But generally, you do not need more than one thermometer in one room, and if you do, their outputs are highly correlated.
+- Imagine a bunch of thermometers. If we assume some kind of measurement error, then sure, their average output can give a better estimate of the actual temperature. But generally, you do not need more than one thermometer in one room, and if you do, their outputs are highly correlated.
 
 - Another example that inspired me was that of clocks with lights that blink in periods of prime number lengths, which leads to highly asynchronous behaviour. Again, you can make this some kind of "teleological behaviour" and it is not... indiscriminate... but it is still very chaotic. Here, also, we have a high "correlation" of inputs – basically, you cannot control time, so you cannot really feed different inputs to different clocks, and their readouts (time, light) are totally incompatible with their signal.
 
 So I decided to allow discriminators to **emit signals** that other discriminators can receive, and asked:\
 \
-**Question:** Can encode **arbitrary Boolean computation** to an arbitrary degree of accuracy into the dynamics of networks of identical discriminators?
+**Question:** Can we encode **arbitrary Boolean computation** to an arbitrary degree of accuracy into the dynamics of networks of identical discriminators?
 
 **Answer:** Yes, we can! And the result applies to a wide variety of relevant examples:
 
