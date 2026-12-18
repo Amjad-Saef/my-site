@@ -559,7 +559,7 @@ Consider a device whose purpose it is to go off exactly once, only to be useless
 
 We then obtain $\mathcal O=\mathcal O^0\cong\{0,1\}$ and $\mathcal I\cong\{0,1\}$. Interestingly, $\mathcal I_0^0\cong\{0,1\}$, whereas $\mathcal I_1^0$ is trivial. Once it went off, the device cannot acquire any more information.
 
-#### 3.1.1 An indicator with unnecessary information
+#### 3.1.1 A device with unnecessary information
 
 Suppose we additionally equip the indicator with a register recording the entire history of sensations, so $\Phi((x,\eta),a) = (\max(x,a),\eta a)$. Neither its desirability relation nor its original dynamics are affected by this register. Then all four spaces remain unchanged, despite the physical organisation space now being infinite.
 
