@@ -224,6 +224,20 @@ There were a few conditions I had on any candidate definition:
 
 I am not super happy with imposing just some preorder for desirability of reorganisations; I like to say that this is *1960s maths.* However, in this case, the framework itself seemed abstract enough, and a preorder surely must be a special case of any good description of desirable reorganisations.
 
+### 1.10 Edit: A question to the readers
+
+I had forgotten to include one thing, which I thought about a lot while writing this. The question is: what would be a fundamental theorem of intelligent systems? I would be very happy to hear some opinions from the readers, because I have struggled until now to come up with a good idea.
+
+One direction would be a reconstruction theorem, or some kind of 2-out-of-3-suffices result:
+
+- Purpose, information and space of organisations reconstruct valid reorganisation rules. I could imagine this as a justification of e.g. gradient descent from first principles... Or something that helps us discover new learning principles.
+- Or the rearrangement, where information and reorganisation dynamics help us reconstruct the purposiveness of a system.
+- Or, finally, a method which reconstructs the geometry of information relative to the observed reorganisations and the specified purpose.
+
+All of these are substantial problems, but I currently do not know what reasonable conditions for such a theorem would be. Ideally, they would be somewhat approximative, constructive and computationally feasible, so that one can actually apply this in concrete examples.
+
+Let me know what you think!
+
 ## 2. A mathematical theory of discriminating systems
 
 I again want to make a **disclaimer** that I do not think I have found *the* final definition of an intelligence. The more fitting description of the object of study is *discriminating system*, which I will use henceforth. This has the benefit of not being such a loaded term.\
