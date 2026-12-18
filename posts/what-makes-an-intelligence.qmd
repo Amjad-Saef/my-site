@@ -174,7 +174,7 @@ To avoid talking about round squares, marvelling at tautologies, or gazing at [f
 *Can it distinguish a bit?*
 :::
 
-The goal-oriented reorganisations of an intelligent system must be able to answer a yes/no question about the environment. This is the absolute minimum I would need to call anything "intelligent". Correspondingly, the **space of information** and **space of organisations** should both **contain more than two elements**.\
+The goal-oriented reorganisations of an intelligent system must be able to answer a yes/no question about the environment. This is the absolute minimum I would need to call anything "intelligent". Correspondingly, the **space of information** and **space of organisations** should both **contain at least two elements**.\
 \
 A transistor satisfies this, and it is at the very edge of the criterion. Measuring intelligence in terms of distinguished bits inspires some more relational definition of intelligence.
 
@@ -251,19 +251,19 @@ $$
 $$
 
 which satisfies $\Phi(x,e) = x$, for the identity $e \in M$, and the **flow property**\
-$$ \Phi(x,\sigma\tau)=\Phi(\Phi(x,\sigma),\tau). $$Let $H=M\times X$ denote the space of **contexts**. Instead of requiring a system to have one particular desirable state, we equip it with a **desirability preorder** $\mathcal D\subseteq H \times H$.
+$$ \Phi(x,\sigma\tau)=\Phi(\Phi(x,\sigma),\tau). $$Let $H=X\times M$ denote the space of **contexts**. Instead of requiring a system to have one particular desirable state, we equip it with a **desirability preorder** $\mathcal D\subseteq H \times H$.
 
 For a machine learning system, desirability might be measured by magnitude of generalisation error, or accuracy of measurements. For a cell, it might be determined by maintenance of certain biochemical relationships under changing environmental circumstances.
 
-Naturally, $\preceq_{\mathcal D}$ induces a preorder $\preceq_\eta$ on $X$ for any $\eta \in M$: $$x \preceq_\eta y \iff (\eta,x) \preceq_{\mathcal D} (\eta, y)$$We will use this notation to simplify comparisons in the context of the same sensation history.
+Naturally, $\preceq_{\mathcal D}$ induces a preorder $\preceq_\eta$ on $X$ for any $\eta \in M$: $$x \preceq_\eta y \iff (x,\eta) \preceq_{\mathcal D} (y, \eta)$$We will use this notation to simplify comparisons in the context of the same sensation history.
 
 **Remark.** One can make all of this section relative to certain **readouts** or measurements of the organisation, so that we can access $X$ only through maps\
 $$ (r_i)_{i }:X\rightarrow Y_i. $$into e.g. some Hausdorff spaces $(Y_i)_i$. For example, these can correspond to a response to a query, the weights of a neural network, the height of the mercury column in a thermometer or the concentration of a particular protein within a cell. This will become relevant for networks of discriminators.
 
 Again, instead of using the loaded term *intelligence*, I will use the term *discriminator.*
 
-**Definition 2 (discriminator).** The reorganising system $I = (X,M,\Phi, \mathcal D)$ is a discriminator if\
-$$(\eta a, \Phi(x_0,\eta)) \prec_{\mathcal D} (\eta a,\Phi(x_0,\eta a))$$for some initial value $x_0$ and sensation sequences $\eta, a \in M$.
+**Definition 3 (discriminator).** The reorganising system $I = (X,M,\Phi, \mathcal D)$ is a discriminator if\
+$$(\Phi(x_0,\eta), \eta a) \prec_{\mathcal D} (\Phi(x_0,\eta a),\eta a)$$for some initial value $x_0$ and sensation sequences $\eta, a \in M$.
 
 This formalises the notion of "having the capacity to reorganise teleologically concurrently with sensations". In modal logic, the corresponding formula is "there is a possible world in which the system changes to a state that fulfills the goal better than the previous one".
 
@@ -289,7 +289,7 @@ $$
 
 To state this main result, we first introduce **admissible organisation quotients**.
 
-**Definition 3 (admissible quotient).** Let $p:X\rightarrow Y$ be a surjection. For any $\eta \in M$, equip $Y$ with the quotient preorder $\preceq'_{\eta}$ induced by $p$. Then $p$ is *admissible* if
+**Definition 4 (admissible quotient).** Let $p:X\rightarrow Y$ be a surjection. For any $\eta \in M$, equip $Y$ with the quotient preorder $\preceq'_{\eta}$ induced by $p$. Then $p$ is *admissible* if
 
 - it is compatible with the dynamics of $\Phi$, so for all $a \in M$,\
   $$p(x)=p(y)\implies p(\Phi(x,a))=p(\Phi(y,a))$$
@@ -440,7 +440,7 @@ In Theorem 1, it was left open how much structure survives when we lose the equi
 
 We have to sacrifice some of the joint structure that $\mathcal O \times \mathcal I$ had. However, when the equivalent conditions of Theorem 1 hold, the unconditional construction recovers both spaces together with their entire reduced dynamics, up to canonical isomorphism.
 
-**Definition 2 (unconditional information and organisation space).** Fix a reorganising system $I = (X,M,\Phi, \mathcal D)$.
+**Definition 5 (unconditional information and organisation space).** Fix a reorganising system $I = (X,M,\Phi, \mathcal D)$.
 
 1.  We call an equivalence relation $R$ on $X$ an **admissible organisational congruence** if the canonical projection onto the quotient space $X/R$ is admissible, so that this equivalence relation respects the structure of desirable reorganisation.
 
@@ -453,13 +453,13 @@ Let $\mathfrak M_{\mathcal O}$ and $\mathfrak M_{\mathcal I}$ denote the sets of
 
 This definition captures the following intuition: the unconditional organisation space is the coarsest dynamically well-behaved quotient that is compatible with every admissible organisational reduction. Likewise, the unconditional information space is the coarsest monoid quotient that is compatible with every admissible informational reduction. Here, compatibility means that imposing both reductions simultaneously preserves admissibility.
 
-**Theorem 2 (Consistency of the unconditional spaces).** Suppose either of the equivalent conditions of Theorem 1 holds. Then $\mathfrak M_{\mathcal O}=\{\ker\pi_{\mathcal O}\}$ and $\mathfrak M_{\mathcal I}=\{\ker\pi_{\mathcal I}\}.$ Consequently, there are canonical isomorphisms $\mathcal O_\ast \cong \mathcal O$ and $\mathcal I_\ast\cong\mathcal I$ of simultaneously preordered sets and of monoids, respectively. Moreover, these isomorphisms intertwine the reduced dynamics.
+**Theorem 3 (Consistency of the unconditional spaces).** Suppose either of the equivalent conditions of Theorem 1 holds. Then $\mathfrak M_{\mathcal O}=\{\ker\pi_{\mathcal O}\}$ and $\mathfrak M_{\mathcal I}=\{\ker\pi_{\mathcal I}\}.$ Consequently, there are canonical isomorphisms $\mathcal O_\ast \cong \mathcal O$ and $\mathcal I_\ast\cong\mathcal I$ of simultaneously preordered sets and of monoids, respectively. Moreover, these isomorphisms intertwine the reduced dynamics.
 
-*Proof.* Write $R_0\colon =\ker\pi_{\mathcal O}$ and $S_\mathcal{O}\colon =\ker\pi_{\mathcal I}.$
+*Proof.* Write $R_{\mathcal O}\colon =\ker\pi_{\mathcal O}$ and $S_\mathcal{I}\colon =\ker\pi_{\mathcal I}.$
 
 **Claim 1:** $R_\mathcal{O}$ is the largest admissible organisational congruence and hence the unique maximal one.\
 \
-By definition, the projection $\pi_\mathcal{O}$ is admissible, and hence $\mathrm{ker}\,\pi_\mathcal{O}$ is admissible. Now let $R$ be any admissible organisational congruence and let $\pi_R\colon X\rightarrow X/R$ denote the corresponding canonical projection. By admissibility, this projection preserves the flow property. Therefore, the universal property of Theorem 1, applied to the pair $(p_R,\operatorname{id}_M)$, implies existence of a unique map $f$ such that $\pi_{\mathcal O}=f\circ p_R$. In particular, if $p_R$ identifies two elements, so does $\pi_\mathcal{O}$ and hence $R\subseteq R_\mathcal{O}$.
+By definition, the projection $\pi_\mathcal{O}$ is admissible, and hence $\mathrm{ker}\,\pi_\mathcal{O}$ is admissible. Now let $R$ be any admissible organisational congruence and let $\pi_R\colon X\rightarrow X/R$ denote the corresponding canonical projection. By admissibility, this projection preserves the flow property. Therefore, the universal property of Theorem 1, applied to the pair $(\pi_R,\operatorname{id}_M)$, implies existence of a unique map $f$ such that $\pi_{\mathcal O}=f\circ \pi_R$. In particular, if $\pi_R$ identifies two elements, so does $\pi_\mathcal{O}$ and hence $R\subseteq R_\mathcal{O}$.
 
 **Claim 2:** $S_\mathcal{I}$ is an admissible informational congruence. Recall from the proof of Theorem 1 that $$
 aS_\mathcal{I}b
@@ -493,7 +493,7 @@ We conclude that $\mathcal O_\ast=X/R_\mathcal{O}$ and $\mathcal I_\ast=M/S_\mat
 
 On top of it, we once again get a characterisation of discriminators in terms of the size of the unconditional organisation and information spaces.
 
-**Theorem 3 (Unconditional characterisation of discriminators).** Let $I=(X,M,\Phi,\mathcal D)$ be a reorganising system. Then\
+**Theorem 4 (Unconditional characterisation of discriminators).** Let $I=(X,M,\Phi,\mathcal D)$ be a reorganising system. Then\
 $$
 I\text{ is a discriminator}
 \iff |\mathcal O_\ast|\geq 2
@@ -716,7 +716,7 @@ Write $\pi^0_{\mathcal I}$ for the projection onto the instantaneous information
 - For every $n\geq1$, compact $C\subseteq(S^k)^n$ and continuous Boolean function $f:C\to\{0,1\}$ factoring through $(\pi^0_{\mathcal I})^{n}$, there exists, for every $\varepsilon>0$, a finite network $\mathcal N:S^{kn}\to\mathcal P(D)$ satisfying
 
   $$
-  \sup_{u\in K}|\mathcal N(u)(D_{1})-f(u)|<\varepsilon.
+  \sup_{u\in C}|\mathcal N(u)(D_{1})-f(u)|<\varepsilon.
   $$
 
 **Corollary (Universality from individual discrimination).** Suppose that for every pair $u,v\in S^k$ carrying different instantaneous information, there exists a $k$-ary section $T:S^k\to\mathcal P(D)$ of $K$ such that $$
