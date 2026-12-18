@@ -7,9 +7,9 @@ prefix: ../
 
 ## 1. What unites biological intelligence and machine intelligence?
 
-The scientific and technological rollercoaster of the last year forced me (and many others) to abandon some longheld beliefs. I watched with a mix of awe, shock and amusement as LLMs bulldozed longstanding mathematical conjectures, showing that the capabilities far overreached any kind of the ceiling that I had expected.
+The scientific and technological rollercoaster of the last year forced me (and many others) to abandon some long-held beliefs. I watched with a mix of awe, shock and amusement as LLMs bulldozed longstanding mathematical conjectures, showing that the capabilities far overreached any kind of the ceiling that I had expected.
 
-From all I know, only at the start of this year, public models started reliably correcting false pushbacks against their statements. And I know first hand that GPT 5.6 Sol still spat out a non-negligible amount of unqualified statements when it came to research level mathematics. With Astra, this has been all but eliminated.
+From all I know, only at the start of this year, public models started reliably correcting false pushbacks against their statements. And I know first hand that GPT 5.6 Sol still spat out a non-negligible amount of unqualified statements when it came to research-level mathematics. With Astra, this has been all but eliminated.
 
 In a sense, we could witness live – though with a delay to the frontier – how an advanced intelligence was built from something closer to the "stochastic parrot" trope. And it led me to reflect: Is there something that distinguishes this intelligence from ours? *What makes an intelligence artificial?*
 
@@ -41,7 +41,7 @@ It should be evident from this that I do not consider **consciousness** a prereq
 autonomy, memory, whatever notion of rationality, ...
 :::
 
-So I will first ask: *What do a neuron and a thermometer have in common*? I can already spoiler you – I do think there is a qualitative differences between a thermometer and a neuron; be it biological and artifical. But I don't think the difference is very large.\
+So I will first ask: *What do a neuron and a thermometer have in common*? I can already spoiler you – I do think there is a qualitative difference between a thermometer and a neuron; be it biological and artificial. But I don't think the difference is very large.\
 
 ![My current journey. Source: some comment on twitter](../assets/everything-computer.webp){fig-align="center" width="50%"}
 
@@ -49,7 +49,7 @@ So I will first ask: *What do a neuron and a thermometer have in common*? I can 
 
 Not too long ago, I myself would have denied attributing any form of intelligence to a measuring device. It does not really *adapt* to information of its environment in the same way that an animal does – or even a cell. Its behaviour is designed to reproduce properties of the environment in a way that is understandable to an observer; its expressivity depends entirely on the understanding of the observer.
 
-My problem is that I felt similarly about different machine learning architectures. Sure, a neural net captures statistical relations in language, but its just a mirror image. The speakers of a language carry the semantics that this network captures. It's just a word game, the words bear no meaning to this computer program. It doesn't *understand* the way we do.
+My problem is that I felt similarly about different machine learning architectures. Sure, a neural net captures statistical relations in language, but it's just a mirror image. The speakers of a language carry the semantics that this network captures. It's just a word game, the words bear no meaning to this computer program. It doesn't *understand* the way we do.
 
 The common thread of both arguments is that machines are designed to adapt to the environmental relationships perceived by something external to them. In contrast, a motile cell senses a biochemical gradient irrespective of any observer. At first glance, there seems to be something intrinsic about the way in which a cell interacts with its environment, and something extrinsic about the way a machine does.
 
@@ -61,7 +61,7 @@ I want to first start with a criterion that, in my opinion, does not determine i
 
 **Claim 1:** Reactions to some selected properties of the environment cannot alone determine intelligence.
 
-For the sake of the argument, consider again the thermometer. Regardless of whether anyone is there to interpret its readout, its internal organisation changes in a manner that systematically distinguishes different environmental circumstances. And the same can be said about a cell: the presence of a chemical gradients induces certain reorganisations of its biochemical constitution. So, maybe, exactly this mirroring of environmental properties is key – similar to the idea that [every good regulator of a system must be a model of that system](https://www.tandfonline.com/doi/abs/10.1080/00207727008920220)?
+For the sake of the argument, consider again the thermometer. Regardless of whether anyone is there to interpret its readout, its internal organisation changes in a manner that systematically distinguishes different environmental circumstances. And the same can be said about a cell: the presence of a chemical gradient induces certain reorganisations of its biochemical constitution. So, maybe, exactly this mirroring of environmental properties is key – similar to the idea that [every good regulator of a system must be a model of that system](https://www.tandfonline.com/doi/abs/10.1080/00207727008920220)?
 
 This alone cannot be what distinguishes an actively adapting or intelligent system. Any physical system is affected by its environment in more or less structured ways, which reflect properties of the larger system. Just because a rock expands when heated, I do not consider the rock intelligent by itself. Can we maybe find another criterion that distinguishes the intelligence(s) of biological life, e.g. [phylogenetic & ontogenetic intelligence](https://doi.org/10.7551/mitpress/11810.003.0015)?
 
@@ -114,7 +114,7 @@ I claim that this is the core property of intelligence.
 
 **Definition 1 (Intelligence):** Intelligence is the capacity of a system to reorganise teleologically concurrently with sensations.
 
-Then, the common aspects of environments which induce functionally (*teleologically*) similar reconfigurations is the **information** which the cell processes.
+Then, the common aspects of environments which induce functionally (*teleologically*) similar reconfigurations are the **information** which the cell processes.
 
 You can play some word games to support this. Pure *adaptation* is meaningless; adaptation is always related to some focal point. Similarly, *information* does not make sense without knowing what it relates to. And, although the [distinctions are disputed](https://doi.org/10.1037/a0034755), many people subdivide intelligences and e.g. call others *emotionally intelligent,* instead of just *intelligent*. As another example, I'm sure we all heard someone described as "very smart but not very practical". So intuitively, we already grasp that an intelligence is also relative to some goal.
 
@@ -126,11 +126,11 @@ And yes, derived from this, **any entity which we consider alive is intelligent 
 
 It is not a particularly new insight that teleology applies to machine design as well. They are designed with a purpose, and their purpose is directly linked to a designer.
 
-And a natural follow up question is: must a machine pursue a teleology of its own desire to be intelligent? I posit that this is not necessary!
+And a natural follow-up question is: must a machine pursue a teleology of its own desire to be intelligent? I posit that this is not necessary!
 
 **Claim 3:** A system's teleology need not be intrinsic for the system to be intelligent.
 
-I take direct inspiration from the concept of computation here. Maybe [some people disagree](https://plato.stanford.edu/entries/computation-physicalsystems/#EvePhySysCom), but to me, fluids are not designed to be a computer – yet they can (in theory) [perform computation](https://doi.org/10.1093/pnasnexus/pgag131). What matters is whether its physical transformations reliably realise the relevant informational relationships.
+I take direct inspiration from the concept of computation here. Maybe [some people disagree](https://plato.stanford.edu/entries/computation-physicalsystems/#EvePhySysCom), but to me, fluids are not designed to be a computer – yet they can (in theory) [perform computation](https://doi.org/10.1093/pnasnexus/pgag131). What matters is whether their physical transformations reliably realise the relevant informational relationships.
 
 Also, I find it again inspiring to look into biology. In a process called [neural induction](https://www.ncbi.nlm.nih.gov/books/NBK10823/), stem cells specialise to grow into neurons.\
 
@@ -140,7 +140,7 @@ Though alive, already formed neurons cannot replicate themselves (not surprising
 
 An even better case is made by so-called extracellular vesicles. These are [membrane-enclosed particles released by cells, which can carry proteins, lipids and even genetic material to other cells](https://pmc.ncbi.nlm.nih.gov/articles/PMC5318253/). It actually boggles my mind that there is some kind of mechanism like this. And it can actually get surprisingly autonomous: some extracellular vesicles are [their own metabolic units](https://www.nature.com/articles/nchembio.2422)! And they can [receive signals](https://doi.org/10.1073/pnas.2424678122)!
 
-I struggle to differentiate such a vesicle from a little machine that was produced by the cell. It might be wrong to say that a vesicles purpose is "imposed" by the cell, but it certainly fits to say that it is *derived* from it. In any case, I find it difficult to describe the purpose of such a vesicle without reference to a cell of origin.
+I struggle to differentiate such a vesicle from a little machine that was produced by the cell. It might be wrong to say that a vesicle's purpose is "imposed" by the cell, but it certainly fits to say that it is *derived* from it. In any case, I find it difficult to describe the purpose of such a vesicle without reference to a cell of origin.
 
 Provided that we attribute some form of intelligence to such systems, why should we deny it to machines? I, personally, grant an extracellular vesicle some form of teleologically relevant reactions to different sensations, which is synonymous with intelligence to me.
 
@@ -150,7 +150,7 @@ Autonomous machines are weirdly similar to extracellular vesicles. They are prod
 
 ### 1.7 Teleologically reorganising systems
 
-At this point, I think I should describe in more detail what my understanding of a "systems which reorganise teleologically concurrently with sensations" is.
+At this point, I think I should describe in more detail what my understanding of a "system which reorganises teleologically concurrently with sensations" is.
 
 **Reorganisation.** Every intelligence is physically manifested and its processes are embedded into the flow of the physical system it is part of. This imposes some arrow of time, in which sensations arise continuously.
 
@@ -162,7 +162,7 @@ The definition is supposed to apply to non-learning systems like a thermometer, 
 \
 Sensations can be both extrinsically or intrinsically arising. They should respect the arrow of time.
 
-**Teleology.** The teleology is the least clear aspect, in particular for biological lifeforms. For learning algorithms and machines, it is more accessible, since we designed them. Major example include the minimisation of generalisation error of a machine learning system, or the minimisation of measurement error of a sensor. And even in the case of machine intelligence, it gets less clear when we include modeling error.
+**Teleology.** The teleology is the least clear aspect, in particular for biological lifeforms. For learning algorithms and machines, it is more accessible, since we designed them. Major examples include the minimisation of generalisation error of a machine learning system, or the minimisation of measurement error of a sensor. And even in the case of machine intelligence, it gets less clear when we include modelling error.
 
 Importantly, the teleology need not be totally ordered. It should be perfectly fine to have goals which are incomparable or incompatible.
 
@@ -180,7 +180,7 @@ A transistor satisfies this, and it is at the very edge of the criterion. Measur
 
 **Definition 2 (Intelligence):** An intelligence is anything that you can outsource some of your thinking to.
 
-Though it is both circular and vague, I consider this almost a more robust definition of intelligence than the first one. It naturally leads to the follow up question: how much of my thinking can I outsource to it?
+Though it is both circular and vague, I consider this almost a more robust definition of intelligence than the first one. It naturally leads to the follow-up question: how much of my thinking can I outsource to it?
 
 From this, we arrive at a second empirical criterion, of emergent computational capabilities.
 
@@ -371,7 +371,7 @@ Together with the monotonicity of $\pi_{\mathcal O}$, this implies
 
 $$\pi_{\mathcal O}(u)\prec_s^{\pi\_{\mathcal O}}\pi_{\mathcal O}(v).$$
 
-Hence $\pi_{\mathcal O}$ is admissible.. By construction, every admissible $p$ admits a unique factorisation $\pi_{\mathcal O}=f\circ p$. For each $a\in M$, define the transformation $T_a:\mathcal O\to\mathcal O$ by
+Hence $\pi_{\mathcal O}$ is admissible. By construction, every admissible $p$ admits a unique factorisation $\pi_{\mathcal O}=f\circ p$. For each $a\in M$, define the transformation $T_a:\mathcal O\to\mathcal O$ by
 
 $$
 T_a(\pi_{\mathcal O}(x))=\pi_{\mathcal O}(\Phi(x,a)).
@@ -416,7 +416,7 @@ Okay, okay, that was now quite a bit of abstract machinery. Even if you agree th
 \
 Because again, even if you agree that the capacity to reorganise towards a more desirable state is a **necessary** condition, you might reasonably disagree that it is sufficient. After all, you can design some easy counterexamples to the intuition. Attach a light to a clock, which flashes every two seconds, mechanically. Now say that its purpose is to show the time and flash the light when the sun is shining. On average, it reorganises into a more desirable state for around half the year.\
 \
-This example is a bit of an unfavourable; one can say "But light is not part of the sensation space, there is never a reorganisation in reaction to light exposure – only in reaction to passing time!". Another rebuttal is: "The clock is already a discriminator of time; the thought experiment is paradoxical. It defines a nondiscriminating discriminator."
+This example is a bit of an unfavourable example; one can say "But light is not part of the sensation space, there is never a reorganisation in reaction to light exposure – only in reaction to passing time!". Another rebuttal is: "The clock is already a discriminator of time; the thought experiment is paradoxical. It defines a nondiscriminating discriminator."
 
 But I think the general point of the example is valid. The good news is that we can strengthen the conditions on discriminators and retain these stronger conditions under admissible organisational reduction! Define the predicates $$
 \begin{aligned}
@@ -559,7 +559,7 @@ $$
 \{x\mapsto\alpha x+\beta:0<\alpha<1,\;\beta\in\mathbb R\}
 \cup\{\operatorname{id}\},
 $$\
-which is rather unintuitive at first glance. This space of affine transformation comes about from the tension between **memory** of the thermometer ($\alpha x$) and the current desirable state $\beta$. However, if we consider the instantaneous information, we get a desirable example: $$ \mathcal O^0\cong\mathcal I_x^0\cong\mathbb R. $$
+which is rather unintuitive at first glance. This space of affine transformations comes about from the tension between **memory** of the thermometer ($\alpha x$) and the current desirable state $\beta$. However, if we consider the instantaneous information, we get a desirable example: $$ \mathcal O^0\cong\mathcal I_x^0\cong\mathbb R. $$
 
 This is exactly what one would like to see!
 
