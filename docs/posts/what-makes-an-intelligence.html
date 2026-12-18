@@ -360,8 +360,7 @@ came down for me to one basic question:</p>
 able to answer a yes/no question about the environment. This is the
 absolute minimum I would need to call anything “intelligent”.
 Correspondingly, the <strong>space of information</strong> and
-<strong>space of organisations</strong> should both <strong>contain more
-than two elements</strong>.<br />
+<strong>space of organisations</strong> should both <strong>contain at least two elements</strong>.<br />
 <br />
 A transistor satisfies this, and it is at the very edge of the
 criterion. Measuring intelligence in terms of distinguished bits
@@ -495,7 +494,7 @@ for the identity <span class="math inline">\(e \in M\)</span>, and the
 <strong>flow property</strong><br />
 <span class="math display">\[
 \Phi(x,\sigma\tau)=\Phi(\Phi(x,\sigma),\tau). \]</span>Let <span
-class="math inline">\(H=M\times X\)</span> denote the space of
+class="math inline">\(H=X\times M\)</span> denote the space of
 <strong>contexts</strong>. Instead of requiring a system to have one
 particular desirable state, we equip it with a <strong>desirability
 preorder</strong> <span class="math inline">\(\mathcal D\subseteq H
@@ -508,8 +507,8 @@ relationships under changing environmental circumstances.</p>
 induces a preorder <span class="math inline">\(\preceq_\eta\)</span> on
 <span class="math inline">\(X\)</span> for any <span
 class="math inline">\(\eta \in M\)</span>: <span
-class="math display">\[x \preceq_\eta y \iff (\eta,x) \preceq_{\mathcal
-D} (\eta, y)\]</span>We will use this notation to simplify comparisons
+class="math display">\[x \preceq_\eta y \iff (x,\eta) \preceq_{\mathcal
+D} (y, \eta)\]</span>We will use this notation to simplify comparisons
 in the context of the same sensation history.</p>
 <p><strong>Remark.</strong> One can make all of this section relative to
 certain <strong>readouts</strong> or measurements of the organisation,
@@ -523,11 +522,11 @@ or the concentration of a particular protein within a cell. This will
 become relevant for networks of discriminators.</p>
 <p>Again, instead of using the loaded term <em>intelligence</em>, I will
 use the term <em>discriminator.</em></p>
-<p><strong>Definition 2 (discriminator).</strong> The reorganising
+<p><strong>Definition 3 (discriminator).</strong> The reorganising
 system <span class="math inline">\(I = (X,M,\Phi, \mathcal D)\)</span>
 is a discriminator if<br />
-<span class="math display">\[(\eta a, \Phi(x_0,\eta)) \prec_{\mathcal D}
-(\eta a,\Phi(x_0,\eta a))\]</span>for some initial value <span
+<span class="math display">\[(\Phi(x_0,\eta), \eta a) \prec_{\mathcal D}
+(\Phi(x_0,\eta a),\eta a)\]</span>for some initial value <span
 class="math inline">\(x_0\)</span> and sensation sequences <span
 class="math inline">\(\eta, a \in M\)</span>.</p>
 <p>This formalises the notion of “having the capacity to reorganise
@@ -563,7 +562,7 @@ X
 \]</span></p>
 <p>To state this main result, we first introduce <strong>admissible
 organisation quotients</strong>.</p>
-<p><strong>Definition 3 (admissible quotient).</strong> Let <span
+<p><strong>Definition 4 (admissible quotient).</strong> Let <span
 class="math inline">\(p:X\rightarrow Y\)</span> be a surjection. For any
 <span class="math inline">\(\eta \in M\)</span>, equip <span
 class="math inline">\(Y\)</span> with the quotient preorder <span
@@ -871,7 +870,7 @@ class="math inline">\(\mathcal O \times \mathcal I\)</span> had.
 However, when the equivalent conditions of Theorem 1 hold, the
 unconditional construction recovers both spaces together with their
 entire reduced dynamics, up to canonical isomorphism.</p>
-<p><strong>Definition 2 (unconditional information and organisation
+<p><strong>Definition 5 (unconditional information and organisation
 space).</strong> Fix a reorganising system <span class="math inline">\(I
 = (X,M,\Phi, \mathcal D)\)</span>.</p>
 <ol type="1">
@@ -909,7 +908,7 @@ Likewise, the unconditional information space is the coarsest monoid
 quotient that is compatible with every admissible informational
 reduction. Here, compatibility means that imposing both reductions
 simultaneously preserves admissibility.</p>
-<p><strong>Theorem 2 (Consistency of the unconditional spaces).</strong>
+<p><strong>Theorem 3 (Consistency of the unconditional spaces).</strong>
 Suppose either of the equivalent conditions of Theorem 1 holds. Then
 <span class="math inline">\(\mathfrak M_{\mathcal O}=\{\ker\pi_{\mathcal
 O}\}\)</span> and <span class="math inline">\(\mathfrak M_{\mathcal
@@ -919,9 +918,9 @@ O\)</span> and <span class="math inline">\(\mathcal I_\ast\cong\mathcal
 I\)</span> of simultaneously preordered sets and of monoids,
 respectively. Moreover, these isomorphisms intertwine the reduced
 dynamics.</p>
-<p><em>Proof.</em> Write <span class="math inline">\(R_0\colon
+<p><em>Proof.</em> Write <span class="math inline">\(R_{\mathcal O}\colon
 =\ker\pi_{\mathcal O}\)</span> and <span
-class="math inline">\(S_\mathcal{O}\colon =\ker\pi_{\mathcal
+class="math inline">\(S_\mathcal{I}\colon =\ker\pi_{\mathcal
 I}.\)</span></p>
 <p><strong>Claim 1:</strong> <span
 class="math inline">\(R_\mathcal{O}\)</span> is the largest admissible
@@ -936,10 +935,10 @@ class="math inline">\(\pi_R\colon X\rightarrow X/R\)</span> denote the
 corresponding canonical projection. By admissibility, this projection
 preserves the flow property. Therefore, the universal property of
 Theorem 1, applied to the pair <span
-class="math inline">\((p_R,\operatorname{id}_M)\)</span>, implies
+class="math inline">\((\pi_R,\operatorname{id}_M)\)</span>, implies
 existence of a unique map <span class="math inline">\(f\)</span> such
-that <span class="math inline">\(\pi_{\mathcal O}=f\circ p_R\)</span>.
-In particular, if <span class="math inline">\(p_R\)</span> identifies
+that <span class="math inline">\(\pi_{\mathcal O}=f\circ \pi_R\)</span>.
+In particular, if <span class="math inline">\(\pi_R\)</span> identifies
 two elements, so does <span
 class="math inline">\(\pi_\mathcal{O}\)</span> and hence <span
 class="math inline">\(R\subseteq R_\mathcal{O}\)</span>.</p>
@@ -1017,7 +1016,7 @@ class="math inline">\(\square\)</span></p>
 <p>On top of it, we once again get a characterisation of discriminators
 in terms of the size of the unconditional organisation and information
 spaces.</p>
-<p><strong>Theorem 3 (Unconditional characterisation of
+<p><strong>Theorem 4 (Unconditional characterisation of
 discriminators).</strong> Let <span
 class="math inline">\(I=(X,M,\Phi,\mathcal D)\)</span> be a reorganising
 system. Then<br />
@@ -1426,7 +1425,7 @@ class="math inline">\(\varepsilon&gt;0\)</span>, a finite network <span
 class="math inline">\(\mathcal N:S^{kn}\to\mathcal P(D)\)</span>
 satisfying</p>
 <p><span class="math display">\[
-\sup_{u\in K}|\mathcal N(u)(D_{1})-f(u)|&lt;\varepsilon.
+\sup_{u\in C}|\mathcal N(u)(D_{1})-f(u)|&lt;\varepsilon.
 \]</span></p></li>
 </ul>
 <p><strong>Corollary (Universality from individual
