@@ -226,7 +226,7 @@ I am not super happy with imposing just some preorder for desirability of reorga
 
 ### 1.10 Edit: A question to the readers
 
-I had forgotten to include one thing, which I thought about a lot while writing this. The question is: what would be a fundamental theorem of intelligent systems? I would be very happy to hear some opinions from the readers, because I have struggled until now to come up with a good idea.
+I had forgotten to include one thing, which I thought about a lot while writing this. The question is: *what would be a fundamental theorem of intelligent systems?* I would be very happy to hear some opinions from the readers, because I have struggled until now to come up with a good idea.
 
 One direction would be a reconstruction theorem, or some kind of 2-out-of-3-suffices result:
 
