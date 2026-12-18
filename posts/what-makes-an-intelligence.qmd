@@ -724,10 +724,10 @@ Write $\pi^0_{\mathcal I}$ for the projection onto the instantaneous information
 - Every closed, compatible, separation-preserving equivalence $E$ on $S$ satisfies
 
   $$
-  E^k\subseteq\ker\pi^0_{\mathcal I}.
+  E^m\subseteq\ker\pi^0_{\mathcal I}.
   $$
 
-- For every $n\geq1$, compact $C\subseteq(S^k)^n$ and continuous Boolean function $f:C\to\{0,1\}$ factoring through $(\pi^0_{\mathcal I})^{n}$, there exists, for every $\varepsilon>0$, a finite network $\mathcal N:S^{kn}\to\mathcal P(D)$ satisfying
+- For every $n\geq1$, compact $C\subseteq(S^m)^n$ and continuous Boolean function $f:C\to\{0,1\}$ factoring through $(\pi^0_{\mathcal I})^{n}$, there exists, for every $\varepsilon>0$, a finite network $\mathcal N:S^{mn}\to\mathcal P(D)$ satisfying
 
   $$
   \sup_{u\in C}|\mathcal N(u)(D_{1})-f(u)|<\varepsilon.
