@@ -713,7 +713,7 @@ In the following, by a *section* of a kernel, we mean an output obtained by fixi
 
     for all $s \in D_0$, $t \in D_1$.
 
-2.  *Negation.* Suppose there exists a binary section $G:D^2\to\mathcal P(D)$ satisfying
+2.  *Negation.* Suppose there exists a binary section $G:D^2\to\mathcal P(D)$ such that, for every $\mu\in\mathcal P(D)$,
 
     $$\int_{D^2} G(s,t)(D_1)\mu(ds)\mu(dt) = 1-\mu(D_1) \quad\Longleftrightarrow\quad \mu(D_1)\in \{0,1\}.$$
 
