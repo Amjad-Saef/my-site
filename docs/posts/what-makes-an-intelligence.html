@@ -700,8 +700,8 @@ existence of the desired separator. Set <span class="math display">\[
 b(z)=\begin{cases} 1 &amp; \pi_{\mathcal O}(v)\preceq_s^{\pi_{\mathcal
 O}}\pi_{\mathcal O}(z) \\ 0 &amp; \text{else}\end{cases}.
 \]</span><br />
-This map is monotone with respect to <span
-class="math inline">\(\preceq_s^{\pi_{\mathcal O}}\)</span> and has the
+By definition of the quotient preorder, this map is monotone with respect to <span
+class="math inline">\(\preceq_s\)</span> and has the
 required evaluations. The factorisation property follows by noting that
 <span class="math inline">\(b = \bar b \circ \pi_\mathcal{O}\)</span>.
 Thus, the universal property, applied to <span
@@ -926,8 +926,7 @@ I}=\{\ker\pi_{\mathcal I}\}.\)</span> Consequently, there are canonical
 isomorphisms <span class="math inline">\(\mathcal O_\ast \cong \mathcal
 O\)</span> and <span class="math inline">\(\mathcal I_\ast\cong\mathcal
 I\)</span> of simultaneously preordered sets and of monoids,
-respectively. Moreover, these isomorphisms intertwine the reduced
-dynamics.</p>
+respectively. Via these isomorphisms, the reduced dynamics on <span class="math inline">\(\mathcal O\times\mathcal I\)</span> canonically induce reduced dynamics on <span class="math inline">\(\mathcal O_\ast \times\mathcal I_\ast\)</span>.</p>
 <p><em>Proof.</em> Write <span class="math inline">\(R_{\mathcal O}\colon
 =\ker\pi_{\mathcal O}\)</span> and <span
 class="math inline">\(S_\mathcal{I}\colon =\ker\pi_{\mathcal
@@ -1071,7 +1070,7 @@ O_\ast^0:=\operatorname{im}J_\ast.\)</span></p>
 <p>To capture instantaneous information, we now equip the space of
 nonempty sensation histories <span
 class="math inline">\(M_+:=M\setminus\{e\}\)</span> with a topology and
-assume that histories admit restrictions to initial segments. For a
+assume that histories admit restrictions to initial segments. This in particular means that there is no time-reversal (i.e. <span class="math inline">\(ab=e\)</span> implies <span class="math inline">\(a=b=e\)</span>) in the monoid. For a
 fixed organisation <span class="math inline">\(\omega\in\mathcal
 O_\ast\)</span>, write <span
 class="math inline">\(\Gamma_\omega(a)\)</span> for the trajectory of
@@ -1156,12 +1155,12 @@ class="math inline">\(\alpha x\)</span>) and the current desirable state
 instantaneous information, we get a desirable example: <span
 class="math display">\[ \mathcal O^0\cong\mathcal I_x^0\cong\mathbb R.
 \]</span></p>
-<p>This is exactly what one would like to see!</p>
+<p>This is exactly what one would like to see! Here, the topology on the sensation monoid is the natural choice: the topology of uniform convergence on each finite interval.</p>
 <h3 id="the-kalman-filter">3.3 The Kalman filter</h3>
-<p>Consider a linear Kalman filter estimating a state in <span
+<p>Consider a Kalman filter estimating a state in <span
 class="math inline">\(\mathbb R^d\)</span> from observations in <span
-class="math inline">\(\mathbb R^p\)</span>. Let <span
-class="math inline">\(M=(\mathbb R^p)^*\)</span>, equipped with the
+class="math inline">\(\mathbb R^p\)</span> in the linear Gaussian setting. Let <span
+class="math inline">\(M=(\mathbb R^p)^*\)</span> be the free monoid equipped with the
 disjoint union topology, and represent the current organisation by the
 estimated mean <span class="math inline">\(\mu\)</span> and covariance
 <span class="math inline">\(P\)</span>. Given an observation <span
@@ -1171,11 +1170,11 @@ K&amp;=P^-H^\top(HP^-H^\top+R)^{-1},\\ \Phi((\mu,P),s)&amp;=
 \left(A\mu+K(s-HA\mu),(I-KH)P^-\right), \end{aligned} \]</span>where
 <span class="math inline">\(A,H,Q,R\)</span> denote the state transition
 matrix, observation matrix, process noise covariance and measurement
-noise covariance, respectively.</p>
+noise covariance, respectively. We assume that <span class="math inline">\(R\)</span> is positive definite.</p>
 <p>For a sensation sequence <span class="math inline">\(\sigma\)</span>
 of length <span class="math inline">\(n\)</span>, equip the organisation
 space with the preorder <span class="math display">\[
-(\mu,P)\preceq_\sigma(\nu,Q&#39;)
+\mu\preceq_\sigma\nu
 \iff
 \mathbb E[\|z_n-\mu\|^2\mid\sigma]
 \geq
