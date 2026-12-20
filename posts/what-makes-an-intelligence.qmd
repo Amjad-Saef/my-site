@@ -672,13 +672,13 @@ We assume that the kernel is continuous. This kernel arises through the chain of
 \
 **Remark.** Since we can control constant inputs, this framework can allow for weights $(\mathbf w_u)_{u \in \mathcal N}$ between the outputs and inputs of discriminators, exactly as in a neural net. One just needs to enlarge the signal space with such weights.
 
-By composition of Markov kernels, every such network with $k$ inputs and one designated output induces a Markov kernel $\mathcal K \colon S^k \rightarrow \mathcal P(S)$. Now fix an initial organisation $x \in X$ and an input arity $k \geq 1$. Let $r:X\to S$ be the emitted signal of the organisation. Recall that every desirable reorganisation $z_0 \prec_\eta z_1$ admits a canonical monotone Boolean separator
+By composition of Markov kernels, every such network with $k$ inputs and one designated output induces a Markov kernel $\mathcal N \colon S^k \rightarrow \mathcal P(S)$. Now fix an initial organisation $x \in X$ and an input arity $k \geq 1$. Let $r:X\to S$ be the emitted signal of the organisation. Let $\pi_{\mathcal O_\ast}:X\to\mathcal O_\ast$ denote the unconditional organisational projection. Recall that every desirable reorganisation $z_0 \prec_\eta z_1$ admits a canonical monotone Boolean separator
 
 $$
 b(z)=\mathbf 1_{\{
-\pi_{\mathcal O}(z_1)
+\pi_{\mathcal O_\ast}(z_1)
 \preceq'_\eta
-\pi_{\mathcal O}(z)
+\pi_{\mathcal O_\ast}(z)
 \}}.
 $$\
 **Assumption.** We assume that there is a compact domain $D\subseteq S$ and a continuous surjection $b_D:D\rightarrow\{0,1\}$ such that $b_D \circ r = b$ on $r^{-1}(D)$. Write $D_i=b_D^{-1}(i)$. The following picture illustrates the behaviour, where the separation induced by $b$ can be reused.
@@ -717,7 +717,7 @@ In the following, by a *section* of a kernel, we mean an output obtained by fixi
 
     $$\int_{D^2} G(s,t)(D_1)\mu(ds)\mu(dt) = 1-\mu(D_1) \quad\Longleftrightarrow\quad \mu(D_1)\in \{0,1\}.$$
 
-Write $\pi^0_{\mathcal I}$ for the projection onto the instantaneous information space.
+Let $\iota:S^m\to M_+$ denote the embedding of signals into the sensation monoid. For an initial organisation $x$, write $\pi_{\mathcal I}^0$ for the composition of $\iota$ with the corresponding unconditional instantaneous information projection.
 
 **Theorem (universal Boolean computation).** Under the above assumptions, the following are equivalent.
 
@@ -727,12 +727,12 @@ Write $\pi^0_{\mathcal I}$ for the projection onto the instantaneous information
   E^m\subseteq\ker\pi^0_{\mathcal I}.
   $$
 
-- For every $n\geq1$, compact $C\subseteq(S^m)^n$ and continuous Boolean function $f:C\to\{0,1\}$ factoring through $(\pi^0_{\mathcal I})^{n}$, there exists, for every $\varepsilon>0$, a finite network $\mathcal N:S^{mn}\to\mathcal P(D)$ satisfying
+- For every $k\geq1$, compact $C\subseteq S^k$ and continuous Boolean function $f:C\to\{0,1\}$ factoring through $(\pi^0_{\mathcal I})^n\circ P$ for some $n\geq1$ and map $P:S^k\to(S^m)^n$ whose components are coordinate projections or constants, there exists, for every $\varepsilon>0$, a finite network $\mathcal N:S^k\to\mathcal P(D)$ satisfying
 
   $$
   \sup_{u\in C}|\mathcal N(u)(D_{1})-f(u)|<\varepsilon.
   $$
 
-**Corollary (Universality from individual discrimination).** Suppose that for every pair $u,v\in S^k$ carrying different instantaneous information, there exists a $k$-ary section $T:S^k\to\mathcal P(D)$ of $K$ such that $$
+**Corollary (Universality from individual discrimination).** Suppose that for every pair $u,v\in S^m$ carrying different instantaneous information, there exists an $m$-ary section $T:S^m\to\mathcal P(D)$ of $K$ such that $$
 T(u)(D_1)\neq T(v)(D_1).
 $$ Then universal Boolean computation on the instantaneous information space is possible.
