@@ -9,7 +9,7 @@ In the [last post](https://amjad-saef.github.io/my-site/posts/what-makes-an-inte
 
 Already while writing that post, I was aware of mechanical or malfunctioning systems that fall under the definition.
 
-- An important example was that of a clock + flashlight whose purpose it is light up during daylight. This was the main example from Section 2.2. The catch is, that it just mechanically lights up every two second. So about half the year, the clock reorganises into a more desirable state every two seconds.
+- An important example was that of a clock + flashlight whose purpose it is light up during daylight. This was the main example from Section 2.2. The catch is, that it just mechanically lights up every two seconds. So about half the year, the clock reorganises into a more desirable state every two seconds.
 - Another example, which I had not included, was that of a binary register, which is supposed to write the first incoming bit. However, it has a delay. It saves the first incoming bit and only writes it $n$ steps later.\
   \
   This is still the kind of mechanical system which I would like to include. There is one problem though: its instantaneous information space is trivial throughout, despite being nontrivial.
@@ -38,7 +38,7 @@ After some thinking, I realised that this is because the current specification o
 
 ### 1.2 Self-contained systems
 
-What needs to be ensured thereby is not that the global organisational state is encoded through some mysterious sequence of possible future states, but through a current state which encodes all information about how it would evolve through different sensations. This might at first sound like a tautologous reformulation, but the difference is that the latter definition is supposed to be characterise **self-containedness.**
+What needs to be ensured thereby is not that the global organisational state is encoded through some mysterious sequence of possible future states, but through a current state which encodes all information about how it would evolve through different sensations. This might at first sound like a tautologous reformulation, but the difference is that the latter definition is supposed to characterise **self-containedness.**
 
 The current state of a neural network does **not** just consist of parameters like weights and activation functions. It also includes the information about how it would update under different sensations – the learning system must include the learning algorithm itself, else it doesn't *reorganise*, it would *be reorganised*.
 
@@ -195,13 +195,13 @@ $$ This yields a canonical factorisation $M \overset{\widehat P}{\rightarrow} \m
 
 We have now seen that Markovianity suffices both to characterise mechanical systems through their instantaneous information spaces and to reconstruct global information from instantaneous information.
 
-What happens if we require relative Markovianity for every reorganisation law? We recover precisely the injectivity of $\widetilde J_\ast$!
+What happens if we require relative Markovianity for every reorganisation law? We recover precisely the injectivity of the observation map!
 
-For this purpose, fix the organisational space $\mathcal O_\ast$. We allow arbitrary reorganisation actions on $\mathcal O_\ast$ satisfying the regularity assumptions of Section 2, including their discrete-time analogues with discrete sensation histories. However, we assume that $\widetilde J_\ast$ remains fixed.
+For this purpose, fix the organisational space $\mathcal O_\ast$ and an observation map $K:\mathcal O_\ast\to Y$. We allow arbitrary reorganisation actions on $\mathcal O_\ast$ satisfying the regularity assumptions of Section 2, including their discrete-time analogues with discrete sensation histories. Throughout this section we use $K$ in place of $\widetilde J_\ast$ in the definitions of Markovianity and instantaneous information. We may take $K=J_\ast$ or $K=\widetilde J_\ast$ computed once from the original action and held fixed as the reorganisation law varies.
 
 **Theorem (Universal characterisation of Markovianity).** The following are equivalent.
 
-- **(i)** $\widetilde J_\ast$ is injective.
+- **(i)** $K$ is injective.
 
 - **(ii)** For every such reorganisation law, global information can be reconstructed from instantaneous information, i.e. there exists a monoid homomorphism $\rho:\widehat P(M)\rightarrow\mathcal I_\ast$ satisfying $\pi_{\mathcal I_\ast}=\rho\circ\widehat P.$
 
@@ -211,19 +211,17 @@ For this purpose, fix the organisational space $\mathcal O_\ast$. We allow arbit
 
 $(ii)\Rightarrow(iii)$. Suppose that all instantaneous information spaces are trivial. Then $\operatorname{im}P$ is a singleton, so two information sequences coincide precisely when their times coincide. Consequently, $\widehat P(M)\cong\tau(M)$ canonically as monoids. By (ii), the information projection therefore factors through duration, and the system is entirely determined by time. Conversely, if the system is entirely determined by time, its instantaneous information spaces are trivial, independently of Markovianity.
 
-$(iii)\Rightarrow(i)$. Suppose that $\widetilde J_\ast$ is not injective. Then there exist distinct organisations $\omega_0,\omega_1\in\mathcal O_\ast$ such that $$
-\widetilde J_\ast(\omega_0)=\widetilde J_\ast(\omega_1).
+$(iii)\Rightarrow(i)$. Suppose that $K$ is not injective. Then there exist distinct organisations $\omega_0,\omega_1\in\mathcal O_\ast$ such that $$
+K(\omega_0)=K(\omega_1).
 $$
 
 Consider the free monoid $M=\{0,1\}^\ast$ with duration given by word length and the reorganisation action generated by $\Phi_\ast(\omega,0)=\omega_0$ and $\Phi_\ast(\omega,1)=\omega_1$ for every $\omega\in\mathcal O_\ast$. Since the two elementary sensations induce identical dynamical trajectories from every initial organisation, we have $p_\omega(0)=p_\omega(1).$ Since this function is, by construction, invariant under extension, every nonempty sensation history therefore conveys identical instantaneous information. Thus $|\mathcal I_{\ast,\omega}^0|=1$ for all organisations $\omega$. On the other hand, $\Phi_\ast(\omega,0)\neq\Phi_\ast(\omega,1),$ although both sensations have duration one. This contradicts (iii).
 
 ### 5 How do examples fare?
 
-The interesting thing which happens is that if we include Markovianity, this forces us to reconsider the structure of our examples. In my experience, the model needs to be much better specified and more consistent to work.\
-\
-For example, the gradient descent/neural network example doesn't even fit Markovianity if we include the algorithm/update step specification. And this has good reasons: the model I employed in the last post was incoherent in the sense that the loss function was stochastic, corresponding to stochastic samples of training data and evolution of the neural net, while the model itself was deterministic.
+Let us return to the neural network from Section 1.1. Two networks with the same loss today may respond differently to the same training example. The dynamical observation map $\widetilde J_\ast$ distinguishes them whenever that difference shows up in a future loss profile.
 
-The conclusion clears up if we either consider sensation sequence dependency of loss, and make it empirical, or use a stochastic description with states as distributions. Notably, in both cases, the information and organisation spaces retain their symmetries.
+In the first example, we follow the distribution of the weights under stochastic gradient descent. In the second, we keep track of the training data used to compute each empirical gradient.
 
 #### 5.1 A neural network under stochastic gradient descent
 
@@ -248,10 +246,11 @@ $$ for each $a \in \mathcal Z$. Equip organisations with the natural sensation-d
 Under the dynamical observation map $\widetilde J_\ast$, two states $(\theta, \eta)$ and $(\theta', \eta')$ are identified if and only if they yield identical empirical loss profiles along every future sequence $s \in \mathcal Z^\ast$. Because $M = \mathcal Z^\ast$ is discrete, no continuity assumption is needed, and $$
 \mathcal I_{\ast,(\theta,\eta)}^0 \cong \left\{\widetilde J_\ast(T_a(\theta, \eta)) : a \in \mathcal Z\right\}.
 $$
+Thus the system is Markovian with respect to $\widetilde J_\ast$ under the unmodified empirical-loss preorder.
 
 #### 5.3 Where Markovianity does not help
 
-Markovianity is great in that it lets us exclude some clearly determined systems. Also, it seems to relatively reliable catch misspecified models or hidden information. But there are still many "counterexamples" to the current definition, and one is quite close to the blinking clock.
+Markovianity is great in that it lets us exclude some clearly determined systems. Also, it seems to relatively reliably catch misspecified models or hidden information. But there are still many "counterexamples" to the current definition, and one is quite close to the blinking clock.
 
 Imagine a fridge that is supposed to keep its contents cold, but whose cooling mechanism is accidentally wired to the light switch. Whenever the light turns on, the fridge warms up. Whenever the light turns off, it cools down. If we equip the fridge with the goal of staying cold, we immediately obtain a Markovian discriminator. Still, there is a somewhat orthogonal dimension to its behaviour, relative to teleology.
 

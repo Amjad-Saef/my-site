@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Discriminators: Markovianity, Mechanics and Misspecification</title>
-<link rel="stylesheet" href="../styles/site.css?v=773b975fe56a">
+<link rel="stylesheet" href="../styles/site.css?v=01f07f18e0e4">
 
 <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
 type="text/javascript"></script>
@@ -14,9 +14,9 @@ type="text/javascript"></script>
 <header class="top"><div class="shell bar">
 <span class="page-label">Blog</span>
 <nav aria-label="Main navigation">
-<a href="../index.html?v=773b975fe56a">Home</a>
+<a href="../index.html?v=01f07f18e0e4">Home</a>
 <a href="../research.html">Research</a>
-<a href="../blog.html?v=773b975fe56a" aria-current="page">Blog</a>
+<a href="../blog.html?v=01f07f18e0e4" aria-current="page">Blog</a>
 <a href="../cv.html">CV</a>
 </nav></div></header>
 <main id="content" tabindex="-1" class="shell inner">
@@ -28,7 +28,7 @@ type="text/javascript"></script>
   </nav>
 </aside>
 <article class="story">
-<a class="secondary" href="../blog.html?v=773b975fe56a">All posts</a>
+<a class="secondary" href="../blog.html?v=01f07f18e0e4">All posts</a>
 <h1>Discriminators: Markovianity, Mechanics and Misspecification</h1>
 
 <div class="prose">
@@ -46,9 +46,9 @@ malfunctioning systems that fall under the definition.</p>
 <ul>
 <li>An important example was that of a clock + flashlight whose purpose
 it is light up during daylight. This was the main example from Section
-2.2. The catch is, that it just mechanically lights up every two second.
-So about half the year, the clock reorganises into a more desirable
-state every two seconds.</li>
+2.2. The catch is, that it just mechanically lights up every two
+seconds. So about half the year, the clock reorganises into a more
+desirable state every two seconds.</li>
 <li>Another example, which I had not included, was that of a binary
 register, which is supposed to write the first incoming bit. However, it
 has a delay. It saves the first incoming bit and only writes it <span
@@ -109,7 +109,7 @@ organisational state is encoded through some mysterious sequence of
 possible future states, but through a current state which encodes all
 information about how it would evolve through different sensations. This
 might at first sound like a tautologous reformulation, but the
-difference is that the latter definition is supposed to be characterise
+difference is that the latter definition is supposed to characterise
 <strong>self-containedness.</strong></p>
 <p>The current state of a neural network does <strong>not</strong> just
 consist of parameters like weights and activation functions. It also
@@ -586,20 +586,26 @@ class="math inline">\(M\overset{\tau}{\rightarrow}\mathbb R_{\ge 0}
 mechanical systems through their instantaneous information spaces and to
 reconstruct global information from instantaneous information.</p>
 <p>What happens if we require relative Markovianity for every
-reorganisation law? We recover precisely the injectivity of <span
-class="math inline">\(\widetilde J_\ast\)</span>!</p>
+reorganisation law? We recover precisely the injectivity of the
+observation map!</p>
 <p>For this purpose, fix the organisational space <span
-class="math inline">\(\mathcal O_\ast\)</span>. We allow arbitrary
-reorganisation actions on <span class="math inline">\(\mathcal
+class="math inline">\(\mathcal O_\ast\)</span> and an observation map
+<span class="math inline">\(K:\mathcal O_\ast\to Y\)</span>. We allow
+arbitrary reorganisation actions on <span class="math inline">\(\mathcal
 O_\ast\)</span> satisfying the regularity assumptions of Section 2,
 including their discrete-time analogues with discrete sensation
-histories. However, we assume that <span
-class="math inline">\(\widetilde J_\ast\)</span> remains fixed.</p>
+histories. Throughout this section we use <span
+class="math inline">\(K\)</span> in place of <span
+class="math inline">\(\widetilde J_\ast\)</span> in the definitions of
+Markovianity and instantaneous information. We may take <span
+class="math inline">\(K=J_\ast\)</span> or <span
+class="math inline">\(K=\widetilde J_\ast\)</span> computed once from
+the original action and held fixed as the reorganisation law varies.</p>
 <p><strong>Theorem (Universal characterisation of
 Markovianity).</strong> The following are equivalent.</p>
 <ul>
-<li><p><strong>(i)</strong> <span class="math inline">\(\widetilde
-J_\ast\)</span> is injective.</p></li>
+<li><p><strong>(i)</strong> <span class="math inline">\(K\)</span> is
+injective.</p></li>
 <li><p><strong>(ii)</strong> For every such reorganisation law, global
 information can be reconstructed from instantaneous information,
 i.e. there exists a monoid homomorphism <span
@@ -626,11 +632,11 @@ system is entirely determined by time. Conversely, if the system is
 entirely determined by time, its instantaneous information spaces are
 trivial, independently of Markovianity.</p>
 <p><span class="math inline">\((iii)\Rightarrow(i)\)</span>. Suppose
-that <span class="math inline">\(\widetilde J_\ast\)</span> is not
-injective. Then there exist distinct organisations <span
+that <span class="math inline">\(K\)</span> is not injective. Then there
+exist distinct organisations <span
 class="math inline">\(\omega_0,\omega_1\in\mathcal O_\ast\)</span> such
 that <span class="math display">\[
-\widetilde J_\ast(\omega_0)=\widetilde J_\ast(\omega_1).
+K(\omega_0)=K(\omega_1).
 \]</span></p>
 <p>Consider the free monoid <span
 class="math inline">\(M=\{0,1\}^\ast\)</span> with duration given by
@@ -649,21 +655,14 @@ the other hand, <span
 class="math inline">\(\Phi_\ast(\omega,0)\neq\Phi_\ast(\omega,1),\)</span>
 although both sensations have duration one. This contradicts (iii).</p>
 <h3 id="how-do-examples-fare">5 How do examples fare?</h3>
-<p>The interesting thing which happens is that if we include
-Markovianity, this forces us to reconsider the structure of our
-examples. In my experience, the model needs to be much better specified
-and more consistent to work.<br />
-<br />
-For example, the gradient descent/neural network example doesn’t even
-fit Markovianity if we include the algorithm/update step specification.
-And this has good reasons: the model I employed in the last post was
-incoherent in the sense that the loss function was stochastic,
-corresponding to stochastic samples of training data and evolution of
-the neural net, while the model itself was deterministic.</p>
-<p>The conclusion clears up if we either consider sensation sequence
-dependency of loss, and make it empirical, or use a stochastic
-description with states as distributions. Notably, in both cases, the
-information and organisation spaces retain their symmetries.</p>
+<p>Let us return to the neural network from Section 1.1. Two networks
+with the same loss today may respond differently to the same training
+example. The dynamical observation map <span
+class="math inline">\(\widetilde J_\ast\)</span> distinguishes them
+whenever that difference shows up in a future loss profile.</p>
+<p>In the first example, we follow the distribution of the weights under
+stochastic gradient descent. In the second, we keep track of the
+training data used to compute each empirical gradient.</p>
 <h4 id="a-neural-network-under-stochastic-gradient-descent">5.1 A neural
 network under stochastic gradient descent</h4>
 <p>Consider a neural network <span
@@ -727,11 +726,13 @@ Z^\ast\)</span> is discrete, no continuity assumption is needed, and
 <span class="math display">\[
 \mathcal I_{\ast,(\theta,\eta)}^0 \cong \left\{\widetilde
 J_\ast(T_a(\theta, \eta)) : a \in \mathcal Z\right\}.
-\]</span></p>
+\]</span> Thus the system is Markovian with respect to <span
+class="math inline">\(\widetilde J_\ast\)</span> under the unmodified
+empirical-loss preorder.</p>
 <h4 id="where-markovianity-does-not-help">5.3 Where Markovianity does
 not help</h4>
 <p>Markovianity is great in that it lets us exclude some clearly
-determined systems. Also, it seems to relatively reliable catch
+determined systems. Also, it seems to relatively reliably catch
 misspecified models or hidden information. But there are still many
 “counterexamples” to the current definition, and one is quite close to
 the blinking clock.</p>
@@ -746,7 +747,7 @@ teleology.</p>
 model of discriminating behaviour is wrong. At least, it seems that
 we’re climbing up the ladder specified in this graphic:</p>
 <figure>
-<img src="../assets/levin_graphic.webp?v=773b975fe56a"
+<img src="../assets/levin_graphic.webp?v=01f07f18e0e4"
 style="width:80.0%" data-fig-align="center"
 alt="Levin &amp; Resnik, Mind Everywhere: A Framework for Conceptualizing Goal-Directedness in Biology and Other Domains — Part One, Biol Theory. 2026" />
 <figcaption aria-hidden="true">Levin &amp; Resnik, Mind Everywhere: A
