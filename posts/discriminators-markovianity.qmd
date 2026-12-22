@@ -26,19 +26,19 @@ As my biggest fear about extra conditions is that I work on an [ever more compli
 
 The binary register with hidden memory bothered me in particular. It shouldn't be possible that a discriminator has literally no information that is relevant directly after receiving it – despite receiving nontrivial information *directly* with the first signal.
 
-So I started investigating: *what goes wrong here*? There should be a condition which ensures that any "memory" is immediately available to the discriminating system and not *hidden*. That means, registering anything with influence on future reorganisations should *already* constitute a reorganisation. Another way to say this is that the current organisation should **entirely** determine future reorganisations. This property was not at all satisfied by the discriminators I studied.
+So I started investigating: *what goes wrong here*? The register has already stored the bit. Why should we have to wait for it to write the bit before we can say that it has acquired information?
 
-This includes some of the examples in Section 3.
+The same question arises in some of the examples in Section 3 of the last post.
 
 ### 1.1 The neural network
 
 As derived in Example 3.4, the neural network's organisational space and instantaneous organisations differ. In particular, the current organisational state is canonically isomorphic to the space of sequences of reorganisations, which is quite a lot. In contrast, the instantaneous organisation space was just equivalent to the current generalisation error.
 
-After some thinking, I realised that this is because the current specification of its organisation is **not exhaustive**. That means that – although there is information that is sufficient to describe the update step under the gradient descent algorithm – the organisation itself does not contain all necessary information.
+The current generalisation error alone tells us very little about how the network will respond to the next training example.
 
 ### 1.2 Self-contained systems
 
-What needs to be ensured thereby is not that the global organisational state is encoded through some mysterious sequence of possible future states, but through a current state which encodes all information about how it would evolve through different sensations. This might at first sound like a tautologous reformulation, but the difference is that the latter definition is supposed to characterise **self-containedness.**
+At first I thought we needed an additional condition to characterise **self-containedness**. As we will see, the unconditional organisation space already gives us the property I was looking for.
 
 The current state of a neural network does **not** just consist of parameters like weights and activation functions. It also includes the information about how it would update under different sensations – the learning system must include the learning algorithm itself, else it doesn't *reorganise*, it would *be reorganised*.
 
@@ -64,16 +64,35 @@ $$which sends each organisation to its full future desirability profile under ev
 \mathcal R_t(\omega):=\{\Phi_\ast(\omega,a):a\in M,\ \tau(a)=t\}.
 $$We call $D$ Markovian if the restriction of $\widetilde J_\ast$ to $\mathcal R_t(\omega)$ is injective for every $\omega$ and $t$.
 
+**Theorem (automatic Markovianity).** On the unconditional organisation space, $\widetilde J_\ast$ is injective. In particular, every discriminator is Markovian in the above sense.
+
+*Proof.* Fix a maximal admissible organisational congruence $R$ as in Definition 5 of the last post. Write $\Phi_R$ for the action on $X/R$ and $\sim_s^R$ for equivalence under its quotient preorder at $s$. For $u,v\in X/R$, put
+$$
+u\equiv_R v
+\iff
+\Phi_R(u,a)\sim_s^R\Phi_R(v,a)
+\quad\text{for all }a,s\in M.
+$$
+This equivalence respects the dynamics, since applying $b$ first simply replaces $a$ by $ba$. Taking $a=e$ shows that equivalent states are tied under every quotient preorder. Each preorder therefore descends to $(X/R)/{\equiv_R}$ by comparing representatives, preserving every strict comparison. Hence the composite projection $X\to X/R\to (X/R)/{\equiv_R}$ is admissible. By maximality of $R$, $\equiv_R$ is equality.
+
+Now $R_\ast$ is the intersection of all such $R$. Each canonical projection $q_R:\mathcal O_\ast\to X/R$ commutes with the action and is monotone for every quotient preorder. Thus
+$$
+\widetilde J_\ast(\omega)=\widetilde J_\ast(\omega')
+\implies q_R(\omega)\equiv_R q_R(\omega')
+\implies q_R(\omega)=q_R(\omega').
+$$
+Since this holds for every maximal $R$, the intersection defining $R_\ast$ gives $\omega=\omega'$. $\square$
+
 **Consequence.** This might seem like a kind of abstract, trivial property so I would like to elaborate on its interpretation. Let $\operatorname{Hom}_M(M, \mathcal O_\ast)$ denote the set of morphisms from $M$ to $\mathcal O_\ast$, i.e. maps $f : M \to \mathcal O_\ast$ which satisfy $f(ab) = \Phi_\ast(f(a), b)$ for all $a, b \in M$. Evaluation at the identity $e \in M$ yields a canonical bijection$$
 \operatorname{ev}_e : \operatorname{Hom}_M(M, \mathcal O_\ast) \overset{\sim}{\rightarrow} \mathcal O_\ast
-$$with inverse $\omega \mapsto \Phi_\ast(\omega, -)$. Thus, relative Markovianity is equivalent to $\widetilde J_\ast^\sharp = \widetilde J_\ast \circ \mathrm{ev}_e$ being injective on $\operatorname{ev}_e^{-1}(\mathcal R_t(\omega))$ for every $\omega$ and $t$. In essence, a discriminator is Markovian if and only if there is a canonical bijection $$
+$$with inverse $\omega \mapsto \Phi_\ast(\omega, -)$. Thus, Markovianity is equivalent to $\widetilde J_\ast^\sharp = \widetilde J_\ast \circ \mathrm{ev}_e$ being injective on $\operatorname{ev}_e^{-1}(\mathcal R_t(\omega))$ for every $\omega$ and $t$. In essence, a discriminator is Markovian if and only if there is a canonical bijection $$
 \widetilde J_\ast(\mathcal R_t(\omega)) \cong
 \{f\in\operatorname{Hom}_M(M,\mathcal O_\ast):f(e)\in\mathcal R_t(\omega)\},
 $$meaning that, given an initial organisation and the time that passed, each reachable dynamical observation uniquely determines a function mapping future sensation sequences to organisations – exactly what the intuition was!
 
 ## 2. Characterisation of mechanical systems
 
-For the first result, we can get away with a weaker assumption. We only need to distinguish organisations reached from the same initial organisation after the same amount of time.
+For the first result, we only need the special case of the theorem in Section 1.3 where the two organisations are reached from the same initial organisation after the same amount of time.
 
 To get right to the point, let $D=(X,M,\Phi,\mathcal D)$ be a reorganising system with unconditional organisation space $\mathcal O_\ast$. By means of the canonical action $$ \Phi_\ast:\mathcal O_\ast\times M\rightarrow\mathcal O_\ast.$$ We can define an equivalence relation $a\equiv_\ast b$ on sensation sequences by $$\Phi_\ast(\omega,a)=\Phi_\ast(\omega,b)$$for all $\omega\in\mathcal O_\ast$. Equivalently, $\Phi(x,a) R_\ast \Phi(x,b)$ for all $x\in X$, where $R_\ast$ is the equivalence relation defined in the previous post. Since $\equiv_\ast$ is a monoid congruence, we obtain the *unconditional information monoid*\
 $$
@@ -89,7 +108,9 @@ $$ \tau \colon M\rightarrow[0,\infty). $$We further assume that we can invert ea
 
 **Remark.** Importantly, the assumption on times ensures the well-definedness of the initial segments used in the definition of the instantaneous information space. Note that, for every $a\in M$ and $t\in[0,\tau(a)]$, denote by $a|_t$ the unique first factor in the decomposition $a=(a|_t)b$ with $\tau(a|_t)=t$.
 
-Therefore, every sensation history induces a well-defined information trajectory $t\mapsto\pi_{\mathcal I_\ast}(a|_t)$ and consequently at every organisation $\omega\in\mathcal O_\ast$ a well-defined trajectory of dynamical observations. We have to slightly adapt the information space here.
+Therefore, every sensation history induces a well-defined information trajectory $t\mapsto\pi_{\mathcal I_\ast}(a|_t)$ and consequently at every organisation $\omega\in\mathcal O_\ast$ a well-defined trajectory of dynamical observations.
+
+**The most important step is redefining instantaneous information.** We keep the original instantaneous organisation space $\mathcal O_\ast^0$. What changes is the trajectory we use to define $\mathcal I_{\ast,\omega}^0$. In the last post we observed $J_\ast$ at each time. Here we observe $\widetilde J_\ast$, which also distinguishes changes whose consequences only become apparent later. The register acquires the bit as soon as it stores it, even if it takes another $n$ steps to display it.
 
 **Redefinition (instantaneous information space).** Let $M_+ = M \setminus \{e\}$. Equip $M_+$ with a topology and assume that histories admit restrictions to initial segments. For a fixed organisation $\omega\in\mathcal O_\ast$, write $\widetilde\Gamma_\omega(a)$ for the dynamical trajectory induced by a sensation history $a$, i.e. $$ \widetilde\Gamma_\omega(a):= \big(\widetilde J_\ast(\Phi_\ast(\omega,a|_t))\big)_t, $$ where $a|_t$ denotes the initial segment of $a$ up to $t$. For each $\omega \in \mathcal O_\ast$, consider all continuous maps $f : M_+ \to Y$ into Hausdorff spaces $Y$ satisfying:
 
@@ -111,7 +132,7 @@ The unconditional instantaneous information space at $\omega$ is the quotient $$
   \right\}
   $$ is open.
 
-**Theorem (characterisation of mechanical systems).** Under the preceding assumptions and Markovianity, the following are equivalent.
+**Theorem (characterisation of mechanical systems).** Under the preceding assumptions, the following are equivalent.
 
 - **(i)** The instantaneous information space is globally trivial, i.e. $|\mathcal I_{\ast,\omega}^0|=1$ for all $\omega\in \mathcal O_\ast$.
 
@@ -123,7 +144,7 @@ The unconditional instantaneous information space at $\omega$ is the quotient $$
 
 - **(iv)** The projection factors through time, i.e. $\pi_{\mathcal I_\ast}=\rho\circ\tau$ for some surjective monoid homomorphism $\rho:\mathbb R_{\geq 0}\rightarrow\mathcal I_\ast.$
 
-**Discussion.** This is in my opinion really nice, since it directly characterises systems like clocks, while also providing good reasons to include relative Markovianity as a condition to test whether the system is sufficiently self-contained.
+**Discussion.** This distinguishes the blinking clock from the delayed register. The clock follows the same trajectory whatever it senses, whereas the two possible first bits give the register different future desirability profiles as soon as they arrive.
 
 *Proof*. $(i) \Rightarrow (ii)$ Assume $\tau(a)=\tau(b)$.
 
@@ -139,7 +160,7 @@ Therefore, $\bigcap_f \ker f \subseteq \ker q_\omega = {\equiv_\omega}$, so $q_\
 $$
 \widetilde J_\ast(\Phi_\ast(\omega, a|_t)) = \widetilde J_\ast(\Phi_\ast(\omega, b|_t))
 \qquad \forall\, t \in [0, \varepsilon].
-$$ Both organisations belong to $\mathcal R_t(\omega)$, so relative Markovianity gives $$
+$$ Both organisations belong to $\mathcal R_t(\omega)$, so the theorem in Section 1.3 gives $$
 \Phi_\ast(\omega, a|_t) = \Phi_\ast(\omega, b|_t)
 \qquad \forall\, t \in [0, \varepsilon].
 $$ {#eq-local-equality}
@@ -167,7 +188,7 @@ $$ f(a) = f(a|_T) = f(b|_T) = f(b). $$ It follows that every admissible map $f$ 
 
 This section should now justify the occurrence of this rather involved instantaneous information space, and inhowfar it is natural. We work in the setting of the previous section and denote by $a\vert{}_{[s,t]}$ the segments of some sensation sequence $a$. Consider the joint instantaneous information projection $$P\colon M_+ \longrightarrow \prod_{\omega \in \mathcal O_\ast} \mathcal I_{\ast,\omega}^0$$with $a \mapsto (p_\omega(a))_{\omega \in \mathcal O_\ast}.$ Through the instantaneous information spaces, any sensation sequence $a$ of time $T$ induces a trajectory $t \mapsto P(a\vert{}_{[t, T]})$ and a corresponding map $\widehat P(a)\colon [0, T) \rightarrow \operatorname{im} P$. This construction is actually compatible with concatenation: $$\widehat P(ab) = \widehat P(a)\widehat P(b).$$The reason is the invariance under extensions of maps which define the quotient through which instantaneous information spaces are defined. Therefore, these trajectories form a monoid $\mathcal H_\ast := \widehat P(M)$.
 
-**Theorem (reconstruction of global information).** Let $D$ be a Markovian discriminator satisfying the regularity assumptions of the previous section. For any two sensation histories $a, b \in M$ of equal time $T$, the following are equivalent:
+**Theorem (reconstruction of global information).** Let $D$ be a discriminator satisfying the regularity assumptions of the previous section. For any two sensation histories $a, b \in M$ of equal time $T$, the following are equivalent:
 
 - They induce identical information histories: $\widehat P(a) = \widehat P(b)$.
 - Every pair of corresponding temporal segments conveys identical information: $$\pi_{\mathcal I_\ast}(a\vert{}_{[s,t]}) = \pi_{\mathcal I_\ast}(b\vert{}_{[s,t]})$$ for all $0 \le s < t \le T$.
@@ -191,37 +212,11 @@ $$ This yields a canonical factorisation $M \overset{\widehat P}{\rightarrow} \m
 
 **Remark.** In particular, the theorem in the preceding section follows as a special case. If every instantaneous information space $\mathcal I_{\ast,\omega}^0$ is trivial, there is exactly one information sensation sequence of each time, so $\mathcal H_\ast \cong \mathbb R_{\ge 0}$, and the canonical factorisation reduces to $M\overset{\tau}{\rightarrow}\mathbb R_{\ge 0} \overset{\rho}{\rightarrow} \mathcal I_\ast.$
 
-## 4 Why Markovianity?
-
-We have now seen that Markovianity suffices both to characterise mechanical systems through their instantaneous information spaces and to reconstruct global information from instantaneous information.
-
-What happens if we require relative Markovianity for every reorganisation law? We recover precisely the injectivity of the observation map!
-
-For this purpose, fix the organisational space $\mathcal O_\ast$ and an observation map $K:\mathcal O_\ast\to Y$. We allow arbitrary reorganisation actions on $\mathcal O_\ast$ satisfying the regularity assumptions of Section 2, including their discrete-time analogues with discrete sensation histories. Throughout this section we use $K$ in place of $\widetilde J_\ast$ in the definitions of Markovianity and instantaneous information. We may take $K=J_\ast$ or $K=\widetilde J_\ast$ computed once from the original action and held fixed as the reorganisation law varies.
-
-**Theorem (Universal characterisation of Markovianity).** The following are equivalent.
-
-- **(i)** $K$ is injective.
-
-- **(ii)** For every such reorganisation law, global information can be reconstructed from instantaneous information, i.e. there exists a monoid homomorphism $\rho:\widehat P(M)\rightarrow\mathcal I_\ast$ satisfying $\pi_{\mathcal I_\ast}=\rho\circ\widehat P.$
-
-- **(iii)** For every such reorganisation law, the system is entirely determined by time if and only if its instantaneous information spaces are globally trivial.
-
-*Proof.* $(i)\Rightarrow(ii)$. This follows from the reconstruction theorem of Section 3. In discrete time, the same argument applies by considering the first step at which two organisational trajectories differ.
-
-$(ii)\Rightarrow(iii)$. Suppose that all instantaneous information spaces are trivial. Then $\operatorname{im}P$ is a singleton, so two information sequences coincide precisely when their times coincide. Consequently, $\widehat P(M)\cong\tau(M)$ canonically as monoids. By (ii), the information projection therefore factors through duration, and the system is entirely determined by time. Conversely, if the system is entirely determined by time, its instantaneous information spaces are trivial, independently of Markovianity.
-
-$(iii)\Rightarrow(i)$. Suppose that $K$ is not injective. Then there exist distinct organisations $\omega_0,\omega_1\in\mathcal O_\ast$ such that $$
-K(\omega_0)=K(\omega_1).
-$$
-
-Consider the free monoid $M=\{0,1\}^\ast$ with duration given by word length and the reorganisation action generated by $\Phi_\ast(\omega,0)=\omega_0$ and $\Phi_\ast(\omega,1)=\omega_1$ for every $\omega\in\mathcal O_\ast$. Since the two elementary sensations induce identical dynamical trajectories from every initial organisation, we have $p_\omega(0)=p_\omega(1).$ Since this function is, by construction, invariant under extension, every nonempty sensation history therefore conveys identical instantaneous information. Thus $|\mathcal I_{\ast,\omega}^0|=1$ for all organisations $\omega$. On the other hand, $\Phi_\ast(\omega,0)\neq\Phi_\ast(\omega,1),$ although both sensations have duration one. This contradicts (iii).
-
-### 5 How do examples fare?
+## 4 How do examples fare?
 
 Let us return to the neural network from Section 3.4 in the last post.
 
-#### 5.1 A neural network under stochastic gradient descent
+### 4.1 A neural network under stochastic gradient descent
 
 Consider a neural network $f_\theta$ with weight distribution $\mu \in \mathcal P_2(\mathbb R^p)$ and discrete sensation monoid $M = \mathcal P(\mathcal Z)^\ast$. Given independent samples $\Theta \sim \mu$ and $Z \sim a$, stochastic gradient descent induces the dynamics $$
 T_a(\mu) = \operatorname{Law}\!\left(\Theta - \alpha \nabla_\theta \ell(\Theta, Z)\right)
@@ -231,7 +226,7 @@ $$ assuming all expectations and updates are well-defined.
 
 Under the dynamical observation map $\widetilde J_\ast$, two weight distributions $\mu, \nu$ are identified if and only if they yield identical expected losses $L_s$ along every future sequence of distributions $s \in M$. Since $M$ is a discrete-time free monoid, no continuity assumption is required, and $$
 \mathcal I_{\ast,\mu}^0 \cong \left\{\widetilde J_\ast(T_a(\mu)) : a \in \mathcal P(\mathcal Z)\right\}.
-$$ Thus the system is Markovian with respect to $\widetilde J_\ast$ under the unmodified expected-loss preorder.
+$$ By Section 1.3, the system is Markovian with respect to $\widetilde J_\ast$ under the unmodified expected-loss preorder.
 
 For a fully connected ReLU network with any number $L\geq 1$ of hidden layers of width $m$, scalar linear output, no biases and all weights initially one at $\theta_0$, take $\mathcal Z=\{z_i=(e_i,0):1\leq i\leq d\}$ with $e_i$ the standard basis vectors, half-squared loss and $\alpha=1/(2m^{2L-1})$ — a simultaneous step on $z_i$ halves column $i$ of the first matrix and all output weights, and multiplies every intermediate matrix by $1-1/(2m)$, giving $$
 C=\frac{m^L}{2}\left(1-\frac{1}{2m}\right)^{L-1},
@@ -241,7 +236,7 @@ L_{\delta_{z_i}}\big(T_a(\delta_{\theta_0})\big)
 $$
 so $\mathcal I_{\ast,\delta_{\theta_0}}^0\cong\Delta^{d-1}$ since the losses recover every coordinate of $a$.
 
-#### 5.2 A neural network under empirical gradient descent
+### 4.2 A neural network under empirical gradient descent
 
 Consider a neural network $f_\theta$ with weights $\theta \in \mathbb R^p$ and discrete sensation monoid $M = \mathcal Z^\ast$. For any nonempty sequence $\eta \in \mathcal Z^\ast$, define the empirical loss $$
 L_\eta(\theta) = \frac{1}{|\eta|} \sum_{z \in \eta} \ell(\theta, z),
@@ -252,13 +247,13 @@ $$ for each $a \in \mathcal Z$. Equip organisations with the natural sensation-d
 Under the dynamical observation map $\widetilde J_\ast$, two states $(\theta, \eta)$ and $(\theta', \eta')$ are identified if and only if they yield identical empirical loss profiles along every future sequence $s \in \mathcal Z^\ast$. Because $M = \mathcal Z^\ast$ is discrete, no continuity assumption is needed, and $$
 \mathcal I_{\ast,(\theta,\eta)}^0 \cong \left\{\widetilde J_\ast(T_a(\theta, \eta)) : a \in \mathcal Z\right\}.
 $$
-Thus the system is Markovian with respect to $\widetilde J_\ast$ under the unmodified empirical-loss preorder.
+By Section 1.3, the system is Markovian with respect to $\widetilde J_\ast$ under the unmodified empirical-loss preorder.
 
-For the same network with empty training history, the first update on $z_i$ gives a prediction of $C/2$ at $e_i$ and $C$ at every other basis vector, so $\mathcal I_{\ast,(\theta_0,e)}^0\cong\{1,\ldots,d\}$ corresponds to the $d$ vertices of the simplex in Section 5.1.
+For the same network with empty training history, the first update on $z_i$ gives a prediction of $C/2$ at $e_i$ and $C$ at every other basis vector, so $\mathcal I_{\ast,(\theta_0,e)}^0\cong\{1,\ldots,d\}$ corresponds to the $d$ vertices of the simplex in Section 4.1.
 
-#### 5.3 Where Markovianity does not help
+### 4.3 Where Markovianity does not help
 
-Markovianity is great in that it lets us exclude some clearly determined systems. Also, it seems to relatively reliably catch misspecified models or hidden information. But there are still many "counterexamples" to the current definition, and one is quite close to the blinking clock.
+Since Markovianity follows from the construction, it cannot by itself rule out a misspecified teleology. One example is quite close to the blinking clock.
 
 A simple example is a fridge that is supposed to keep cold, but with a cooling mechanism that is accidentally connected to a light switch. So whenever the light turns on, the fridge warms up and vice versa. If we equip the fridge with the goal of staying cold, we immediately obtain a Markovian discriminator. Still, there is a somewhat orthogonal dimension to its behaviour, relative to teleology.
 
