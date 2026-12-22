@@ -27,8 +27,9 @@ end
 local function list_posts(div, revision)
   if not div.classes:includes("post-list") then return end
   local posts = {}
+  local selected = div.attributes.selected
   for _, name in ipairs(pandoc.system.list_directory("posts")) do
-    if name:match("%.qmd$") then
+    if name:match("%.qmd$") and (not selected or name == selected) then
       local file = assert(io.open("posts/" .. name))
       local source = file:read("*a")
       file:close()
