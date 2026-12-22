@@ -219,9 +219,7 @@ Consider the free monoid $M=\{0,1\}^\ast$ with duration given by word length and
 
 ### 5 How do examples fare?
 
-Let us return to the neural network from Section 1.1. Two networks with the same loss today may respond differently to the same training example. The dynamical observation map $\widetilde J_\ast$ distinguishes them whenever that difference shows up in a future loss profile.
-
-In the first example, we follow the distribution of the weights under stochastic gradient descent. In the second, we keep track of the training data used to compute each empirical gradient.
+Let us return to the neural network from Section 3.4 in the last post.
 
 #### 5.1 A neural network under stochastic gradient descent
 
