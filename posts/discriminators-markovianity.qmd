@@ -26,19 +26,19 @@ As my biggest fear about extra conditions is that I work on an [ever more compli
 
 The binary register with hidden memory bothered me in particular. It shouldn't be possible that a discriminator has literally no information that is relevant directly after receiving it – despite receiving nontrivial information *directly* with the first signal.
 
-So I started investigating: *what goes wrong here*? The register has already stored the bit. Why should we have to wait for it to write the bit before we can say that it has acquired information?
+So I started investigating: *what goes wrong here*? There should be a condition which ensures that any "memory" is immediately available to the discriminating system and not *hidden*. That means, registering anything with influence on future reorganisations should *already* constitute a reorganisation. Another way to say this is that the current organisation should **entirely** determine future reorganisations. I initially thought this property was not at all satisfied by the discriminators I studied.
 
-The same question arises in some of the examples in Section 3 of the last post.
+This includes some of the examples in Section 3.
 
 ### 1.1 The neural network
 
 As derived in Example 3.4, the neural network's organisational space and instantaneous organisations differ. In particular, the current organisational state is canonically isomorphic to the space of sequences of reorganisations, which is quite a lot. In contrast, the instantaneous organisation space was just equivalent to the current generalisation error.
 
-The current generalisation error alone tells us very little about how the network will respond to the next training example.
+After some thinking, I realised that this is because the current specification of its organisation is **not exhaustive**. That means that – although there is information that is sufficient to describe the update step under the gradient descent algorithm – the organisation itself does not contain all necessary information.
 
 ### 1.2 Self-contained systems
 
-At first I thought we needed an additional condition to characterise **self-containedness**. As we will see, the unconditional organisation space already gives us the property I was looking for.
+What needs to be ensured thereby is not that the global organisational state is encoded through some mysterious sequence of possible future states, but through a current state which encodes all information about how it would evolve through different sensations. This might at first sound like a tautologous reformulation, but the difference is that the latter definition is supposed to characterise **self-containedness.**
 
 The current state of a neural network does **not** just consist of parameters like weights and activation functions. It also includes the information about how it would update under different sensations – the learning system must include the learning algorithm itself, else it doesn't *reorganise*, it would *be reorganised*.
 
@@ -85,14 +85,19 @@ Since this holds for every maximal $R$, the intersection defining $R_\ast$ gives
 
 **Consequence.** This might seem like a kind of abstract, trivial property so I would like to elaborate on its interpretation. Let $\operatorname{Hom}_M(M, \mathcal O_\ast)$ denote the set of morphisms from $M$ to $\mathcal O_\ast$, i.e. maps $f : M \to \mathcal O_\ast$ which satisfy $f(ab) = \Phi_\ast(f(a), b)$ for all $a, b \in M$. Evaluation at the identity $e \in M$ yields a canonical bijection$$
 \operatorname{ev}_e : \operatorname{Hom}_M(M, \mathcal O_\ast) \overset{\sim}{\rightarrow} \mathcal O_\ast
-$$with inverse $\omega \mapsto \Phi_\ast(\omega, -)$. Thus, Markovianity is equivalent to $\widetilde J_\ast^\sharp = \widetilde J_\ast \circ \mathrm{ev}_e$ being injective on $\operatorname{ev}_e^{-1}(\mathcal R_t(\omega))$ for every $\omega$ and $t$. In essence, a discriminator is Markovian if and only if there is a canonical bijection $$
+$$with inverse $\omega \mapsto \Phi_\ast(\omega, -)$. By the preceding theorem, composing with $\widetilde J_\ast$ gives a canonical bijection $$
+\widetilde J_\ast^\sharp=\widetilde J_\ast\circ\operatorname{ev}_e:
+\operatorname{Hom}_M(M,\mathcal O_\ast)
+\overset{\sim}{\longrightarrow}\operatorname{im}\widetilde J_\ast.
+$$
+Thus, Markovianity is equivalent to $\widetilde J_\ast^\sharp$ being injective on $\operatorname{ev}_e^{-1}(\mathcal R_t(\omega))$ for every $\omega$ and $t$. In essence, a discriminator is Markovian if and only if there is a canonical bijection $$
 \widetilde J_\ast(\mathcal R_t(\omega)) \cong
 \{f\in\operatorname{Hom}_M(M,\mathcal O_\ast):f(e)\in\mathcal R_t(\omega)\},
 $$meaning that, given an initial organisation and the time that passed, each reachable dynamical observation uniquely determines a function mapping future sensation sequences to organisations – exactly what the intuition was!
 
 ## 2. Characterisation of mechanical systems
 
-For the first result, we only need the special case of the theorem in Section 1.3 where the two organisations are reached from the same initial organisation after the same amount of time.
+For the first result, we can get away with a weaker conclusion of Section 1.3. We only need to distinguish organisations reached from the same initial organisation after the same amount of time.
 
 To get right to the point, let $D=(X,M,\Phi,\mathcal D)$ be a reorganising system with unconditional organisation space $\mathcal O_\ast$. By means of the canonical action $$ \Phi_\ast:\mathcal O_\ast\times M\rightarrow\mathcal O_\ast.$$ We can define an equivalence relation $a\equiv_\ast b$ on sensation sequences by $$\Phi_\ast(\omega,a)=\Phi_\ast(\omega,b)$$for all $\omega\in\mathcal O_\ast$. Equivalently, $\Phi(x,a) R_\ast \Phi(x,b)$ for all $x\in X$, where $R_\ast$ is the equivalence relation defined in the previous post. Since $\equiv_\ast$ is a monoid congruence, we obtain the *unconditional information monoid*\
 $$
@@ -144,7 +149,7 @@ The unconditional instantaneous information space at $\omega$ is the quotient $$
 
 - **(iv)** The projection factors through time, i.e. $\pi_{\mathcal I_\ast}=\rho\circ\tau$ for some surjective monoid homomorphism $\rho:\mathbb R_{\geq 0}\rightarrow\mathcal I_\ast.$
 
-**Discussion.** This distinguishes the blinking clock from the delayed register. The clock follows the same trajectory whatever it senses, whereas the two possible first bits give the register different future desirability profiles as soon as they arrive.
+**Discussion.** This is in my opinion really nice, since it directly characterises systems like clocks.
 
 *Proof*. $(i) \Rightarrow (ii)$ Assume $\tau(a)=\tau(b)$.
 
@@ -226,7 +231,7 @@ $$ assuming all expectations and updates are well-defined.
 
 Under the dynamical observation map $\widetilde J_\ast$, two weight distributions $\mu, \nu$ are identified if and only if they yield identical expected losses $L_s$ along every future sequence of distributions $s \in M$. Since $M$ is a discrete-time free monoid, no continuity assumption is required, and $$
 \mathcal I_{\ast,\mu}^0 \cong \left\{\widetilde J_\ast(T_a(\mu)) : a \in \mathcal P(\mathcal Z)\right\}.
-$$ By Section 1.3, the system is Markovian with respect to $\widetilde J_\ast$ under the unmodified expected-loss preorder.
+$$ Thus the system is Markovian with respect to $\widetilde J_\ast$ under the unmodified expected-loss preorder.
 
 For a fully connected ReLU network with any number $L\geq 1$ of hidden layers of width $m$, scalar linear output, no biases and all weights initially one at $\theta_0$, take $\mathcal Z=\{z_i=(e_i,0):1\leq i\leq d\}$ with $e_i$ the standard basis vectors, half-squared loss and $\alpha=1/(2m^{2L-1})$ — a simultaneous step on $z_i$ halves column $i$ of the first matrix and all output weights, and multiplies every intermediate matrix by $1-1/(2m)$, giving $$
 C=\frac{m^L}{2}\left(1-\frac{1}{2m}\right)^{L-1},
@@ -247,13 +252,13 @@ $$ for each $a \in \mathcal Z$. Equip organisations with the natural sensation-d
 Under the dynamical observation map $\widetilde J_\ast$, two states $(\theta, \eta)$ and $(\theta', \eta')$ are identified if and only if they yield identical empirical loss profiles along every future sequence $s \in \mathcal Z^\ast$. Because $M = \mathcal Z^\ast$ is discrete, no continuity assumption is needed, and $$
 \mathcal I_{\ast,(\theta,\eta)}^0 \cong \left\{\widetilde J_\ast(T_a(\theta, \eta)) : a \in \mathcal Z\right\}.
 $$
-By Section 1.3, the system is Markovian with respect to $\widetilde J_\ast$ under the unmodified empirical-loss preorder.
+Thus the system is Markovian with respect to $\widetilde J_\ast$ under the unmodified empirical-loss preorder.
 
 For the same network with empty training history, the first update on $z_i$ gives a prediction of $C/2$ at $e_i$ and $C$ at every other basis vector, so $\mathcal I_{\ast,(\theta_0,e)}^0\cong\{1,\ldots,d\}$ corresponds to the $d$ vertices of the simplex in Section 4.1.
 
 ### 4.3 Where Markovianity does not help
 
-Since Markovianity follows from the construction, it cannot by itself rule out a misspecified teleology. One example is quite close to the blinking clock.
+Markovianity follows from the construction. But there are still many "counterexamples" to the current definition, and one is quite close to the blinking clock.
 
 A simple example is a fridge that is supposed to keep cold, but with a cooling mechanism that is accidentally connected to a light switch. So whenever the light turns on, the fridge warms up and vice versa. If we equip the fridge with the goal of staying cold, we immediately obtain a Markovian discriminator. Still, there is a somewhat orthogonal dimension to its behaviour, relative to teleology.
 
