@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Discriminators: Markovianity, Mechanics and Misspecification</title>
-<link rel="stylesheet" href="../styles/site.css?v=fbb182e643cd">
+<link rel="stylesheet" href="../styles/site.css?v=1f350ca6c8ab">
 
 <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
 type="text/javascript"></script>
@@ -14,9 +14,9 @@ type="text/javascript"></script>
 <header class="top"><div class="shell bar">
 <span class="page-label">Blog</span>
 <nav aria-label="Main navigation">
-<a href="../index.html?v=fbb182e643cd">Home</a>
+<a href="../index.html?v=1f350ca6c8ab">Home</a>
 <a href="../research.html">Research</a>
-<a href="../blog.html?v=fbb182e643cd" aria-current="page">Blog</a>
+<a href="../blog.html?v=1f350ca6c8ab" aria-current="page">Blog</a>
 <a href="../cv.html">CV</a>
 </nav></div></header>
 <main id="content" tabindex="-1" class="shell inner">
@@ -28,7 +28,7 @@ type="text/javascript"></script>
   </nav>
 </aside>
 <article class="story">
-<a class="secondary" href="../blog.html?v=fbb182e643cd">All posts</a>
+<a class="secondary" href="../blog.html?v=1f350ca6c8ab">All posts</a>
 <h1>Discriminators: Markovianity, Mechanics and Misspecification</h1>
 
 <div class="prose">
@@ -689,27 +689,27 @@ continuity assumption is required, and <span class="math display">\[
 \]</span> Thus the system is Markovian with respect to <span
 class="math inline">\(\widetilde J_\ast\)</span> under the unmodified
 expected-loss preorder.</p>
-<p>For the fully connected network <span
-class="math inline">\(f_\theta(x)=v^\top\operatorname{ReLU}(Wx)\)</span>
-with <span class="math inline">\(W\in\mathbb R^{m\times d}\)</span> and
-<span class="math inline">\(v\in\mathbb R^m\)</span> both initialised to
-ones at <span class="math inline">\(\theta_0\)</span>, training space
-<span class="math inline">\(\mathcal Z=\{z_i=(e_i,0):1\leq i\leq
-d\}\)</span> for the <span class="math inline">\(d\)</span> standard
-basis vectors, half-squared loss and <span
-class="math inline">\(\alpha=1/(2m)\)</span>, updating both layers on
-<span class="math inline">\(z_i\)</span> halves <span
-class="math inline">\(v\)</span> and column <span
-class="math inline">\(i\)</span> of <span
-class="math inline">\(W\)</span>, so for <span
-class="math inline">\(a_i=a(\{z_i\})\)</span> we obtain <span
+<p>For a fully connected ReLU network with any number <span
+class="math inline">\(L\geq 1\)</span> of hidden layers of width <span
+class="math inline">\(m\)</span>, scalar linear output, no biases and
+all weights initially one at <span
+class="math inline">\(\theta_0\)</span>, take <span
+class="math inline">\(\mathcal Z=\{z_i=(e_i,0):1\leq i\leq d\}\)</span>
+with <span class="math inline">\(e_i\)</span> the standard basis
+vectors, half-squared loss and <span
+class="math inline">\(\alpha=1/(2m^{2L-1})\)</span> — a simultaneous
+step on <span class="math inline">\(z_i\)</span> halves column <span
+class="math inline">\(i\)</span> of the first matrix and all output
+weights, and multiplies every intermediate matrix by <span
+class="math inline">\(1-1/(2m)\)</span>, giving <span
 class="math display">\[
-L_{\delta_{z_i}}\big(T_a(\delta_{\theta_0})\big)
-=\frac{m^2}{32}(4-3a_i),
+C=\frac{m^L}{2}\left(1-\frac{1}{2m}\right)^{L-1},
 \qquad
-\mathcal I_{\ast,\delta_{\theta_0}}^0\cong\Delta^{d-1},
-\]</span> since these losses recover every coordinate of the training
-distribution <span class="math inline">\(a\)</span>.</p>
+L_{\delta_{z_i}}\big(T_a(\delta_{\theta_0})\big)
+=\frac{C^2}{8}\big(4-3a(\{z_i\})\big),
+\]</span> so <span class="math inline">\(\mathcal
+I_{\ast,\delta_{\theta_0}}^0\cong\Delta^{d-1}\)</span> since the losses
+recover every coordinate of <span class="math inline">\(a\)</span>.</p>
 <h4 id="a-neural-network-under-empirical-gradient-descent">5.2 A neural
 network under empirical gradient descent</h4>
 <p>Consider a neural network <span
@@ -746,14 +746,13 @@ class="math inline">\(\widetilde J_\ast\)</span> under the unmodified
 empirical-loss preorder.</p>
 <p>For the same network with empty training history, the first update on
 <span class="math inline">\(z_i\)</span> gives a prediction of <span
-class="math inline">\(m/4\)</span> at <span
-class="math inline">\(e_j\)</span> if <span
-class="math inline">\(j=i\)</span> and <span
-class="math inline">\(m/2\)</span> otherwise, so the <span
-class="math inline">\(d\)</span> distinct loss profiles give <span
+class="math inline">\(C/2\)</span> at <span
+class="math inline">\(e_i\)</span> and <span
+class="math inline">\(C\)</span> at every other basis vector, so <span
 class="math inline">\(\mathcal
-I_{\ast,(\theta_0,e)}^0\cong\{1,\ldots,d\}\)</span>, the vertices of the
-simplex in Section 5.1.</p>
+I_{\ast,(\theta_0,e)}^0\cong\{1,\ldots,d\}\)</span> corresponds to the
+<span class="math inline">\(d\)</span> vertices of the simplex in
+Section 5.1.</p>
 <h4 id="where-markovianity-does-not-help">5.3 Where Markovianity does
 not help</h4>
 <p>Markovianity is great in that it lets us exclude some clearly
@@ -771,7 +770,7 @@ to its behaviour, relative to teleology.</p>
 model of discriminating behaviour is wrong. At least, it seems that
 we’re climbing up the ladder specified in this graphic:</p>
 <figure>
-<img src="../assets/levin_graphic.webp?v=fbb182e643cd"
+<img src="../assets/levin_graphic.webp?v=1f350ca6c8ab"
 style="width:80.0%" data-fig-align="center"
 alt="Levin &amp; Resnik, Mind Everywhere: A Framework for Conceptualizing Goal-Directedness in Biology and Other Domains — Part One, Biol Theory. 2026" />
 <figcaption aria-hidden="true">Levin &amp; Resnik, Mind Everywhere: A

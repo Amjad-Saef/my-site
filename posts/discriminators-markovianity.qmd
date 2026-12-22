@@ -233,13 +233,13 @@ Under the dynamical observation map $\widetilde J_\ast$, two weight distribution
 \mathcal I_{\ast,\mu}^0 \cong \left\{\widetilde J_\ast(T_a(\mu)) : a \in \mathcal P(\mathcal Z)\right\}.
 $$ Thus the system is Markovian with respect to $\widetilde J_\ast$ under the unmodified expected-loss preorder.
 
-For the fully connected network $f_\theta(x)=v^\top\operatorname{ReLU}(Wx)$ with $W\in\mathbb R^{m\times d}$ and $v\in\mathbb R^m$ both initialised to ones at $\theta_0$, training space $\mathcal Z=\{z_i=(e_i,0):1\leq i\leq d\}$ for the $d$ standard basis vectors, half-squared loss and $\alpha=1/(2m)$, updating both layers on $z_i$ halves $v$ and column $i$ of $W$, so for $a_i=a(\{z_i\})$ we obtain $$
-L_{\delta_{z_i}}\big(T_a(\delta_{\theta_0})\big)
-=\frac{m^2}{32}(4-3a_i),
+For a fully connected ReLU network with any number $L\geq 1$ of hidden layers of width $m$, scalar linear output, no biases and all weights initially one at $\theta_0$, take $\mathcal Z=\{z_i=(e_i,0):1\leq i\leq d\}$ with $e_i$ the standard basis vectors, half-squared loss and $\alpha=1/(2m^{2L-1})$ — a simultaneous step on $z_i$ halves column $i$ of the first matrix and all output weights, and multiplies every intermediate matrix by $1-1/(2m)$, giving $$
+C=\frac{m^L}{2}\left(1-\frac{1}{2m}\right)^{L-1},
 \qquad
-\mathcal I_{\ast,\delta_{\theta_0}}^0\cong\Delta^{d-1},
+L_{\delta_{z_i}}\big(T_a(\delta_{\theta_0})\big)
+=\frac{C^2}{8}\big(4-3a(\{z_i\})\big),
 $$
-since these losses recover every coordinate of the training distribution $a$.
+so $\mathcal I_{\ast,\delta_{\theta_0}}^0\cong\Delta^{d-1}$ since the losses recover every coordinate of $a$.
 
 #### 5.2 A neural network under empirical gradient descent
 
@@ -254,7 +254,7 @@ Under the dynamical observation map $\widetilde J_\ast$, two states $(\theta, \e
 $$
 Thus the system is Markovian with respect to $\widetilde J_\ast$ under the unmodified empirical-loss preorder.
 
-For the same network with empty training history, the first update on $z_i$ gives a prediction of $m/4$ at $e_j$ if $j=i$ and $m/2$ otherwise, so the $d$ distinct loss profiles give $\mathcal I_{\ast,(\theta_0,e)}^0\cong\{1,\ldots,d\}$, the vertices of the simplex in Section 5.1.
+For the same network with empty training history, the first update on $z_i$ gives a prediction of $C/2$ at $e_i$ and $C$ at every other basis vector, so $\mathcal I_{\ast,(\theta_0,e)}^0\cong\{1,\ldots,d\}$ corresponds to the $d$ vertices of the simplex in Section 5.1.
 
 #### 5.3 Where Markovianity does not help
 
