@@ -222,8 +222,6 @@ There were a few conditions I had on any candidate definition:
 
 - Most importantly, for all the examples I considered, it should yield intuitively pleasing results. These include: A simple steering system, the Kalman filter, mutation-selection models, ...
 
-I am not super happy with imposing just some preorder for desirability of reorganisations; I like to say that this is *1960s maths.* However, in this case, the framework itself seemed abstract enough, and a preorder surely must be a special case of any good description of desirable reorganisations.
-
 ### 1.10 Edit: A question to the readers
 
 I had forgotten to include one thing, which I thought about a lot while writing this. The question is: *what would be a fundamental theorem of intelligent systems?* I would be very happy to hear some opinions from the readers, because I have struggled until now to come up with a good idea.
@@ -266,6 +264,8 @@ $$
 
 which satisfies $\Phi(x,e) = x$, for the identity $e \in M$, and the **flow property**\
 $$ \Phi(x,\sigma\tau)=\Phi(\Phi(x,\sigma),\tau). $$Let $H=X\times M$ denote the space of **contexts**. Instead of requiring a system to have one particular desirable state, we equip it with a **desirability preorder** $\mathcal D\subseteq H \times H$.
+
+**Remark.** I am not super happy with imposing just some preorder for desirability of reorganisations; I like to say that this is *1960s maths.* However, in this case, the framework itself seemed abstract enough, and a preorder surely must be a special case of any good description of desirable reorganisations.
 
 For a machine learning system, desirability might be measured by magnitude of generalisation error, or accuracy of measurements. For a cell, it might be determined by maintenance of certain biochemical relationships under changing environmental circumstances.
 
