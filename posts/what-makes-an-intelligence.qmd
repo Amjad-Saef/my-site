@@ -196,7 +196,7 @@ Much of the mathematics that I developed while writing this post was connected t
 
 For me, the holy grail of a definition is that of computation – where equivalent notions were independently defined by Gödel, Church and at last Turing. Turing, in particular, derived his conception with an [admirable philosophical backbone](https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf#page=20). The resulting theory is surprisingly robust until this day.
 
-Another piece of work that keeps inspiring me over the last years is Gromov's [Great Circle of Mysteries](https://doi.org/10.1007/978-3-319-53049-9) and other related articles concerning ergosystems and information processing in humans, animals and cells.
+As for the study of intelligence itself, I have found a similar source of inspiration in Gromov’s [Great Circle of Mysteries](https://doi.org/10.1007/978-3-319-53049-9) and his related writings on ergosystems. I can only recommend anyone to read it with an open mind, and see for themselves the careful and highly original account of the combinatorics and information processing in humans, animals and cells.
 
 Though I've attempted to include a detailed philosophical examination of what I aim to formalise, this discussion lacks a clear derivation of how an intelligence is supposed to transform. For this reason, I currently consider the mathematics as an interesting pet theory with surprisingly nice mathematical properties. I would not defend it with my whole heart, though.
 
