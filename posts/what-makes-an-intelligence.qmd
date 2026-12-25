@@ -162,7 +162,7 @@ The definition is supposed to apply to non-learning systems like a thermometer, 
 \
 Sensations can be both extrinsically or intrinsically arising. They should respect the arrow of time.
 
-**Teleology.** The teleology is the least clear aspect, in particular for biological lifeforms. For learning algorithms and machines, it is more accessible, since we designed them. Major examples include the minimisation of generalisation error of a machine learning system, or the minimisation of measurement error of a sensor. And even in the case of machine intelligence, it gets less clear when we include modelling error. In a sense, the whole problem of AI alignment comes down to the question whether the specified training goals of an artificial intelligence agree with the intuitive purpose we designed it for.
+**Teleology.** The teleology is the least clear aspect, in particular for biological lifeforms. For learning algorithms and machines, it is more accessible, since we designed them. Major examples include the minimisation of generalisation error of a machine learning system, or the minimisation of measurement error of a sensor. And even in the case of machine intelligence, it gets [less clear](https://en.wikipedia.org/wiki/The_purpose_of_a_system_is_what_it_does) when we include modelling error. In a sense, the whole problem of AI alignment comes down to the question whether the specified training goals of an artificial intelligence agree with the intuitive purpose we designed it for.
 
 Importantly, the teleology need not be totally ordered. It should be perfectly fine to have goals which are incomparable or incompatible.
 
