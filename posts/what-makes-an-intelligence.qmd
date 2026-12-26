@@ -256,7 +256,7 @@ A bit of guidance:
 
 ### 2.1 Discriminators
 
-Let $X$ be the nonempty **space of possible physical organisations** of a system. A simple model of the space of sensation histories is a **monoid** $M$. The **physical reorganisation** of the system under sensations is described by
+Let $X$ be the nonempty **space of possible physical organisations** of a system. A simple model of the space of sensation sequences is a **monoid** $M$. The **physical reorganisation** of the system under sensations is described by
 
 $$
 \Phi:X\times M\rightarrow X,
@@ -269,7 +269,7 @@ $$ \Phi(x,\sigma\tau)=\Phi(\Phi(x,\sigma),\tau). $$Let $H=X\times M$ denote the 
 
 For a machine learning system, desirability might be measured by magnitude of generalisation error, or accuracy of measurements. For a cell, it might be determined by maintenance of certain biochemical relationships under changing environmental circumstances.
 
-Naturally, $\preceq_{\mathcal D}$ induces a preorder $\preceq_\eta$ on $X$ for any $\eta \in M$: $$x \preceq_\eta y \iff (x,\eta) \preceq_{\mathcal D} (y, \eta)$$We will use this notation to simplify comparisons in the context of the same sensation history.
+Naturally, $\preceq_{\mathcal D}$ induces a preorder $\preceq_\eta$ on $X$ for any $\eta \in M$: $$x \preceq_\eta y \iff (x,\eta) \preceq_{\mathcal D} (y, \eta)$$We will use this notation to simplify comparisons in the context of the same sensation sequence.
 
 **Remark.** One can make all of this section relative to certain **readouts** or measurements of the organisation, so that we can access $X$ only through maps\
 $$ (r_i)_{i }:X\rightarrow Y_i. $$into e.g. some Hausdorff spaces $(Y_i)_i$. For example, these can correspond to a response to a query, the weights of a neural network, the height of the mercury column in a thermometer or the concentration of a particular protein within a cell. This will become relevant for networks of discriminators.
@@ -535,7 +535,7 @@ J_\ast:\mathcal O_\ast\longrightarrow
 J_\ast(\omega):=\big([\omega]_{\sim_s^\ast}\big)_{s\in M}.
 $$The unconditional instantaneous organisation space is then $\mathcal O_\ast^0:=\operatorname{im}J_\ast.$
 
-To capture instantaneous information, we now equip the space of nonempty sensation histories $M_+:=M\setminus\{e\}$ with a topology and assume that histories admit restrictions to initial segments. This in particular means that there is no time-reversal (i.e. $ab=e$ implies $a=b=e$) in the monoid. For a fixed organisation $\omega\in\mathcal O_\ast$, write $\Gamma_\omega(a)$ for the trajectory of instantaneous organisations induced by a sensation history $a$, i.e. $$ \Gamma_\omega(a):= \big(J_\ast(\Phi_\ast(\omega,a|_t))\big)_t, $$ where $a|_t$ denotes the initial segment of $a$ up to $t$.
+To capture instantaneous information, we now equip the space of nonempty sensation sequences $M_+:=M\setminus\{e\}$ with a topology and assume that sequences admit restrictions to initial segments. This in particular means that there is no time-reversal (i.e. $ab=e$ implies $a=b=e$) in the monoid. For a fixed organisation $\omega\in\mathcal O_\ast$, write $\Gamma_\omega(a)$ for the trajectory of instantaneous organisations induced by a sensation sequence $a$, i.e. $$ \Gamma_\omega(a):= \big(J_\ast(\Phi_\ast(\omega,a|_t))\big)_t, $$ where $a|_t$ denotes the initial segment of $a$ up to $t$.
 
 **Definition (instantaneous information space).** Consider all continuous maps $f:M_+\to Y$ into Hausdorff spaces $Y$ satisfying
 
@@ -547,7 +547,7 @@ Then the unconditional instantaneous information space at $\omega$ is the quotie
 M_+\bigg/\bigcap_f\ker f,
 $$equipped with the quotient topology.
 
-In other words, instantaneous information captures precisely those continuous distinctions between sensation histories which can be recovered from their organisational consequences and which are unaffected by any subsequent sensations.
+In other words, instantaneous information captures precisely those continuous distinctions between sensation sequences which can be recovered from their organisational consequences and which are unaffected by any subsequent sensations.
 
 ## 3 Examples
 
@@ -561,11 +561,11 @@ We then obtain $\mathcal O=\mathcal O^0\cong\{0,1\}$ and $\mathcal I\cong\{0,1\}
 
 #### 3.1.1 A device with unnecessary information
 
-Suppose we additionally equip the indicator with a register recording the entire history of sensations, so $\Phi((x,\eta),a) = (\max(x,a),\eta a)$. Neither its desirability relation nor its original dynamics are affected by this register. Then all four spaces remain unchanged, despite the physical organisation space now being infinite.
+Suppose we additionally equip the indicator with a register recording the entire sensation sequence, so $\Phi((x,\eta),a) = (\max(x,a),\eta a)$. Neither its desirability relation nor its original dynamics are affected by this register. Then all four spaces remain unchanged, despite the physical organisation space now being infinite.
 
 ### 3.2 An ODE model of a thermometer
 
-Let $X=\mathbb R$ and let $M$ consist of finite-duration piecewise continuous temperature histories under concatenation. We assume that the thermometer follows the ODE dynamics $$
+Let $X=\mathbb R$ and let $M$ consist of finite-duration piecewise continuous temperature sequences under concatenation. We assume that the thermometer follows the ODE dynamics $$
 \dot x(t)=\lambda(u(t)-x(t))
 $$for some $\lambda >0$, with desirability determined by the distance to the current temperature $u_T$, so $x$ is more desirable than $y$ if $|x-u_T| < |y-u_T|$. Then the organisational space is $\mathcal O = \mathbb R$, and we get the information space\
 $$
@@ -607,7 +607,7 @@ T_B(\theta):=\theta-\frac{\eta}{|B|}
 $$For a fixed distribution $P$ on $\mathcal Z$, we equip $X$ with the desirability preorder imposed by the generalisation error $L(\theta):=\mathbb E_{z\sim P}[\ell(\theta,z)]$, i.e. $$
 \theta\preceq_s\theta'
 \iff L(\theta)\geq L(\theta')
-$$for every $s\in M$. Assume that for any two distinct values of the generalisation error which can possibly be attained by a network, there exists a strictly desirable reorganisation for which the generalisation errors before and after the reorganisation lie strictly between those values. Consequently, two network configurations with different generalisation errors cannot be identified by any admissible quotient. Writing $T_a$ for the gradient descent updates induced by a training history $a\in M$, we obtain $$ \mathcal O_\ast\cong \left\{ \big(L(T_a(\theta))\big)_{a\in M}: \theta\in X \right\}. $$Indeed, equality of these families is the largest dynamically compatible equivalence relation preserving generalisation error. Accordingly, the information space is given by $\mathcal I_\ast=M/{\sim_{\mathcal I}}$, where $$ a\sim_{\mathcal I}b \iff \forall\theta\in X,\ c\in M:\quad L(T_{ac}(\theta))=L(T_{bc}(\theta)). $$
+$$for every $s\in M$. Assume that for any two distinct values of the generalisation error which can possibly be attained by a network, there exists a strictly desirable reorganisation for which the generalisation errors before and after the reorganisation lie strictly between those values. Consequently, two network configurations with different generalisation errors cannot be identified by any admissible quotient. Writing $T_a$ for the gradient descent updates induced by a training sequence $a\in M$, we obtain $$ \mathcal O_\ast\cong \left\{ \big(L(T_a(\theta))\big)_{a\in M}: \theta\in X \right\}. $$Indeed, equality of these families is the largest dynamically compatible equivalence relation preserving generalisation error. Accordingly, the information space is given by $\mathcal I_\ast=M/{\sim_{\mathcal I}}$, where $$ a\sim_{\mathcal I}b \iff \forall\theta\in X,\ c\in M:\quad L(T_{ac}(\theta))=L(T_{bc}(\theta)). $$
 
 Interestingly, we recover two familiar permutation invariances.
 
@@ -621,7 +621,7 @@ Interestingly, we recover two familiar permutation invariances.
   \pi_{\mathcal O}(g\theta)=\pi_{\mathcal O}(\theta).
   $$
 
-Finally, assuming continuity of the loss, its gradient and the generalisation error, and equipping histories with the disjoint-union topology, we obtain $\mathcal O_\ast^0\cong L(X)$ and $$\mathcal I_{\ast,[\theta]}^0
+Finally, assuming continuity of the loss, its gradient and the generalisation error, and equipping sequences with the disjoint-union topology, we obtain $\mathcal O_\ast^0\cong L(X)$ and $$\mathcal I_{\ast,[\theta]}^0
 \cong
 \left\{
 L\left(\theta-\frac{\eta}{|B|}
