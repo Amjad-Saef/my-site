@@ -10,7 +10,7 @@ home: true
 ```
 
 ::: {.latest}
-::: {.post-list selected="what-makes-an-intelligence.qmd" empty-message="More following soon!"}
+::: {.post-list selected="discriminators.qmd" empty-message="More following soon!"}
 <div class="section-head"><h2>Selected blog posts</h2><a class="secondary" href="blog.html">All posts</a></div>
 :::
 :::
