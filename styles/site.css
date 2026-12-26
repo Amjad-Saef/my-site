@@ -735,3 +735,5 @@ body:has(.story) .skip:focus {
 .article-toc .toc-sections::-webkit-scrollbar {
   display:none
 }
+
+.story figure.levin-figure { max-width:none; }

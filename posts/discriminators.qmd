@@ -463,4 +463,4 @@ A simple example is a fridge that is supposed to keep cold, but with a cooling m
 
 Maybe there is a natural characterisation of this, or maybe this model of discriminating behaviour is wrong. At least, it seems that we're climbing up the ladder specified in this graphic:
 
-![Levin & Resnik, Mind Everywhere: A Framework for Conceptualizing Goal-Directedness in Biology and Other Domains — Part One, Biol Theory. 2026](../assets/levin_graphic.webp){fig-align="center" width="80%"}
+![Levin & Resnik, Mind Everywhere: A Framework for Conceptualizing Goal-Directedness in Biology and Other Domains — Part One, Biol Theory. 2026](../assets/levin_graphic.webp){fig-align="center" width="60%" fig-class="levin-figure"}
