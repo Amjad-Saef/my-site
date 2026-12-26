@@ -69,7 +69,7 @@ Under the assumption that a cat can be specified as some kind of probability dis
 
 For this reason, my second aim is to investigate conceptions of information that account for more relationships of the behaviours of a system that acts autonomously.
 
-**P.S.:** This should absolutely **not** mean that I think the existing frameworks are useless! Actually, Friston's framework inspired me a lot before writing my first post. Shout out to [Fronx](https://fronx.de/) for introducing me to this, and for making reality an active-inference-inspired simulation of exploring agents:
+**P.S.:** This should absolutely **not** mean that I think the existing frameworks are useless! Actually, Friston's framework inspired me a lot before writing my first post. Shout out to [Fronx](https://fronx.de/) for introducing me to this, and for making reality an active-inference-inspired simulation of exploring agents we talked about:
 
 ::: {#fig-simulation}
 <video controls playsinline preload="metadata" style="display:block;width:60%;height:auto;margin-inline:auto" src="../assets/fronx_simulation.mp4?v=dd8ed1fd">[Watch the simulation](../assets/fronx_simulation.mp4?v=dd8ed1fd)</video>
