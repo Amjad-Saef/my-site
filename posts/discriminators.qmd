@@ -1,0 +1,466 @@
+---
+title: "Discriminators: Markovianity, Mechanics and Misspecification"
+story: true
+blog: true
+prefix: ../
+---
+
+In the [last post](https://amjad-saef.github.io/my-site/posts/what-makes-an-intelligence.html), I presented a mathematical concept of goal-oriented discriminating system. As it is work in progress, I only included theoretical results that I thought I can definitely support. In this post, I would like to address some shortcomings, approaches to fix them and the effect on examples. This will be a bit more technical and less philosophical, for better or for worse.
+
+## 1. Elaborations on the last post
+
+Since I've gotten some valuable feedback, I would like to address a few things about the intuitions and purposes of the ideas I put forward. Thanks for all the input!!
+
+### 1.1 Intuition and precedence
+
+The presented conception of intelligence is intended to be really, really, really rudimentary. This is because I want to study how complex goal-directed interactions can arise from possible very simple principles. In particular, the mathematical criterion (a "discriminator") should formalise a **necessary condition** for an information-processing system, rather than a complete characterisation of it.
+
+This is a rather mathematical approach – generalise an object to make it easier to derive reasonable statements, and only afterwards really check how much extra structure our main objects of interest have.
+
+Such an approach can hopefully help contribute to a solid definition of intelligent processes. I personally believe that life, intelligence and information processes are something definable and physically realisable in a similar way as models of computation turned out to be physically realisable.
+
+While writing this post, I was pointed by a friend towards Turing's famous article on [computing machines and intelligence](https://doi.org/10.1093/mind/LIX.236.433) (where he introduces the Turing test). His analysis makes for a great read, and it isolates many points that are (ir-)relevant to me.
+
+It centers around some of my central questions: how can intelligence be abstracted away from a specific physical representation? How can we decouple this from ontological statements about internal states?
+
+By examining the question "Can machines think?", he tries to show how an anthropomorphising approach fails to capture the actual phenomenon we care about. I find particularly enlightening the following passage:
+
+::: {style="text-align: center;"}
+Importance is often attached to the fact that modern digital computers are electrical, and that the nervous system also is electrical. Since Babbage's machine was not electrical, and since all digital computers are in a sense equivalent, we see that this use of electricity cannot be of theoretical importance. Of course electricity usually comes in where fast signalling is concerned, so that it is not surprising that we find it in both these connections. In the nervous system chemical phenomena are at least as important as electrical. In certain computers the storage system is mainly acoustic. The feature of using electricity is thus seen to be only a very superficial similarity. If we wish to find such similarities we should look rather for mathematical analogies of function.
+:::
+
+This captures my personal imagination of intelligent processes exceptionally well. Neither the nature of the signalling forces nor the substrate truly determine that something processes information intelligently. And any purported definition should account for invariances of information processing. I would argue, for example, that information processing can be stretched arbitrarily long in time, up until a point where it can barely resemble anything like "thinking", despite being functionally similar.
+
+**Note:** Besides this, Turing goes on to dispel several lines of arguments against "intelligent" machines and sketches learning machines, some of which have been implemented today, to some degree. I really have to hold myself back to not quote half the article here!
+
+### 1.2 Neurons and thermometers
+
+My stated belief that the difference between a thermometer and a neuron is not that large was a bold overstatement without context :-)
+
+I do think the difference is immense; a biological neuron is in my opinion several orders of magnitude more complex in its functional structure than a thermometer. I should've clarified that this relates more to reduced neuron models like LIF neurons or McCulloch-Pitts neurons, where there is not such a large difference in model complexity.
+
+In that case, I do think the main difference is composability of artificial neurons (and the resulting computational capabilities). And that is, somehow, not as large of a difference between individual units as one might expect.
+
+### 1.3 Linguistic ambiguity
+
+I have no intention to anthropomorphise machines (or, for that matter, prions and viruses). In particular, the term "sensation" should not be interpreted as an actual "sensing" in terms of perception, but rather like a "sensor" that is triggered. Similarly, "goal-directedness" should not be interpreted in the sense of *intentions*.
+
+Speaking of intentions in particular, I deliberately try to stay agnostic towards "choice" and "determinism", and attempted to choose a definition that remains sensible in both types of worlds – be it deterministic or not.
+
+I know that I am treading a fine line in the last post, since I am speaking of intelligence in a very broad manner. There is a bit of a tradeoff between idiosyncracy and the ambiguity of choosing new terms. This is exemplified by the tension between a weird new term like "discriminator" and the (ab-)use of known terms like "intelligence".
+
+### 1.4 My scientific aims and my motivations
+
+My main abstract goal with this framework would be a theory of **aggregates** (e.g. categorical colimits) of discriminators which yield coherent larger structures.
+
+The universal approximation theorem in Section 4 was one example of how such theorems might look like, albeit a somewhat boring one – universal approximation theorems are well known after all. The possibly novel aspect of it is that it shows how computational capabilities can arise in very different collectives of simple discriminating systems.
+
+What I do worry about here is the scientific value. I deliberately bypass other explanatory frameworks of (biological) agents, like [active inference](https://doi.org/10.7551/mitpress/12441.001.0001), due to my own scepticism towards their real explanatory power. I may be ignorant here, but as it stands, I am not convinced of the comprehensiveness of existing frameworks. So, holding myself by the same standards, I would like to derive some empirically verifiable prediction from this framework (provided I continue investigating this).
+
+Speaking of ignorance: it is probably good to note that I am not ignorant of learning and intelligence frameworks like PAC learning, universal approximation theorems, Bayesian inference (one of the examples in the last post was the Kalman filter), decision theory or control theory. Similarly, I am aware of measures of information like Shannon entropy, Kolmogorov complexity or Fisher information.
+
+And I do actually find e.g. PAC learning a very intuitively pleasing idea, same as Bayesian inference. However, I think that most of these theories impose either very strong assumptions on the task structure or say too little, mathematically, about what is actually identified. To me, they are a little too... combinatorial in nature? And somehow not universal enough, more post-hoc than analytic.
+
+Under the assumption that a cat can be specified as some kind of probability distribution on euclidean submanifolds of a video, maybe I can use these frameworks to show learnability or some correlations. But from what I know (which may be too little) we have awfully little knowledge of the actual manifold that is recognised. Can we reconstruct the prototypical "cat" from the behaviour of such a classifier? Can we do it regardless of the learning model used?
+
+(Please point me towards relevant results if you know of some!)
+
+For this reason, my second aim is to investigate conceptions of information that account for more relationships of the behaviours of a system that acts autonomously.
+
+**P.S.:** This should absolutely **not** mean that I think the existing frameworks are useless! Actually, Friston's framework inspired me a lot before writing my first post. Shout out to [Fronx](https://fronx.de/) for introducing me to this, and for making reality an active-inference-inspired simulation of exploring agents:
+
+::: {#fig-simulation}
+<video controls playsinline preload="metadata" style="width:100%;height:auto" src="../assets/fronx_simulation.mp4">[Watch the simulation](../assets/fronx_simulation.mp4)</video>
+
+*Active inference playground* by Fronx Wurmus
+:::
+
+#### 1.4.1 Self-replication and emergence of goals
+
+One point that I would find particularly pressing is the emergence of unintended goal-directed behaviour in autonomous systems.
+
+This is driven by both curiosity and anxiety related to self-replication.
+
+From the side of curiosity, such a theory might shed more light into the genesis of complex biological structures, such as cells, viruses or prions. I am actually quite hopeful that we can find criteria how relatively simple blocks can end up in self-replicating, functionally stable dynamics. And hopeful that we can find formal definitions for statements such as "a system where every part is both means and an end in itself". Another phrasing for this is a system that has the goal of reproducing structures which in turn have the goal of reproducing the system, a kind of recursive definition.
+
+From the side of anxiety, I am currently quite pessimistic about the prospect of [botnets of LLMs](https://www.anthropic.com/research/self-replicating-ai) and other modes of self-replicating behaviour in artificial intelligences. I do not know the exact consequences this might have, but I imagine scenarios ranging from cancer-like resource consumption to actively hostile populations acting in self-preservation. In any case, I imagine that the result will be quite difficult to contain unless there is some strong evolutionary pressure. By studying how unintended goal-directed behaviour can arise collectively, I hope to also find out criteria which **rule out** such behaviours.
+
+## 2. On Triviality
+
+One thing I would like to address in this post is the counterpoint that "everything is intelligent with the right goals, according to the definition". This I would refute.
+
+The following example is taken from a comment on a LessWrong [post](https://www.lesswrong.com/posts/tHxXdAn8Yuiy9y2pZ/ai-safety-without-goal-directed-behavior) on goal-directed behaviour.
+
+- A screwdriver, though designed to transmit rotational forces, does not actually reorganise (internally) in any way that is actually conducive to its goal. In fact, the screwdriver itself does reorganise during its use - it twists. But its twisting is actually *undesirable*.
+
+It gets more interesting if we look at the other examples in that post:
+
+- A rock subjected to the laws of physics.
+
+- An automated theorem prover.
+
+I would like to add some more.
+
+- A river flowing downwards.
+
+- A cloud of diffusing ions.
+
+- A clock
+
+In this post, I will give mathematical characterisations of such determined systems and give criteria to rule them out, even if we give them a teleology that labels them as discriminators.
+
+## 3. Hidden information
+
+Another motivation for the research presented in this post was the occurrence of malfunctioning and misspecified systems with undesirable behaviour, which were nonetheless classified as nontrivial.
+
+- An important example is that of a binary register, which receives bits. It is supposed to write out the first incoming bit. However, it has a delay. It saves the first incoming bit and only writes it $n$ steps later.\
+  \
+  This is still the kind of system which I would like to include in my definition. There is one problem though: its **instantaneous information space is trivial throughout**, despite being nontrivial.
+
+I decided against throwing the baby out with the bathwater. Although these examples are not really desirable to include, they are not completely chaotic systems.
+
+So I wondered how I could work with the current definitions and actually characterise some parts of this behaviour within it. Moreover, I would have liked a more canonical characterisation of the instantaneous information space. And, almost surprisingly to me, one can solve all three at once!
+
+As my biggest fear about extra conditions is that I work on an [ever more complicated Rube Goldberg construction](https://www.math.columbia.edu/~woit/wordpress/?p=16057#comment-254874), which can [express any relation trivially by virtue of being universally expressive](https://math.stackexchange.com/a/72479), it is reassuring that the results are intuitively pleasing.
+
+### 3.1 Markovianity?
+
+The binary register with hidden memory bothered me in particular. It shouldn't be possible that a discriminator has literally never any information that is relevant immediately after receiving a sensation – despite receiving nontrivial information *directly* with the first signal.
+
+So I started investigating: *what goes wrong here*? There should be a condition on discriminators which ensures that any "memory" is immediately available to the discriminating system and not *hidden*. That means, registering anything with influence on future reorganisations should *already* constitute information.
+
+After some thinking, I suspected that this is because the current specification of its organisation is **not exhaustive**. That means that – although there is information that is sufficient to describe the update step under the gradient descent algorithm – the organisation itself does not contain all necessary information.
+
+In my conception of the kind of system I want to study, the current state of the system determines entirely how it reacts across a future sequence. This does not directly imply determinism, since organisational states themselves could be probability distributions, but a kind of **Markovianity assumption**.
+
+So the global organisational state is not encoded through some mysterious sequence of possible future states, but through a current state which encodes all information about how it would evolve through different sensations. This might at first sound like a tautologous reformulation, but the difference in the latter definition, the sequence of current states provides instructions to reconstruct the possible trajectories.
+
+The current state of a neural network does **not** just consist of parameters like weights and activation functions. It also includes the information about how it would update under different sensations – the learning system must include the learning algorithm itself, else it doesn't *reorganise*, it would *be reorganised*.\
+\
+Phrased as a physical assumption, that should roughly be equivalent to a kind of **locality** assumption on the system. Its dynamics should entirely be specified through its organisation inside a confined portion of space.
+
+### 3.2 First conclusions
+
+Evidently, I first looked for a suitable Markovianity assumption. This would have the upside of excluding "misspecified" systems and giving a criterion to exclude hidden memory. On the other side, it might **exclude systems that we care about**. And it turned out that this weighed more heavily than I initially expected; despite giving very natural results.
+
+So what would a natural Markovianity assumption be? A promising candidate is equating instantaneous organisational states with global ones:
+
+**Attempted definition.** A discriminator is Markovian if its organisational space is equal to its instantaneous organisational space, i.e. $\mathcal O \simeq \mathcal O^0$.
+
+This did indeed turn out to be a quite useful assumption. The main theorem of this post was originally a consequence of this definition.\
+\
+However, after almost completing this follow-up post, I noticed that **neural nets** were **not Markovian** according to this definition. The reason seems to be that this actually does not encode **Markovianity**, but **observability** (click [here](https://en.wikipedia.org/wiki/Observability) for a definition in control theory).
+
+Namely, just because the future evolution of a system is completely determined by its present state and future inputs does not imply that its present state can be reconstructed from the goal-relevant distinctions it presently recognises.
+
+In the case of neural networks, two distinct configurations of weights can implement precisely the same function and hence be indistinguishable momentarily, but undergo distinguishable reorganisations after a single step of gradient descent on the very same training example.
+
+As it goes so often in maths, it turned out that weakening assumptions actually solved this. It turned out that the problem was not the organisation, but the definition of **instantaneous information.**
+
+Although the outcomes of calculations were intuitively pleasing, I was already wondering why my definition of instantaneous information was not backed up by solid theorems. Ideally, these would explain its connection to the global information space – but I had not found any satisfying results. With this updated definition, that changes!
+
+And not only that, **under this new definition, all discriminators are Markovian.**
+
+## 4 Updated framework
+
+### 4.1 The setting
+
+To get right to the point, let $D=(X,M,\Phi,\mathcal D)$ be a reorganising system with unconditional organisation space $\mathcal O_\ast$. By means of the canonical action $$\Phi_\ast:\mathcal O_\ast\times M\rightarrow\mathcal O_\ast,$$we can define an equivalence relation $a\equiv_\ast b$ on sensation sequences by $$\Phi_\ast(\omega,a)=\Phi_\ast(\omega,b)$$for all $\omega\in\mathcal O_\ast$. Equivalently, $\Phi(x,a) R_\ast \Phi(x,b)$ for all $x\in X$, where $R_\ast$ is the equivalence relation defined in the previous post. Since $\equiv_\ast$ is a monoid congruence, we obtain the *unconditional information monoid*\
+$$
+\mathcal I_\ast:=M/{\equiv_\ast}
+$$together with the canonical information projection $\pi_{\mathcal I_\ast}:M\rightarrow\mathcal I_\ast.$ By construction, we obtain an action $$
+\overline\Phi_\ast:
+\mathcal O_\ast\times\mathcal I_\ast
+\rightarrow\mathcal O_\ast
+$$with $(\omega,[a]_{\equiv_\ast})\mapsto\Phi_\ast(\omega,a).$
+
+**Remark.** This coincides with the unconditional information space $\mathcal I_\ast$ defined in the last post as $M \big/ \bigcap_{S \in \mathfrak M_{\mathcal I}} S$. Since $a \equiv_\ast b$ holds if and only if $a$ and $b$ induce the same action on $\mathcal O_\ast$, the congruence $\equiv_\ast$ is the exact kernel of the action $M \overset{\Phi_\ast(\cdot, a)}{\to} \operatorname{End}(\mathcal O_\ast)$. Therefore, this recovers the same quotient.
+
+### 4.2 Instantaneous organisation
+
+Now we recall the definition of the instantaneous organisation space.
+
+Let the unconditional organisational space $\mathcal O_\ast$ be given and let $\pi_{\mathcal O_\ast}$ denote the corresponding projection. Further, let $\prec^\ast_s$ denote the induced preorder by the quotient, deriving from the preorder induced by a fixed sensation sequence $s$. The corresponding equivalence relation $\sim_s^\ast$ on $\mathcal O_\ast$ is then naturally defined through $$
+\omega\sim_s^\ast\omega'
+\iff
+\omega\preceq_s^\ast\omega'
+\land
+\omega'\preceq_s^\ast\omega.
+$$Through the mapping $\omega \mapsto \big([\omega]_{\sim_s^\ast}\big)_{s \in M}$, which sends each organisational state to its equivalence class under every sensation history $s \in M$, we define $$
+J_\ast \colon \mathcal O_\ast \longrightarrow \prod_{s \in M} \big(\mathcal O_\ast / {\sim_s^\ast}\big)
+$$The *space of instantaneous organisations* is its image, $\mathcal O_\ast^0 := J_\ast(\mathcal O_\ast)$. Note that $J_\ast : \mathcal O_\ast \to \mathcal O_\ast^0$ is surjective by construction. Thus $\mathcal O^0_\ast$ considers how an organisation would fare in the context of each specific sensation sequence.
+
+### 4.3 Instantaneous information – revisited
+
+To capture future-step evolution under $\Phi_\ast$ as well, we define the dynamical observation map $$
+\widetilde J_\ast : \mathcal O_\ast \longrightarrow \prod_{a \in M} \mathcal O_\ast^0,
+\qquad
+\omega \longmapsto \big(J_\ast(\Phi_\ast(\omega, a))\big)_{a \in M},
+$$which sends each organisation to its full future desirability profile under every continuation $a \in M$.
+
+**Assumption.** Suppose that we can associate with each sensation sequence a measure of force (or time), i.e. a surjective homomorphism\
+$$ \tau \colon M\rightarrow[0,\infty). $$We further assume that we can invert each decomposition $\tau(a)=s+t$ uniquely as $a = bc$, for $a,b,c\in M$, where $\tau(b)=s$ and $\tau(c)=t.$ This in particular implies that $\tau(a) = 0$ if and only if $a$ is the identity.
+
+**Remark.** Importantly, the assumption on times ensures the well-definedness of the initial segments used in the definition of the instantaneous information space. Note that, for every $a\in M$ and $t\in[0,\tau(a)]$, denote by $a|_t$ the unique first factor in the decomposition $a=(a|_t)b$ with $\tau(a|_t)=t$.
+
+Therefore, every sensation history induces a well-defined information trajectory $t\mapsto\pi_{\mathcal I_\ast}(a|_t)$ and consequently at every organisation $\omega\in\mathcal O_\ast$ a well-defined trajectory of dynamical observations.
+
+**The most important step is redefining instantaneous information.** We keep the original instantaneous organisation space $\mathcal O_\ast^0$. What changes is the trajectory we use to define $\mathcal I_{\ast,\omega}^0$. In the last post we observed $J_\ast$ at each time; here, we observe $\widetilde J_\ast$, which also distinguishes changes whose consequences only become apparent later. The register acquires the bit as soon as it stores it, even if it takes another $n$ steps to display it.
+
+**Redefinition (instantaneous information space).** Let $M_+ = M \setminus \{e\}$. Equip $M_+$ with a topology and assume that histories admit restrictions to initial segments. For a fixed organisation $\omega\in\mathcal O_\ast$, write $\widetilde\Gamma_\omega(a)$ for the dynamical trajectory induced by a sensation history $a$, i.e. $$ \widetilde\Gamma_\omega(a):= \big(\widetilde J_\ast(\Phi_\ast(\omega,a|_t))\big)_t, $$ where $a|_t$ denotes the initial segment of $a$ up to $t$. For each $\omega \in \mathcal O_\ast$, consider all continuous maps $f : M_+ \to Y$ into Hausdorff spaces $Y$ satisfying:
+
+- $f(ab) = f(a)$ for every $a \in M_+$ and $b \in M$;
+
+- $\widetilde\Gamma_\omega(a) = \widetilde\Gamma_\omega(b) \implies f(a) = f(b)$.
+
+The unconditional instantaneous information space at $\omega$ is the quotient $$ \mathcal I_{\ast,\omega}^0 := M_+ \bigg/ \bigcap_f \ker f, $$equipped with the quotient topology. This induces a canonical projection $p_\omega : M_+ \to \mathcal I_{\ast,\omega}^0$.
+
+### 4.4 Markovianity!
+
+We now demonstrate a Markovianity property that helps us derive the main property.
+
+**Definition (Markovianity).** For $\omega\in\mathcal O_\ast$ and $t\geq 0$, let $$
+\mathcal R_t(\omega):=\{\Phi_\ast(\omega,a):a\in M,\ \tau(a)=t\}.
+$$We call $D$ Markovian if the restriction of $\widetilde J_\ast$ to $\mathcal R_t(\omega)$ is injective for every $\omega$ and $t$.
+
+**Theorem (automatic Markovianity).** On the unconditional organisation space, $\widetilde J_\ast$ is injective. In particular, every discriminator is Markovian in the above sense.
+
+*Proof.* Fix a maximal admissible organisational congruence $R$ as in Definition 5 of the last post. Write $\Phi_R \colon (X/R) \times M \to X/R$ for the induced action on $X/R$ and $\preceq_s^R$ for the quotient preorder on $X/R$ induced by a sensation sequence $s \in M$, and $\sim_s^R$ for the corresponding equivalence relation. For $u, v \in X/R$, define\
+$$
+u \equiv_R v
+\iff
+\Phi_R(u, a) \sim_s^R \Phi_R(v, a)
+\quad \text{for all } a, s \in M.
+$$ Note first that $\equiv_R$ is compatible with $\Phi_R$: if $u \equiv_R v$ and $b \in M$, then for all $a, s \in M$, $$
+\Phi_R(\Phi_R(u, b), a)
+= \Phi_R(u, ba)
+\sim_s^R \Phi_R(v, ba)
+= \Phi_R(\Phi_R(v, b), a),
+$$so $\Phi_R(u, b) \equiv_R \Phi_R(v, b)$. Moreover, taking $a = e$ yields $u \sim_s^R v$ for every $s \in M$. Therefore, for any $u, u', v, v' \in X/R$ with $u \equiv_R u'$ and $v \equiv_R v'$, we have $$
+u \preceq_s^R v \iff u' \preceq_s^R v'
+\qquad \text{and} \qquad
+u \prec_s^R v \iff u' \prec_s^R v'.
+$$Thus the relation $[u]_{\equiv_R} \preceq_s' [v]_{\equiv_R} :\iff u \preceq_s^R v$ is a well-defined preorder on $(X/R)/{\equiv_R}$ which coincides with the quotient preorder induced by the projection $X/R \to (X/R)/{\equiv_R}$, and satisfies $$
+u \prec_s^R v \implies [u]_{\equiv_R} \prec_s' [v]_{\equiv_R}.
+$$We conclude that the composite projection $X \to X/R \to (X/R)/{\equiv_R}$ is admissible and its kernel is an admissible organisational congruence containing $R$. By maximality of $R$, $u \equiv_R v$ actually implies $u = v$ for all $u, v \in X/R$.
+
+Now recall that $R_\ast = \bigcap_{R \in \mathfrak M_{\mathcal O}} R$. For each maximal $R$, the canonical projection $q_R \colon \mathcal O_\ast \to X/R$ satisfies $q_R(\Phi_\ast(\omega, a)) = \Phi_R(q_R(\omega), a)$ and is monotone with respect to every quotient preorder, so $\omega \sim_s^\ast \omega'$ implies $q_R(\omega) \sim_s^R q_R(\omega')$. Therefore, if $\widetilde J_\ast(\omega) = \widetilde J_\ast(\omega')$, then $\Phi_\ast(\omega, a) \sim_s^\ast \Phi_\ast(\omega', a)$ for all $a, s \in M$, and hence $$
+\Phi_R(q_R(\omega), a) = q_R(\Phi_\ast(\omega, a)) \sim_s^R q_R(\Phi_\ast(\omega', a)) = \Phi_R(q_R(\omega'), a)
+$$for all $a, s \in M$. This means $q_R(\omega) \equiv_R q_R(\omega')$, and therefore $q_R(\omega) = q_R(\omega')$. Since this holds for every $R \in \mathfrak M_{\mathcal O}$, choosing representatives $\omega = [x]_{R_\ast}$ and $\omega' = [x']_{R_\ast}$ gives $(x, x') \in R$ for every maximal $R$, so $(x, x') \in R_\ast$ and thus $\omega = \omega'$. $\square$
+
+::: {.content-hidden when-format="html"}
+**Consequence.** This might seem like a kind of abstract, trivial property so I would like to elaborate on its interpretation. Let $\operatorname{Hom}_M(M, \mathcal O_\ast)$ denote the set of morphisms from $M$ to $\mathcal O_\ast$, i.e. maps $f : M \to \mathcal O_\ast$ which satisfy $f(ab) = \Phi_\ast(f(a), b)$ for all $a, b \in M$. Evaluation at the identity $e \in M$ yields a canonical bijection$$
+\operatorname{ev}_e : \operatorname{Hom}_M(M, \mathcal O_\ast) \overset{\sim}{\rightarrow} \mathcal O_\ast
+$$with inverse $\omega \mapsto \Phi_\ast(\omega, -)$. By the preceding theorem, composing with $\widetilde J_\ast$ gives a canonical bijection $$
+\widetilde J_\ast^\sharp=\widetilde J_\ast\circ\operatorname{ev}_e:
+\operatorname{Hom}_M(M,\mathcal O_\ast)
+\overset{\sim}{\longrightarrow}\operatorname{im}\widetilde J_\ast.
+$$Thus, Markovianity is equivalent to $\widetilde J_\ast^\sharp$ being injective on $\operatorname{ev}_e^{-1}(\mathcal R_t(\omega))$ for every $\omega$ and $t$. In essence, a discriminator is Markovian if and only if there is a canonical bijection $$
+\widetilde J_\ast(\mathcal R_t(\omega)) \cong
+\{f\in\operatorname{Hom}_M(M,\mathcal O_\ast):f(e)\in\mathcal R_t(\omega)\},
+$$meaning that, given an initial organisation and the time that passed, each reachable dynamical observation uniquely determines a function mapping future sensation sequences to organisations – exactly what the intuition was!
+:::
+
+## 5. Characterisation of mechanical systems
+
+We now state and prove the main result of this post. It states that trivial information spaces are, under some topological assumptions, equivalent to a system determined by only one linear variable. This is in my opinion really nice, since it directly characterises systems like clocks.
+
+To handle continuous-time systems (such as the ODE thermometer under uniform convergence) without demanding exact local equality of histories, we work with the fibre product monoid $$
+M \times_\tau M := \{(a, b) \in M^2 : \tau(a) = \tau(b)\}
+$$ and denote its fibres by $M_T := \tau^{-1}(T)$. Consider also the joint instantaneous information projection $$
+P \colon M_+ \longrightarrow \prod_{\omega \in \mathcal O_\ast} \mathcal I_{\ast,\omega}^0,
+\qquad
+a \longmapsto (p_\omega(a))_{\omega \in \mathcal O_\ast}.
+$$
+
+**Assumption.** There exists a family $\mathscr U$ of submonoids $U \subseteq M \times_\tau M$, whose fibres $U_T := U \cap (M_T \times M_T)$ are neighbourhoods of the diagonal in $M_T \times M_T$, satisfying:
+
+- **(a) Separation.** $\bigcap_{U \in \mathscr U} U \subseteq \ker \pi_{\mathcal I_\ast}$.
+- **(b) Locality.** For every $U \in \mathscr U$ and all nonempty histories $a, b \in M_+$ of equal duration, $$
+  P(a) = P(b) \implies \exists\,\varepsilon \in (0, \tau(a)] : (a|_\varepsilon, b|_\varepsilon) \in U.
+  $$
+- **(c) Closure under increasing truncations.** For every $U \in \mathscr U$, all $a, b \in M$ of equal duration, and every increasing sequence $t_n \uparrow t$, $$
+  (a|_{t_n}, b|_{t_n}) \in U \quad \forall\, n \implies (a|_t, b|_t) \in U.
+  $$
+
+**Theorem (characterisation of mechanical systems).** Under the preceding assumption, the following are equivalent.
+
+- **(i)** The instantaneous information space is globally trivial, i.e. $|\mathcal I_{\ast,\omega}^0|=1$ for all $\omega\in \mathcal O_\ast$.
+
+- **(ii)** The system is entirely determined by $\tau$, i.e. for all $\omega\in\mathcal O_\ast$ and $a,b\in M$, $$\Phi_\ast(\omega,a)=\Phi_\ast(\omega,b)$$ whenever $\tau(a)=\tau(b)$.
+
+- **(iii)** There exists a one-parameter semigroup of transformations $(T_t)_{t\geq 0}$ on $\mathcal O_\ast$ such that $$
+  \Phi_\ast(\omega,a)=T_{\tau(a)}(\omega).
+  $$
+
+- **(iv)** The projection factors through time, i.e. $\pi_{\mathcal I_\ast}=\rho\circ\tau$ for some surjective monoid homomorphism $\rho:\mathbb R_{\geq 0}\rightarrow\mathcal I_\ast.$
+
+*Proof.* $(i) \Rightarrow (ii)$. Fix histories $a, b \in M$ of equal duration $\tau(a) = \tau(b) = T$. If $T = 0$, then $a = b = e$ and the claim is trivial. Assume $T > 0$ and fix an arbitrary $U \in \mathscr U$. Define $$
+t^\ast := \sup \bigl\{ t \in [0, T] : (a|_t, b|_t) \in U \bigr\}.
+$$This set is nonempty because $(a|_0, b|_0) = (e, e) \in U$, as $U$ is a submonoid. By closure under increasing truncations, we have $(a|_{t^\ast}, b|_{t^\ast}) \in U$. (If $t^\ast$ is not already in the set, pick an increasing sequence $t_n \uparrow t^\ast$ from it and apply (c).)
+
+Suppose for the sake of contradiction that $t^\ast < T$. By the unique factorisation assumption on $\tau$, write $$
+a = (a|_{t^\ast}) a', \qquad b = (b|_{t^\ast}) b',
+$$where $a', b' \in M_+$ have equal duration $T - t^\ast > 0$. By (i), every instantaneous information space is trivial, so $P(a') = P(b')$. Applying locality (b), there exists $\varepsilon \in (0, T - t^\ast]$ such that $(a'|_\varepsilon, b'|_\varepsilon) \in U$. Since $U$ is a submonoid, $$
+(a|_{t^\ast + \varepsilon}, b|_{t^\ast + \varepsilon})
+= (a|_{t^\ast}, b|_{t^\ast})(a'|_\varepsilon, b'|_\varepsilon) \in U,
+$$contradicting the maximality of $t^\ast$.
+
+Hence $t^\ast = T$, so $(a, b) \in U$. Since $U \in \mathscr U$ was arbitrary, separation (a) yields $$
+(a, b) \in \bigcap_{U \in \mathscr U} U \subseteq \ker \pi_{\mathcal I_\ast},
+$$ and therefore $\Phi_\ast(\omega, a) = \Phi_\ast(\omega, b)$ for all $\omega \in \mathcal O_\ast$.
+
+$(ii) \Rightarrow (iii)$. This is immediate: for each $t \ge 0$, define $T_t(\omega) := \Phi_\ast(\omega, a)$ for any $a \in M$ with $\tau(a) = t$ (which exists by surjectivity of $\tau$ and is well defined by (ii)).
+
+$(iii) \Rightarrow (iv)$. This is immediate as well: $\Phi_\ast(\omega, a) = T_{\tau(a)}(\omega)$ implies that $\tau(a) = \tau(b) \Rightarrow a \equiv_\ast b$, so $\pi_{\mathcal I_\ast}$ factors uniquely through the surjective monoid homomorphism $\tau$.
+
+$(iv) \Rightarrow (i)$. Finally, fix $\omega \in \mathcal O_\ast$ and let $a, b \in M_+$ be arbitrary nonempty sensation sequences. Set $T := \tau(a) \wedge \tau(b) > 0$, and denote by $a|_T$ and $b|_T$ their initial segments of time $T$. Then, for every $t \in [0, T]$, $$
+\widetilde\Gamma_\omega(a|_T)(t)
+= \widetilde J_\ast\!\big(\overline\Phi_\ast(\omega, \pi_{\mathcal I_\ast}(a|_t))\big)
+= \widetilde J_\ast\!\big(\overline\Phi_\ast(\omega, \rho(t))\big)
+= \widetilde J_\ast\!\big(\overline\Phi_\ast(\omega, \pi_{\mathcal I_\ast}(b|_t))\big)
+= \widetilde\Gamma_\omega(b|_T)(t),
+$$so $\widetilde\Gamma_\omega(a|_T) = \widetilde\Gamma_\omega(b|_T)$. By the unique factorisation assumption on $\tau$, write $a = (a|_T)a'$ and $b = (b|_T)b'$ for some $a', b' \in M$. Now let $f : M_+ \to Y$ be any continuous map into a Hausdorff space $Y$ which is admissible according to the definition of $\mathcal I_{\ast,\omega}^0$. By right-extension invariance and determination by organisational trajectories, $$
+f(a) = f(a|_T) = f(b|_T) = f(b).
+$$It follows that every admissible map $f$ is constant on $M_+$ and hence $|\mathcal I_{\ast,\omega}^0| = \big|M_+ / \bigcap_f \ker f\big| = 1$. $\square$
+
+## 6 Reconstruction of information
+
+This section should now justify the occurrence of this rather involved instantaneous information space, and inhowfar it is natural. We work in the setting of the previous section and denote by $a\vert{}_{[s,t]}$ the segments of some sensation sequence $a$. Through the joint instantaneous information projection $P$, any sensation sequence $a$ of time $T$ induces a trajectory $t \mapsto P(a\vert{}_{[t, T]})$ and a corresponding map $\widehat P(a)\colon [0, T) \rightarrow \operatorname{im} P$. This construction is compatible with concatenation: $$
+\widehat P(ab) = \widehat P(a)\widehat P(b).
+$$The reason is the invariance under right extensions of the maps defining $\mathcal I_{\ast,\omega}^0$. Therefore, these trajectories form a monoid $\mathcal H_\ast := \widehat P(M)$.
+
+**Theorem (reconstruction of global information).** Let $D$ be a discriminator satisfying the regularity assumption of the previous section. For any two sensation histories $a, b \in M$ of equal time $T$, the following are equivalent:
+
+- **(i)** They induce identical information histories: $\widehat P(a) = \widehat P(b)$.
+- **(ii)** Every pair of corresponding temporal segments conveys identical information: $$
+  \pi_{\mathcal I_\ast}(a\vert{}_{[s,t]}) = \pi_{\mathcal I_\ast}(b\vert{}_{[s,t]})
+  $$ for all $0 \le s < t \le T$.
+
+*Proof.* If $T = 0$, then $a = b = e$ and both statements hold vacuously. Assume $T > 0$.
+
+$(i) \Rightarrow (ii)$. Assume $\widehat P(a) = \widehat P(b)$, and fix any $0 \le s < t \le T$. Write $u := a|_{[s,t]}$ and $v := b|_{[s,t]}$, both of duration $L := t - s > 0$. Fix an arbitrary $U \in \mathscr U$ and define $$
+r^\ast := \sup \bigl\{ r \in [0, L] : (u|_r, v|_r) \in U \bigr\}.
+$$This set is nonempty because $(e, e) \in U$, and by closure under increasing truncations (c), we have $(u|_{r^\ast}, v|_{r^\ast}) \in U$.
+
+Suppose for the sake of contradiction that $r^\ast < L$. Write $u = (u|_{r^\ast})u'$ and $v = (v|_{r^\ast})v'$ with $u', v' \in M_+$ of equal duration $L - r^\ast > 0$. By (i), we have $P(a|_{[s+r^\ast, T]}) = P(b|_{[s+r^\ast, T]})$. Because the maps defining $\mathcal I_{\ast,\omega}^0$ are invariant under right extensions, it follows that $$
+P(u') = P(a|_{[s+r^\ast, t]}) = P(a|_{[s+r^\ast, T]}) = P(b|_{[s+r^\ast, T]}) = P(b|_{[s+r^\ast, t]}) = P(v').
+$$By locality (b), there exists $\varepsilon \in (0, L - r^\ast]$ such that $(u'|_\varepsilon, v'|_\varepsilon) \in U$. Since $U$ is a submonoid, $$
+(u|_{r^\ast + \varepsilon}, v|_{r^\ast + \varepsilon})
+= (u|_{r^\ast}, v|_{r^\ast})(u'|_\varepsilon, v'|_\varepsilon) \in U,
+$$contradicting the maximality of $r^\ast$. Thus $r^\ast = L$, so $(u, v) \in U$. As $U \in \mathscr U$ was arbitrary, separation (a) gives $(u, v) \in \bigcap_{U \in \mathscr U} U \subseteq \ker \pi_{\mathcal I_\ast}$, i.e. $$
+\pi_{\mathcal I_\ast}(a|_{[s,t]}) = \pi_{\mathcal I_\ast}(b|_{[s,t]}).
+$$
+
+$(ii) \Rightarrow (i)$. Assume (ii), and fix $r \in [0, T)$ and $\omega \in \mathcal O_\ast$. For every $u \in (0, T - r]$, condition (ii) yields $\pi_{\mathcal I_\ast}(a|_{[r, r+u]}) = \pi_{\mathcal I_\ast}(b|_{[r, r+u]})$, so $$
+\Phi_\ast(\omega, a|_{[r, r+u]}) = \Phi_\ast(\omega, b|_{[r, r+u]}).
+$$Applying $\widetilde J_\ast$ gives $\widetilde\Gamma_\omega(a|_{[r,T]}) = \widetilde\Gamma_\omega(b|_{[r,T]})$. By the definition of the instantaneous information space, the trajectories $\widetilde\Gamma_\omega$ determine the test functions of $\mathcal I_{\ast,\omega}^0$, and a fortiori $p_\omega(a|_{[r,T]}) = p_\omega(b|_{[r,T]})$. It follows directly that $\widehat P(a) = \widehat P(b)$. $\square$
+
+**Consequence.** There exists a unique surjective monoid homomorphism $\rho : \mathcal H_\ast \to \mathcal I_\ast$ such that $$
+\pi_{\mathcal I_\ast} = \rho \circ \widehat P.
+$$ This yields a canonical factorisation $M \overset{\widehat P}{\rightarrow} \mathcal H_\ast \overset{\rho}{\rightarrow}\mathcal I_\ast.$
+
+*Proof.* If $\widehat P(a) = \widehat P(b)$, then their domains coincide, so $\tau(a) = \tau(b) = T$. Applying (i) $\implies$ (ii) with $s = 0$ and $t = T$ yields $\pi_{\mathcal I_\ast}(a) = \pi_{\mathcal I_\ast}(b)$. Thus $\ker \widehat P \subseteq \ker \pi_{\mathcal I_\ast}$. Since $\widehat P : M \to \mathcal H_\ast$ and $\pi_{\mathcal I_\ast} : M \to \mathcal I_\ast$ are surjective monoid homomorphisms, there exists a unique surjective monoid homomorphism $\rho : \mathcal H_\ast \to \mathcal I_\ast$ satisfying $\pi_{\mathcal I_\ast} = \rho \circ \widehat P$. $\square$
+
+**Remark.** In particular, the theorem in the preceding section follows as a special case. If every instantaneous information space $\mathcal I_{\ast,\omega}^0$ is trivial, there is exactly one information sensation sequence of each time, so $\mathcal H_\ast \cong \mathbb R_{\ge 0}$, and the canonical factorisation reduces to $M\overset{\tau}{\rightarrow}\mathbb R_{\ge 0} \overset{\rho}{\rightarrow} \mathcal I_\ast.$
+
+**Corollary (canonical temporal refinement).** The congruence $\ker \widehat P$ is the largest duration-preserving monoid congruence $R$ on $M$ satisfying:
+
+- $R \subseteq \ker \pi_{\mathcal I_\ast}$;
+- if $a \mathrel{R} b$ with $\tau(a) = \tau(b) = T$, then $a|_{[s,t]} \mathrel{R} b|_{[s,t]}$ for all $0 \le s < t \le T$.
+
+*Proof.* First, $\ker \widehat P$ is a monoid congruence because $\widehat P$ is a monoid homomorphism, and it preserves duration because $\widehat P(a)$ has domain $[0, \tau(a))$. The inclusion $\ker \widehat P \subseteq \ker \pi_{\mathcal I_\ast}$ is established by the preceding consequence, and compatibility with temporal restriction follows immediately from the reconstruction theorem: if $\widehat P(a) = \widehat P(b)$, then for any $0 \le s < t \le T$ and any subsegment $[s', t'] \subseteq [s, t]$, we have $\pi_{\mathcal I_\ast}(a|_{[s', t']}) = \pi_{\mathcal I_\ast}(b|_{[s', t']})$, and applying the theorem to $a|_{[s,t]}$ and $b|_{[s,t]}$ yields $\widehat P(a|_{[s,t]}) = \widehat P(b|_{[s,t]})$.
+
+Conversely, let $R$ be any duration-preserving monoid congruence satisfying both properties, and suppose $a \mathrel{R} b$ with $\tau(a) = \tau(b) = T$. If $T = 0$, then $a = b = e$ and $\widehat P(a) = \widehat P(b)$ holds trivially. If $T > 0$, then compatibility with temporal restriction gives $a|_{[s,t]} \mathrel{R} b|_{[s,t]}$ for all $0 \le s < t \le T$, and hence $\pi_{\mathcal I_\ast}(a|_{[s,t]}) = \pi_{\mathcal I_\ast}(b|_{[s,t]})$ since $R \subseteq \ker \pi_{\mathcal I_\ast}$. By the reconstruction theorem, $\widehat P(a) = \widehat P(b)$, so $R \subseteq \ker \widehat P$. $\square$
+
+## 7 How do examples fare?
+
+### 7.1 Mechanical discriminators
+
+We now come back to the examples from Section 2 and the objection that "with the right goals, anything is intelligent." We will see now that all five examples satisfy the assumptions of the characterisation theorem and have trivial instantaneous information. Therefore, they are therefore mechanical and we can identify two takeaways:
+
+- A system can be chaotic, infinite-dimensional, or carry out arbitrarily deep computations and still be mechanical.
+
+- It can strictly improve its organisation under every nonempty sensation sequence and still be mechanical.
+
+The quick observation behind all of them is this: if the physical dynamics themselves only depend on elapsed time—that is, $\Phi(x, a) = T_{\tau(a)}(x)$ for some one-parameter semigroup $(T_t)_{t \ge 0}$ on $X$—then the organisational dynamics have to factor through time as well.
+
+This holds **no matter what teleology we pick**. You can be as clever as you like about specifying desirable reorganisations, and it still won't turn such a system into a nonmechanical discriminator.
+
+Let's revisit the five examples. In every one, the gluing assumption from Section 5 holds almost trivially: just take $\mathscr U = \{M \times_\tau M\}$. Separation holds because the dynamics only depend on $\tau$, and both locality and closure under increasing truncations are immediate. So in all five cases, $\mathcal I_{\ast,\omega}^0 \cong \{\ast\}$ everywhere and $\mathcal H_\ast \cong \mathbb R_{\ge 0}$ (or $\mathbb N_0$ in discrete time).
+
+#### 7.1.1 A rock
+
+Take a rock of mass $m$ falling in a constant gravitational field $g \in \mathbb R^3$. With state $(q, v) \in \mathbb R^6$, its dynamics are $$
+T_t(q, v) = \left(q + tv + \tfrac12 t^2 g,\ v + tg\right).
+$$Give it the somewhat questionable goal of minimising its gravitational potential energy, and a falling rock is technically a discriminator. Still, its instantaneous information space is trivial everywhere.
+
+#### 7.1.2 A river
+
+Take a river with fixed boundary conditions, constant external forces, and a constant inflow. Assuming that the hydrodynamic equations are well-posed, its velocity field evolves via a one-parameter semigroup $T_t$.
+
+Again, we can declare certain in- and outflows of water to be desirable; the river remains mechanical.
+
+**Remark.** If we instead let the river react to changing rainfall, varying inflow, or someone building a dam, different sensation sequences actually do different things. Whether a system is mechanical always depends on where we draw the boundary between system and environment.
+
+#### 7.1.3 A cloud of diffusing ions
+
+We get a little bit more abstruse. We look at noninteracting ions diffusing in a homogeneous medium, with state $\mu \in \mathcal P_2(\mathbb R^d)$ evolving under the heat semigroup $T_t(\mu) = \mu \ast \mathcal N(0, 2Dt I_d),$ where $D > 0$. Let's give it the goal of maximising spatial variance. Since $\operatorname{tr}\operatorname{Cov}(T_t(\mu)) = \operatorname{tr}\operatorname{Cov}(\mu) + 2dDt,$ every positive duration strictly improves its organisation – regardless of where it started. By the original definition, that makes it a reliable discriminator... with trivial instantaneous information everywhere.
+
+#### 7.1.4 A clock
+
+I think at this point, the example should be clear.
+
+#### 7.1.5 An automated theorem prover
+
+This one is probably the most interesting example..
+
+We investigate a deterministic automated theorem prover running on a fixed set of axioms and a single conjecture. Let $X$ be its space of configurations and $F \colon X \to X$ a single computation step (fixing terminal states). Measuring time in steps gives $\Phi(x, a) = F^{\tau(a)}(x)$.
+
+Give it the goal of finding a valid proof. As long as it can possibly succeed from some starting configuration, it's a discriminator. However, the information space is trivial.
+
+At first glance, this might look undesirable, since a theorem prover is obviously doing real computation. The catch is that doing a computation isn't the same as discriminating between incoming sensations. Once it starts, a closed theorem prover is purely determined by the time that passed and the memory of previously derived statements.
+
+If it were to receive new axioms, conjectures, or hints in an online fashion – with the possibility of changing the derivation trajectory – the story would be a different one..
+
+### 7.2 A neural network under stochastic gradient descent
+
+Take a neural network $f_\theta$ with weight distribution $\mu \in \mathcal P_2(\mathbb R^p)$ and discrete sensation monoid $M = \mathcal P(\mathcal Z)^\ast$. Drawing $\Theta \sim \mu$ and $Z \sim a$ independently, one step of stochastic gradient descent gives $$
+T_a(\mu) = \operatorname{Law}\!\left(\Theta - \alpha \nabla_\theta \ell(\Theta, Z)\right)
+$$for each $a \in \mathcal P(\mathcal Z)$. We order organisations by minimising the expected loss $$
+L_a(\mu) = \mathbb E_{\Theta \sim \mu,\, Z \sim a}\!\left[\ell(\Theta, Z)\right],
+$$assuming all expectations and updates are well-defined.
+
+With respect to the map $\widetilde J_\ast$, two weight distributions $\mu$ and $\nu$ are identified precisely when they produce the same expected losses $L_s$ along every future sequence $s \in M$. Because $M$ is a discrete-time free monoid, no continuity assumption is needed, and the instantaneous information space simply reads off the next-step profiles: $$
+\mathcal I_{\ast,\mu}^0 \cong \left\{\widetilde J_\ast(T_a(\mu)) : a \in \mathcal P(\mathcal Z)\right\}.
+$$In particular, the system is automatically Markovian with respect to $\widetilde J_\ast$ under the unmodified expected-loss preorder.
+
+To make this concrete, take a fully connected ReLU network with $L \ge 1$ hidden layers of width $m$, a scalar linear output, no biases, and all weights set to $1$ at $\theta_0$. Let $\mathcal Z = \{z_i = (e_i, 0) : 1 \le i \le d\}$ (where $e_i$ are the standard basis vectors), use half-squared loss, and set the step size to $\alpha = 1/(2m^{2L-1})$. A step on $z_i$ halves column $i$ of the first weight matrix along with all output weights, and multiplies every intermediate matrix by $1 - 1/(2m)$. If we put $$
+C = \frac{m^L}{2}\left(1 - \frac{1}{2m}\right)^{L-1},
+$$ we get $$
+L_{\delta_{z_i}}\!\big(T_a(\delta_{\theta_0})\big) = \frac{C^2}{8}\big(4 - 3a(\{z_i\})\big).
+$$ Since these losses recover every coordinate $a(\{z_i\})$, we obtain $\mathcal I_{\ast,\delta_{\theta_0}}^0 \cong \Delta^{d-1}$.
+
+### 7.3 A neural network under empirical gradient descent
+
+Now consider the same network with deterministic weights $\theta \in \mathbb R^p$ and discrete sensation monoid $M = \mathcal Z^\ast$. For any nonempty sequence $\eta \in \mathcal Z^\ast$, the empirical loss is $$
+L_\eta(\theta) = \frac{1}{|\eta|} \sum_{z \in \eta} \ell(\theta, z),
+$$ with $L_e(\theta) = 0$ by convention. Keeping the accumulated training data in the state gives the dynamics $$
+T_a(\theta, \eta) = \left(\theta - \alpha \nabla_\theta L_{\eta a}(\theta),\, \eta a\right)
+$$ for each $a \in \mathcal Z$, ordered by minimising $L_s(\theta)$ over $s \in \mathcal Z^\ast$.
+
+Just as before, $\widetilde J_\ast$ identifies $(\theta, \eta)$ and $(\theta', \eta')$ precisely when they yield the same empirical-loss profiles along every future sequence $s \in \mathcal Z^\ast$. Since $M = \mathcal Z^\ast$ is discrete, no continuity assumption is needed, and $$
+\mathcal I_{\ast,(\theta,\eta)}^0 \cong \left\{\widetilde J_\ast(T_a(\theta, \eta)) : a \in \mathcal Z\right\}.
+$$Again, the system is Markovian with respect to $\widetilde J_\ast$ under the unmodified empirical-loss preorder.
+
+For the same ReLU network starting from $(\theta_0, e)$, the first update on $z_i$ predicts $C/2$ at $e_i$ and $C$ at every other basis vector. Hence $\mathcal I_{\ast,(\theta_0, e)}^0 \cong \{1, \ldots, d\}$—precisely the $d$ vertices of the simplex $\Delta^{d-1}$ from Section 7.2.
+
+### 7.4 Where I'm still stumped
+
+The results in this post helped eliminate some really unfortunate examples, but there are still many "counterexamples" to the current definition, and one is quite close to the blinking clock.
+
+A simple example is a fridge that is supposed to keep cold, but with a cooling mechanism that is accidentally connected to a light switch. So whenever the light turns on, the fridge warms up and vice versa. If we equip the fridge with the goal of staying cold, we immediately obtain a discriminator. Still, there is a somewhat orthogonal dimension to its behaviour, relative to teleology.
+
+Maybe there is a natural characterisation of this, or maybe this model of discriminating behaviour is wrong. At least, it seems that we're climbing up the ladder specified in this graphic:
+
+![Levin & Resnik, Mind Everywhere: A Framework for Conceptualizing Goal-Directedness in Biology and Other Domains — Part One, Biol Theory. 2026](../assets/levin_graphic.webp){fig-align="center" width="80%"}
