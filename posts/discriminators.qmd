@@ -27,6 +27,8 @@ By examining the question "Can machines think?", he tries to show how an anthrop
 
 ::: {style="text-align: center;"}
 Importance is often attached to the fact that modern digital computers are electrical, and that the nervous system also is electrical. Since Babbage's machine was not electrical, and since all digital computers are in a sense equivalent, we see that this use of electricity cannot be of theoretical importance. Of course electricity usually comes in where fast signalling is concerned, so that it is not surprising that we find it in both these connections. In the nervous system chemical phenomena are at least as important as electrical. In certain computers the storage system is mainly acoustic. The feature of using electricity is thus seen to be only a very superficial similarity. If we wish to find such similarities we should look rather for mathematical analogies of function.
+
+\-\- Turing, *Computing Machinery and Intelligence*
 :::
 
 This captures my personal imagination of intelligent processes exceptionally well. Neither the nature of the signalling forces nor the substrate truly determine that something processes information intelligently. And any purported definition should account for invariances of information processing. I would argue, for example, that information processing can be stretched arbitrarily long in time, up until a point where it can barely resemble anything like "thinking", despite being functionally similar.
@@ -72,7 +74,7 @@ For this reason, my second aim is to investigate conceptions of information that
 ::: {#fig-simulation}
 <video controls playsinline preload="metadata" style="display:block;width:60%;height:auto;margin-inline:auto" src="../assets/fronx_simulation.mp4">[Watch the simulation](../assets/fronx_simulation.mp4)</video>
 
-*Active inference playground* by Fronx Wurmus
+<p style="text-align:center"><em>Active inference playground</em> by Fronx Wurmus</p>
 :::
 
 #### 1.4.1 Self-replication and emergence of goals
