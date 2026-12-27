@@ -7,6 +7,10 @@ cv: true
 <h2>Experience</h2><div class="entry"><h3>Co-founder, Scrooge</h3><p>Tracking risks and opportunities in digital asset markets.</p><a href="https://scrg.io/">scrg.io</a></div>
 
 <h2>Teaching Experience</h2>
+<div class="entry"><h3>Stochastics for Computer Science Students</h3><p>TU Berlin · Summer semesters 2026 and 2024</p></div>
+<div class="entry"><h3>Differential Equations for Engineers</h3><p>TU Berlin · Winter semester 2024/25</p></div>
+<div class="entry"><h3>Functional Analysis I</h3><p>TU Berlin · Summer semester 2023</p></div>
+<div class="entry"><h3>Analysis II for Engineers</h3><p>TU Berlin</p></div>
 <div class="entry"><h3>Mathematics I for Biology and Chemistry Students</h3><p>Tutorial instructor · Universität zu Köln · October 2019–February 2020</p></div>
 <div class="entry"><h3>Mathematics I for Prospective Teachers</h3><p>Tutorial instructor · Universität zu Köln · October 2018–February 2019</p></div>
 <div class="entry"><h3>Mathematics I and II for Biology and Chemistry Students</h3><p>Tutorial instructor · Universität zu Köln · April 2017–February 2018 · 2 courses</p></div>
