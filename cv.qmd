@@ -12,7 +12,7 @@ cv: true
 <h2>Exchange Semesters</h2>
 <div class="entry"><h3>Harokopio University of Athens</h3><p>Spring semester 2022 · M.Sc. · 3 courses</p><ul><li>Quantitative Methods and Decision Making</li><li>Signals and System</li><li>Digital Image Processing and Applications</li></ul></div>
 <div class="entry"><h3>Instituto Superior Técnico, Lisbon</h3><p>Autumn semester 2021/22 · M.Sc. · 2 courses</p><ul><li>Mathematical Modelling and Applications</li><li>Mathematical Models in Biomedicine</li></ul></div>
-<div class="entry"><h3>Eötvös Loránd University, Budapest</h3><p>B.Sc. · 3 credited courses</p><ul><li>Set Theory</li><li>Mathematical Logic</li><li>Combinatorial Optimization</li></ul></div>
+<div class="entry"><h3>Eötvös Loránd University, Budapest</h3><p>Summer semester 2018 · B.Sc. · 3 credited courses</p><ul><li>Set Theory</li><li>Mathematical Logic</li><li>Combinatorial Optimization</li></ul></div>
 
 <h2>Guest Audits</h2>
 <div class="entry"><h3>TU Darmstadt</h3><p>Summer semester 2020 · Homotopy Type Theory II</p></div>
