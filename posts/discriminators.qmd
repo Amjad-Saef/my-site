@@ -225,7 +225,7 @@ We now demonstrate a Markovianity property that helps us derive the main propert
 \mathcal R_t(\omega):=\{\Phi_\ast(\omega,a):a\in M,\ \tau(a)=t\}.
 $$We call $D$ Markovian if the restriction of $\widetilde J_\ast$ to $\mathcal R_t(\omega)$ is injective for every $\omega$ and $t$.
 
-**Theorem (automatic Markovianity).** On the unconditional organisation space, $\widetilde J_\ast$ is injective. In particular, every discriminator is Markovian in the above sense.
+**Lemma (automatic Markovianity).** On the unconditional organisation space, $\widetilde J_\ast$ is injective. In particular, every discriminator is Markovian in the above sense.
 
 *Proof.* Fix a maximal admissible organisational congruence $R$ as in Definition 5 of the last post. Write $\Phi_R \colon (X/R) \times M \to X/R$ for the induced action on $X/R$ and $\preceq_s^R$ for the quotient preorder on $X/R$ induced by a sensation sequence $s \in M$, and $\sim_s^R$ for the corresponding equivalence relation. For $u, v \in X/R$, define\
 $$
@@ -253,7 +253,7 @@ $$for all $a, s \in M$. This means $q_R(\omega) \equiv_R q_R(\omega')$, and ther
 ::: {.content-hidden when-format="html"}
 **Consequence.** This might seem like a kind of abstract, trivial property so I would like to elaborate on its interpretation. Let $\operatorname{Hom}_M(M, \mathcal O_\ast)$ denote the set of morphisms from $M$ to $\mathcal O_\ast$, i.e. maps $f : M \to \mathcal O_\ast$ which satisfy $f(ab) = \Phi_\ast(f(a), b)$ for all $a, b \in M$. Evaluation at the identity $e \in M$ yields a canonical bijection$$
 \operatorname{ev}_e : \operatorname{Hom}_M(M, \mathcal O_\ast) \overset{\sim}{\rightarrow} \mathcal O_\ast
-$$with inverse $\omega \mapsto \Phi_\ast(\omega, -)$. By the preceding theorem, composing with $\widetilde J_\ast$ gives a canonical bijection $$
+$$with inverse $\omega \mapsto \Phi_\ast(\omega, -)$. By the preceding lemma, composing with $\widetilde J_\ast$ gives a canonical bijection $$
 \widetilde J_\ast^\sharp=\widetilde J_\ast\circ\operatorname{ev}_e:
 \operatorname{Hom}_M(M,\mathcal O_\ast)
 \overset{\sim}{\longrightarrow}\operatorname{im}\widetilde J_\ast.
