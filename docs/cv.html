@@ -19,35 +19,53 @@
 <a href="cv.html" aria-current="page">CV</a>
 </nav></div></header>
 <main id="content" tabindex="-1" class="shell inner">
+<style>
+.courses > summary {cursor:pointer;list-style:none;position:relative;padding-right:2rem}
+.courses > summary::-webkit-details-marker {display:none}
+.courses > summary::after {content:"";position:absolute;right:.55rem;top:.42rem;width:.54rem;height:.54rem;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.courses[open] > summary::after {transform:rotate(225deg);top:.75rem}
+.courses > summary:hover h3 {color:var(--accent)}
+.courses > summary:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+.courses h3 span,.courses li span {display:block;color:var(--muted);font:normal 1rem/1.5 var(--sans);margin-top:.2rem}
+.courses ul {margin:.7rem 0 .2rem;padding-left:1.35rem}
+.courses li {margin:.35rem 0}
+.courses[open] > summary {margin-bottom:.75rem}
+@media print {.courses > summary::after {display:none}.courses::details-content {content-visibility:visible}}
+</style>
 <h2>Experience</h2><div class="entry"><h3>Co-founder, Scrooge</h3><p>Tracking risks and opportunities in digital asset markets.</p><a href="https://scrg.io/">scrg.io</a></div>
 
-<h2>Education</h2><div class="entry"><h3>Doctoral research in mathematics</h3><p>TU Berlin and Berlin Mathematical School · Dissertation defended July 2026</p><p>Well-posedness and metastability of stochastic reaction–diffusion systems with singular perturbations. Supervised by Prof. Dr. Wilhelm Stannat.</p></div><div class="entry"><h3>M.Sc. in Mathematics</h3><p>Freie Universität Berlin · 2020–2022</p><p>Final grade: 1.0.</p><p>Coursework spanned pure and applied mathematics, with an emphasis on applications of stochastic processes.</p><ul><li>Stochastic Processes in Fluids</li><li>Stochastic Processes in Neuroscience</li><li>Stochastic Filtering Theory</li><li>Numerics of Stochastic Partial Differential Equations</li><li>Algebraic Topology</li></ul></div><div class="entry"><h3>B.Sc. in Mathematics</h3><p>Minor: Computer Science </p><p>Universität zu Köln · 2015–2019</p><p>Final grade: 1.0 (with distinction).</p></div>
+<h2>Education</h2><div class="entry"><h3>Doctoral research in mathematics</h3><p>TU Berlin and Berlin Mathematical School · Dissertation defended July 2026</p><p>Well-posedness and metastability of stochastic reaction–diffusion systems with singular perturbations. Supervised by Prof. Dr. Wilhelm Stannat.</p></div><details class="entry courses"><summary><h3>M.Sc. in Mathematics<span>Freie Universität Berlin · 2020–2022 · Final grade: 1.0 · 5 selected topics</span></h3></summary><p>Coursework spanned pure and applied mathematics, with an emphasis on applications of stochastic processes.</p><ul><li>Stochastic Processes in Fluids</li><li>Stochastic Processes in Neuroscience</li><li>Stochastic Filtering Theory</li><li>Numerics of Stochastic Partial Differential Equations</li><li>Algebraic Topology</li></ul></details><div class="entry"><h3>B.Sc. in Mathematics</h3><p>Minor: Computer Science </p><p>Universität zu Köln · 2015–2019</p><p>Final grade: 1.0 (with distinction).</p></div>
 <div class="entry"><h3>Additional study</h3><p>Master’s studies at Universität zu Köln, October 2019–March 2020.</p></div>
 
 <h2>Exchange Semesters</h2>
-<div class="entry"><h3>Harokopio University of Athens</h3><p>Spring semester 2022 · M.Sc. · 3 courses</p><ul><li>Quantitative Methods and Decision Making</li><li>Signals and System</li><li>Digital Image Processing and Applications</li></ul></div>
-<div class="entry"><h3>Instituto Superior Técnico, Lisbon</h3><p>Autumn semester 2021/22 · M.Sc. · 2 courses</p><ul><li>Mathematical Modelling and Applications</li><li>Mathematical Models in Biomedicine</li></ul></div>
-<div class="entry"><h3>Eötvös Loránd University, Budapest</h3><p>Summer semester 2018 · B.Sc. · 3 credited courses</p><ul><li>Set Theory</li><li>Mathematical Logic</li><li>Combinatorial Optimization</li></ul></div>
+<details class="entry courses"><summary><h3>Harokopio University of Athens<span>Spring semester 2022 · M.Sc. · 3 courses</span></h3></summary><ul><li>Quantitative Methods and Decision Making</li><li>Signals and System</li><li>Digital Image Processing and Applications</li></ul></details>
+<details class="entry courses"><summary><h3>Instituto Superior Técnico, Lisbon<span>Autumn semester 2021/22 · M.Sc. · 2 courses</span></h3></summary><ul><li>Mathematical Modelling and Applications</li><li>Mathematical Models in Biomedicine</li></ul></details>
+<details class="entry courses"><summary><h3>Eötvös Loránd University, Budapest<span>Summer semester 2018 · B.Sc. · 3 credited courses</span></h3></summary><ul><li>Set Theory</li><li>Mathematical Logic</li><li>Combinatorial Optimization</li></ul></details>
 
 <h2>Guest Audits</h2>
-<div class="entry"><h3>TU Darmstadt</h3><p>Summer semester 2020 · Homotopy Type Theory II</p></div>
-<div class="entry"><h3>Universität des Saarlandes</h3><p>Summer semester 2020 · Statistical Natural Language Processing</p></div>
-<div class="entry"><h3>Universität Bonn</h3><p>Winter semester 2019/20 · 2 courses</p><ul><li>Technical Neural Networks</li><li>Machine Learning</li></ul><p>Summer semester 2019 · 2 courses</p><ul><li>Models of Set Theory I</li><li>Selected Topics in Mathematical Logic (Homotopy Type Theory)</li></ul></div>
+<details class="entry courses"><summary><h3>TU Darmstadt<span>Summer semester 2020 · 1 course</span></h3></summary><ul><li>Homotopy Type Theory II</li></ul></details>
+<details class="entry courses"><summary><h3>Universität des Saarlandes<span>Summer semester 2020 · 1 course</span></h3></summary><ul><li>Statistical Natural Language Processing</li></ul></details>
+<details class="entry courses"><summary><h3>Universität Bonn<span>Summer 2019 and winter 2019/20 · 4 courses</span></h3></summary><p>Winter semester 2019/20 · 2 courses</p><ul><li>Technical Neural Networks</li><li>Machine Learning</li></ul><p>Summer semester 2019 · 2 courses</p><ul><li>Models of Set Theory I</li><li>Selected Topics in Mathematical Logic (Homotopy Type Theory)</li></ul></details>
 
 <h2>Selected awards and funding</h2><div class="entry"><p>Berliner Startup Stipendium, July 2026</p><p>2025 Best Paper Award · Stochastics and Dynamics, May 2026 · <a href="assets/certificates/best-paper-2025.pdf" aria-label="2025 Best Paper Award certificate (PDF)">Certificate</a></p><p>Phase II Scholarship · Berlin Mathematical School, October 2022</p><p>Scholarship · Louis Schuler Fonds, April 2021</p><p>Scholarship · Kölner Gymnasial- und Stiftungsfonds, April 2021</p><p>Deutschlandstipendium · Universität zu Köln · 2019/20 · <a href="assets/certificates/deutschlandstipendium-2019-2020.pdf" aria-label="Deutschlandstipendium 2019/20 certificate (PDF)">Certificate</a></p>
 <p>Deutschlandstipendium · Universität zu Köln · 2017/18 · <a href="assets/certificates/deutschlandstipendium-2017-2018.pdf" aria-label="Deutschlandstipendium 2017/18 certificate (PDF)">Certificate</a></p>
 <p>Deutschlandstipendium · Universität zu Köln · 2016/17 · <a href="assets/certificates/deutschlandstipendium-2016-2017.pdf" aria-label="Deutschlandstipendium 2016/17 certificate (PDF)">Certificate</a></p></div>
 
 <h2>Teaching Experience</h2>
-<div class="entry"><h3>Stochastics for Computer Science Students</h3><p>TU Berlin · Summer semesters 2026 and 2024</p></div>
-<div class="entry"><h3>Differential Equations for Engineers</h3><p>TU Berlin · Winter semester 2024/25</p></div>
-<div class="entry"><h3>Analysis II for Engineers</h3><p>TU Berlin · Winter semester 2023/24</p></div>
-<div class="entry"><h3>Functional Analysis I</h3><p>TU Berlin · Summer semester 2023</p></div>
-<div class="entry"><h3>Mathematics I for Biology and Chemistry Students</h3><p>Tutorial instructor · Universität zu Köln · October 2019–February 2020</p></div>
-<div class="entry"><h3>Mathematics I for Prospective Teachers</h3><p>Tutorial instructor · Universität zu Köln · October 2018–February 2019</p></div>
-<div class="entry"><h3>Mathematics I and II for Biology and Chemistry Students</h3><p>Tutorial instructor · Universität zu Köln · April 2017–February 2018 · 2 courses</p></div>
+<details class="entry courses"><summary><h3>TU Berlin<span>2023–2026 · 4 courses across 5 semesters</span></h3></summary><ul><li>Stochastics for Computer Science Students<span>Summer semesters 2026 and 2024</span></li><li>Differential Equations for Engineers<span>Winter semester 2024/25</span></li><li>Analysis II for Engineers<span>Winter semester 2023/24</span></li><li>Functional Analysis I<span>Summer semester 2023</span></li></ul></details>
+<details class="entry courses"><summary><h3>Universität zu Köln<span>Tutorial instructor · 2017–2020 · 3 distinct courses</span></h3></summary><ul><li>Mathematics I for Biology and Chemistry Students<span>October 2019–February 2020</span></li><li>Mathematics I for Prospective Teachers<span>October 2018–February 2019</span></li><li>Mathematics I and II for Biology and Chemistry Students<span>April 2017–February 2018 · 2 courses</span></li></ul></details>
 
 <h2>Other</h2> <div class="entry"><h3>Student assistant in IT consulting and second-level support</h3><p>Regional Computing Centre, Universität zu Köln · April–September 2019</p></div><div class="entry"><h3>School internship</h3><p>Mizan Law Group for Human Rights, Amman · January–February 2014</p></div>
+<script>
+(() => {
+  let closed = []
+  window.addEventListener('beforeprint', () => {
+    closed = [...document.querySelectorAll('details.courses:not([open])')]
+    closed.forEach(item => item.open = true)
+  })
+  window.addEventListener('afterprint', () => closed.forEach(item => item.open = false))
+})()
+</script>
 </main>
 <footer class="shell"><span>Amjad Saef</span><div><a href="mailto:amjad@scrg.io">Email</a><a href="https://www.linkedin.com/in/amjad-saef-579042386/">LinkedIn</a></div></footer>
 </body></html>
