@@ -9,7 +9,7 @@ cv: true
 .courses > summary::-webkit-details-marker {display:none}
 .courses > summary::after {content:"";position:absolute;right:.55rem;top:.42rem;width:.54rem;height:.54rem;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .courses[open] > summary::after {transform:rotate(225deg);top:.75rem}
-.courses > summary:hover h3 {color:var(--accent)}
+.courses > summary:hover, .courses > summary:hover h3 {color:var(--accent)}
 .courses > summary:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
 .courses h3 span,.courses li span {display:block;color:var(--muted);font:normal 1rem/1.5 var(--sans);margin-top:.2rem}
 .courses ul {margin:.7rem 0 .2rem;padding-left:1.35rem}
@@ -19,7 +19,7 @@ cv: true
 </style>
 <h2>Experience</h2><div class="entry"><h3>Co-founder, Scrooge</h3><p>Tracking risks and opportunities in digital asset markets.</p><a href="https://scrg.io/">scrg.io</a></div>
 
-<h2>Education</h2><div class="entry"><h3>Doctoral research in mathematics</h3><p>TU Berlin and Berlin Mathematical School · Dissertation defended July 2026</p><p>Well-posedness and metastability of stochastic reaction–diffusion systems with singular perturbations. Supervised by Prof. Dr. Wilhelm Stannat.</p></div><details class="entry courses"><summary><h3>M.Sc. in Mathematics<span>Freie Universität Berlin · 2020–2022 · Final grade: 1.0 · 5 selected topics</span></h3></summary><p>Coursework spanned pure and applied mathematics, with an emphasis on applications of stochastic processes.</p><ul><li>Stochastic Processes in Fluids</li><li>Stochastic Processes in Neuroscience</li><li>Stochastic Filtering Theory</li><li>Numerics of Stochastic Partial Differential Equations</li><li>Algebraic Topology</li></ul></details><div class="entry"><h3>B.Sc. in Mathematics</h3><p>Minor: Computer Science </p><p>Universität zu Köln · 2015–2019</p><p>Final grade: 1.0 (with distinction).</p></div>
+<h2>Education</h2><div class="entry"><h3>Doctoral research in mathematics</h3><p>TU Berlin and Berlin Mathematical School · Dissertation defended July 2026</p><p>Well-posedness and metastability of stochastic reaction–diffusion systems with singular perturbations. Supervised by Prof. Dr. Wilhelm Stannat.</p></div><div class="entry"><h3>M.Sc. in Mathematics</h3><p>Freie Universität Berlin · 2020–2022</p><p>Final grade: 1.0.</p><details class="courses"><summary>5 selected topics</summary><p>Coursework spanned pure and applied mathematics, with an emphasis on applications of stochastic processes.</p><ul><li>Stochastic Processes in Fluids</li><li>Stochastic Processes in Neuroscience</li><li>Stochastic Filtering Theory</li><li>Numerics of Stochastic Partial Differential Equations</li><li>Algebraic Topology</li></ul></details></div><div class="entry"><h3>B.Sc. in Mathematics</h3><p>Minor: Computer Science </p><p>Universität zu Köln · 2015–2019</p><p>Final grade: 1.0 (with distinction).</p></div>
 <div class="entry"><h3>Additional study</h3><p>Master’s studies at Universität zu Köln, October 2019–March 2020.</p></div>
 
 <h2>Exchange Semesters</h2>
