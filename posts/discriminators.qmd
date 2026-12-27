@@ -17,7 +17,7 @@ The presented conception of intelligence is intended to be really, really, reall
 
 This is a rather mathematical approach – generalise an object to make it easier to derive reasonable statements, and only afterwards really check how much extra structure our main objects of interest have.
 
-Such an approach can hopefully help contribute to a solid definition of intelligent processes. I personally believe that life, intelligence and information processes are something definable and physically realisable in a similar way as models of computation turned out to be physically realisable.
+Such an approach can hopefully help contribute to a solid definition of intelligent processes. I personally believe that life, intelligence and information processing are something definable and physically realisable in a similar way as models of computation turned out to be physically realisable.
 
 While writing this post, I was pointed by a friend towards Turing's famous article on [computing machines and intelligence](https://doi.org/10.1093/mind/LIX.236.433) (where he introduces the Turing test). His analysis makes for a great read, and it isolates many points that are (ir-)relevant to me.
 
@@ -121,7 +121,7 @@ Another motivation for the research presented in this post was the occurrence of
 
 I decided against throwing the baby out with the bathwater. Although these examples are not really desirable to include, they are not completely chaotic systems.
 
-So I wondered how I could work with the current definitions and actually characterise some parts of this behaviour within it. Moreover, I would have liked a more canonical characterisation of the instantaneous information space. And, almost surprisingly to me, one can solve all three at once!
+So I wondered how I could work with the current definitions and actually characterise some parts of this behaviour within it. Moreover, I would have liked a more canonical characterisation of the instantaneous information space. And, almost surprisingly to me, **one can solve all three at once**!
 
 As my biggest fear about extra conditions is that I work on an [ever more complicated Rube Goldberg construction](https://www.math.columbia.edu/~woit/wordpress/?p=16057#comment-254874), which can [express any relation trivially by virtue of being universally expressive](https://math.stackexchange.com/a/72479), it is reassuring that the results are intuitively pleasing.
 
