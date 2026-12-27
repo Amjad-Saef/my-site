@@ -16,9 +16,10 @@ $if(story)$
 $else$
 <h1 class="page-label"$if(blog)$ id="blog"$endif$>$if(cv)$CV$else$$title$$endif$</h1>
 $endif$
-<nav aria-label="Main navigation">
+<nav aria-label="Main navigation" style="flex-wrap:wrap">
 <a href="$prefix$index.html?v=$site-version$"$if(home)$ aria-current="page"$endif$>Home</a>
 <a href="$prefix$research.html"$if(research)$ aria-current="page"$endif$>Research</a>
+<a href="$prefix$teaching.html"$if(teaching)$ aria-current="page"$endif$>Teaching</a>
 <a href="$prefix$blog.html?v=$site-version$"$if(blog)$ aria-current="page"$endif$>Blog</a>
 <a href="$prefix$cv.html"$if(cv)$ aria-current="page"$endif$>CV</a>
 </nav></div></header>

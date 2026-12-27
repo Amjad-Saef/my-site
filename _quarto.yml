@@ -5,6 +5,7 @@ project:
     - index.qmd
     - research.qmd
     - blog.qmd
+    - teaching.qmd
     - cv.qmd
     - posts/*.qmd
     - "!posts/_drafts/**"

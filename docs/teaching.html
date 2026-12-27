@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching</title>
+<link rel="stylesheet" href="styles/site.css?v=4fe4353436a8">
+
+
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="shell bar">
+<h1 class="page-label">Teaching</h1>
+<nav aria-label="Main navigation" style="flex-wrap:wrap">
+<a href="index.html?v=4fe4353436a8">Home</a>
+<a href="research.html">Research</a>
+<a href="teaching.html" aria-current="page">Teaching</a>
+<a href="blog.html?v=4fe4353436a8">Blog</a>
+<a href="cv.html">CV</a>
+</nav></div></header>
+<main id="content" tabindex="-1" class="shell inner">
+<style>
+.courses > summary {cursor:pointer;list-style:none;position:relative;padding-right:2rem}
+.courses > summary::-webkit-details-marker {display:none}
+.courses > summary::after {content:"";position:absolute;right:.55rem;top:.42rem;width:.54rem;height:.54rem;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.courses[open] > summary::after {transform:rotate(225deg);top:.75rem}
+.courses > summary:hover h3 {color:var(--accent)}
+.courses > summary:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+.courses h3 span,.courses li span {display:block;color:var(--muted);font:normal 1rem/1.5 var(--sans);margin-top:.2rem}
+.courses ul {margin:.7rem 0 .2rem;padding-left:1.35rem}
+.courses li {margin:.35rem 0}
+.courses[open] > summary {margin-bottom:.75rem}
+@media print {.courses > summary::after {display:none}.courses::details-content {content-visibility:visible}}
+</style>
+<h2>Teaching Experience</h2>
+<details class="entry courses"><summary><h3>TU Berlin<span>2023–2026 · 4 courses across 5 semesters</span></h3></summary><ul><li>Stochastics for Computer Science Students<span>Summer semesters 2026 and 2024</span></li><li>Differential Equations for Engineers<span>Winter semester 2024/25</span></li><li>Analysis II for Engineers<span>Winter semester 2023/24</span></li><li>Functional Analysis I<span>Summer semester 2023</span></li></ul></details>
+<details class="entry courses"><summary><h3>Universität zu Köln<span>Tutorial instructor · 2017–2020 · 3 distinct courses</span></h3></summary><ul><li>Mathematics I for Biology and Chemistry Students<span>October 2019–February 2020</span></li><li>Mathematics I for Prospective Teachers<span>October 2018–February 2019</span></li><li>Mathematics I and II for Biology and Chemistry Students<span>April 2017–February 2018 · 2 courses</span></li></ul></details>
+<script>
+(() => {
+  let closed = []
+  window.addEventListener('beforeprint', () => {
+    closed = [...document.querySelectorAll('details.courses:not([open])')]
+    closed.forEach(item => item.open = true)
+  })
+  window.addEventListener('afterprint', () => closed.forEach(item => item.open = false))
+})()
+</script>
+</main>
+<footer class="shell"><span>Amjad Saef</span><div><a href="mailto:amjad@scrg.io">Email</a><a href="https://www.linkedin.com/in/amjad-saef-579042386/">LinkedIn</a></div></footer>
+</body></html>

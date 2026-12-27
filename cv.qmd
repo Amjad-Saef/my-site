@@ -36,10 +36,6 @@ cv: true
 <p>Deutschlandstipendium · Universität zu Köln · 2017/18 · <a href="assets/certificates/deutschlandstipendium-2017-2018.pdf" aria-label="Deutschlandstipendium 2017/18 certificate (PDF)">Certificate</a></p>
 <p>Deutschlandstipendium · Universität zu Köln · 2016/17 · <a href="assets/certificates/deutschlandstipendium-2016-2017.pdf" aria-label="Deutschlandstipendium 2016/17 certificate (PDF)">Certificate</a></p></div>
 
-<h2>Teaching Experience</h2>
-<details class="entry courses"><summary><h3>TU Berlin<span>2023–2026 · 4 courses across 5 semesters</span></h3></summary><ul><li>Stochastics for Computer Science Students<span>Summer semesters 2026 and 2024</span></li><li>Differential Equations for Engineers<span>Winter semester 2024/25</span></li><li>Analysis II for Engineers<span>Winter semester 2023/24</span></li><li>Functional Analysis I<span>Summer semester 2023</span></li></ul></details>
-<details class="entry courses"><summary><h3>Universität zu Köln<span>Tutorial instructor · 2017–2020 · 3 distinct courses</span></h3></summary><ul><li>Mathematics I for Biology and Chemistry Students<span>October 2019–February 2020</span></li><li>Mathematics I for Prospective Teachers<span>October 2018–February 2019</span></li><li>Mathematics I and II for Biology and Chemistry Students<span>April 2017–February 2018 · 2 courses</span></li></ul></details>
-
 <h2>Other</h2> <div class="entry"><h3>Student assistant in IT consulting and second-level support</h3><p>Regional Computing Centre, Universität zu Köln · April–September 2019</p></div><div class="entry"><h3>School internship</h3><p>Mizan Law Group for Human Rights, Amman · January–February 2014</p></div>
 <script>
 (() => {
