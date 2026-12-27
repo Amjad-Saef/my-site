@@ -5,10 +5,20 @@ research: true
 
 ```{=html}
 Articles and preprints written during my doctoral studies. These articles focus on well-posedness of models of spatially extended systems affected by random fluctuations, and persistence of propagating structures in such systems.
+<style>.paper > summary {cursor:pointer;list-style:none;position:relative;padding-right:2rem}
+.paper > summary::-webkit-details-marker {display:none}
+.paper > summary::after {content:"";position:absolute;right:.55rem;top:.42rem;width:.54rem;height:.54rem;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.paper[open] > summary::after {transform:rotate(225deg);top:.75rem}
+.paper > summary:hover, .paper > summary:hover h3 {color:var(--accent)}
+.paper > summary:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+.paper[open] > summary {margin-bottom:.75rem}
+@media print {.paper > summary::after {display:none}.paper::details-content {content-visibility:visible}}
+.paper p {margin:.6rem 0 1rem}
+</style>
 <h2>Articles</h2>
-<div class="entry"><h3>Well-posedness of stochastic parabolic equations with gradient nonlinearities and applications to phase-field models</h3><p>Amjad Saef · Preprint, 2026</p><a href="https://arxiv.org/abs/2606.15425">arXiv</a> · <a href="https://arxiv.org/pdf/2606.15425">PDF</a></div>
-<div class="entry"><h3>On a stochastic phase-field model of cell motility with singular diffusion</h3><p>Amjad Saef and Wilhelm Stannat · <i>Nonlinear Analysis</i>, 2027</p><a href="https://arxiv.org/abs/2601.05881">arXiv</a> · <a href="https://arxiv.org/pdf/2601.05881">PDF</a> · <a href="https://doi.org/10.1016/j.na.2026.114238">DOI</a></div>
-<div class="entry"><h3>Stability of travelling wave solutions to reaction–diffusion equations driven by additive noise with Hölder continuous paths</h3><p>Amjad Saef and Wilhelm Stannat · <i>Stochastics and Dynamics</i>, 2025</p><a href="https://arxiv.org/abs/2501.12944">arXiv</a> · <a href="https://arxiv.org/pdf/2501.12944">PDF</a> · <a href="https://doi.org/10.1142/S0219493725500364">DOI</a></div>
+<div class="entry"><details class="paper"><summary><h3>Well-posedness of stochastic parabolic equations with gradient nonlinearities and applications to phase-field models</h3></summary><p>The article improves on the existence theory for stochastic nonlinear parabolic differential equations in critical spaces by Agresti and Veraar. By controlling drift and noise coefficient separately, one can allow for less regular driving noise in case of subcritical dispersion coefficients. This is applied to phase-field models of moving boundary problems with singular nonlinearities.</p></details><p>Amjad Saef · Preprint, 2026</p><a href="https://arxiv.org/abs/2606.15425">arXiv</a> · <a href="https://arxiv.org/pdf/2606.15425">PDF</a></div>
+<div class="entry"><details class="paper"><summary><h3>On a stochastic phase-field model of cell motility with singular diffusion</h3></summary><p>We introduce a novel concept of space-time weighted variational solutions of (stochastic) partial differential equations to derive existence of martingale solutions of singular phase-field models.</p></details><p>Amjad Saef and Wilhelm Stannat · <i>Nonlinear Analysis</i>, 2027</p><a href="https://arxiv.org/abs/2601.05881">arXiv</a> · <a href="https://arxiv.org/pdf/2601.05881">PDF</a> · <a href="https://doi.org/10.1016/j.na.2026.114238">DOI</a></div>
+<div class="entry"><details class="paper"><summary><h3>Stability of travelling wave solutions to reaction–diffusion equations driven by additive noise with Hölder continuous paths</h3></summary><p>We derive pathwise stability in terms of Hölder norms of travelling waves driven by rough noises. We combine these results with tail probability estimates on Hölder norms to derive timescales of stability for self-similar drivers.</p></details><p>Amjad Saef and Wilhelm Stannat · <i>Stochastics and Dynamics</i>, 2025</p><a href="https://arxiv.org/abs/2501.12944">arXiv</a> · <a href="https://arxiv.org/pdf/2501.12944">PDF</a> · <a href="https://doi.org/10.1142/S0219493725500364">DOI</a></div>
 <h2>Doctoral Thesis</h2>
 <div class="entry"><h3>Doctoral dissertation</h3><p>Amjad Saef · TU Berlin and Berlin Mathematical School, 2026</p><p>Well-posedness and metastability of stochastic reaction–diffusion systems with singular perturbations.</p><a href="assets/website-thesis.pdf">PDF</a></div>
 <h2>Talks and Poster Presentations</h2>
