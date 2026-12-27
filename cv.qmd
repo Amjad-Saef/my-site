@@ -10,9 +10,9 @@ cv: true
 <div class="entry"><h3>Additional study</h3><p>Master’s studies at Universität zu Köln, October 2019–March 2020.</p></div>
 
 <h2>Guest Audits</h2>
-<div class="entry"><h3>TU Darmstadt</h3><p>Summer semester 2020 · April–September 2020</p></div>
-<div class="entry"><h3>Universität des Saarlandes</h3><p>Summer semester 2020 · April–September 2020</p></div>
-<div class="entry"><h3>Universität Bonn</h3><p>Winter semester 2019/20 · October 2019–March 2020</p></div>
+<div class="entry"><h3>TU Darmstadt</h3><p>Summer semester 2020 · Homotopy Type Theory II</p></div>
+<div class="entry"><h3>Universität des Saarlandes</h3><p>Summer semester 2020 · Statistical Natural Language Processing</p></div>
+<div class="entry"><h3>Universität Bonn</h3><p>Winter semester 2019/20 · Technical Neural Networks</p><p>Summer semester 2019 · Models of Set Theory I and Selected Topics in Mathematical Logic (Homotopy Type Theory)</p></div>
 
 <h2>Selected awards and funding</h2><div class="entry"><p>Berliner Startup Stipendium, July 2026</p><p>Best Paper Award · Stochastics and Dynamics, May 2026</p><p>Phase II Scholarship · Berlin Mathematical School, October 2022</p><p>Scholarship · Louis Schuler Fonds, April 2021</p><p>Scholarship · Kölner Gymnasial- und Stiftungsfonds, April 2021</p><p>Deutschlandstipendium · October 2016</p></div>
   <h2>Other</h2> <div class="entry"><h3>Student assistant in IT consulting and second-level support</h3><p>Regional Computing Centre, Universität zu Köln · April–September 2019</p></div><div class="entry"><h3>School internship</h3><p>Mizan Law Group for Human Rights, Amman · January–February 2014</p></div>
