@@ -76,6 +76,12 @@ end
 function Pandoc(doc)
   local revision = site_version()
   doc.meta["site-version"] = pandoc.MetaString(revision)
+  local function version_post_link(link)
+    if link.target:match("^https://amjad%-saef%.github%.io/my%-site/posts/[^?#]+%.html$") then
+      link.target = link.target .. "?v=" .. revision
+    end
+    return link
+  end
   if doc.meta.story then
     local count = 0
     for i, block in ipairs(doc.blocks) do
@@ -83,7 +89,7 @@ function Pandoc(doc)
         count = count + 1
         if count == 2 then
           doc.blocks[i] = pandoc.Div({block}, pandoc.Attr("paragraph-two"))
-          return doc:walk({Image = function(img)
+          return doc:walk({Link = version_post_link, Image = function(img)
             if img.src:match("^%.%./assets/") and not img.src:find("?", 1, true) then
               img.src = img.src .. "?v=" .. revision
             end
@@ -104,5 +110,5 @@ function Pandoc(doc)
     Div = function(div) return list_posts(div, revision) end,
     RawInline = version_raw_link,
     RawBlock = version_raw_link
-  })
+  }):walk({Link = version_post_link})
 end
