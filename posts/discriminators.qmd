@@ -5,7 +5,9 @@ blog: true
 prefix: ../
 ---
 
-In the [last post](https://amjad-saef.github.io/my-site/posts/what-makes-an-intelligence.html), I presented a mathematical concept of goal-oriented discriminating system. As it is work in progress, I only included theoretical results that I thought I can definitely support. In this post, I would like to address some shortcomings, approaches to fix them and the effect on examples. This will be a bit more technical and less philosophical, for better or for worse.
+In the [last post](https://amjad-saef.github.io/my-site/posts/what-makes-an-intelligence.html), I presented a mathematical concept of goal-oriented discriminating system. As it is work in progress, I only included theoretical results that I thought I can definitely support. Still, I noticed some clear shortcomings and undesirable edge cases of the definitions. In this post, I want to propose modifications to selected definitions and present the corresponding results. This will be a bit more technical and less philosophical, for better or for worse.
+
+The only modified definition is that of *instantaneous information*. By making it a little less instantaneous, we obtain a notion of information that detects hidden information, can reconstruct the global information and characterise purely mechanical systems.
 
 ## 1. Elaborations on the last post
 
