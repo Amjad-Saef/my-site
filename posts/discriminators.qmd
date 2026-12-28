@@ -47,7 +47,7 @@ Speaking of ignorance: it is probably good to note that I am not ignorant of lea
 
 And I do actually find e.g. PAC learning a very intuitively pleasing idea, same as Bayesian inference. However, I think that most of these theories impose either very strong assumptions on the task structure or say too little, mathematically, about what is actually identified. To me, they are a little too... combinatorial in nature? And somehow not universal enough, more post-hoc than analytic.
 
-Under the assumption that a cat can be specified as some kind of probability distribution on a low-dimensional submanifold of the space of possible videos, maybe I can use these frameworks to show learnability or some correlations. But from what I know (which may be too little) we have awfully little knowledge of the actual manifold that is recognised. Can we reconstruct the prototypical "cat" from the behaviour of such a classifier? Can we do it regardless of the learning model used?
+Under the assumption that a cat can be specified as some kind of probability distribution on a low-dimensional submanifold of a video, maybe I can use these frameworks to show learnability or some correlations. But from what I know (which may be too little) we have awfully little knowledge of the actual manifold that is recognised. Can we reconstruct the prototypical "cat" from the behaviour of such a classifier? Can we do it regardless of the learning model used?
 
 (Please point me towards relevant results if you know of some!)
 
