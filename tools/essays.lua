@@ -8,7 +8,7 @@ local function read_file(path)
 end
 
 local function site_version()
-  local paths = {"index.qmd", "blog.qmd", "styles/site.css", "templates/page.html", "tools/essays.lua"}
+  local paths = {"index.qmd", "blog.qmd", "cv.qmd", "research.qmd", "teaching.qmd", "styles/site.css", "templates/page.html", "tools/essays.lua"}
   for _, name in ipairs(pandoc.system.list_directory("posts")) do
     if name:match("%.qmd$") then paths[#paths + 1] = "posts/" .. name end
   end
