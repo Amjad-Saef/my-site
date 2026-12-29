@@ -207,7 +207,7 @@ $$ \tau \colon M\rightarrow[0,\infty). $$We further assume that we can invert ea
 
 **Remark.** Importantly, the assumption on times ensures the well-definedness of the initial segments used in the definition of the instantaneous information space. Note that, for every $a\in M$ and $t\in[0,\tau(a)]$, denote by $a|_t$ the unique first factor in the decomposition $a=(a|_t)b$ with $\tau(a|_t)=t$.
 
-Therefore, every sensation history induces a well-defined information trajectory $t\mapsto\pi_{\mathcal I_\ast}(a|_t)$ and consequently at every organisation $\omega\in\mathcal O_\ast$ a well-defined trajectory of dynamical observations.
+Therefore, every sensation history induces a well-defined information trajectory $t\mapsto\pi_{\mathcal I_\ast}(a|_t)$ and consequently at every organisation $\omega\in\mathcal O_\ast$ a well-defined trajectory in $\prod_{a\in M}\mathcal O_\ast^0$.
 
 **The most important step is redefining instantaneous information.** We keep the original instantaneous organisation space $\mathcal O_\ast^0$. What changes is the trajectory we use to define $\mathcal I_{\ast,\omega}^0$. In the last post we observed $J_\ast$ at each time; here, we observe $\widetilde J_\ast$, which also distinguishes changes whose consequences only become apparent later. The register acquires the bit as soon as it stores it, even if it takes another $n$ steps to display it.
 
@@ -418,7 +418,7 @@ $$for each $a \in \mathcal P(\mathcal Z)$. We order organisations by minimising 
 L_a(\mu) = \mathbb E_{\Theta \sim \mu,\, Z \sim a}\!\left[\ell(\Theta, Z)\right],
 $$assuming all expectations and updates are well-defined.
 
-With respect to the map $\widetilde J_\ast$, two weight distributions $\mu$ and $\nu$ are identified precisely when they produce the same expected losses $L_s$ along every sensation sequence $s \in M$. Because $M$ is a discrete-time free monoid, no continuity assumption is needed, and the instantaneous information space simply reads off the next-step profiles: $$
+With respect to the map $\widetilde J_\ast$, two weight distributions $\mu$ and $\nu$ are identified precisely when they produce the same expected losses $L_s$ along every sensation sequence $s \in M$. Because $M$ is a discrete-time free monoid, no continuity assumption is needed, and the instantaneous information space consists of the **families of instantaneous organisations resulting from a single update step**. $$
 \mathcal I_{\ast,\mu}^0 \cong \left\{\widetilde J_\ast(T_a(\mu)) : a \in \mathcal P(\mathcal Z)\right\}.
 $$In particular, the system is automatically Markovian with respect to $\widetilde J_\ast$ under the unmodified expected-loss preorder.
 
