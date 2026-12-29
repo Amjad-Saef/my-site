@@ -209,7 +209,7 @@ $$ \tau \colon M\rightarrow[0,\infty). $$We further assume that we can invert ea
 
 Therefore, every sensation history induces a well-defined information trajectory $t\mapsto\pi_{\mathcal I_\ast}(a|_t)$ and consequently at every organisation $\omega\in\mathcal O_\ast$ a well-defined trajectory in $\prod_{a\in M}\mathcal O_\ast^0$.
 
-**The most important step is redefining instantaneous information.** We keep the original instantaneous organisation space $\mathcal O_\ast^0$. What changes is the trajectory we use to define $\mathcal I_{\ast,\omega}^0$. In the last post we observed $J_\ast$ at each time; here, we observe $\widetilde J_\ast$, which also distinguishes changes whose consequences only become apparent later. The register acquires the bit as soon as it stores it, even if it takes another $n$ steps to display it.
+**The most important step is redefining instantaneous information.** We keep the original instantaneous organisation space $\mathcal O_\ast^0$. What changes is the trajectory we use to define $\mathcal I_{\omega}^0$. In the last post we observed $J_\ast$ at each time; here, we observe $\widetilde J_\ast$, which also distinguishes changes whose consequences only become apparent later. The register acquires the bit as soon as it stores it, even if it takes another $n$ steps to display it.
 
 **Redefinition (instantaneous information space).** Let $M_+ = M \setminus \{e\}$. Equip $M_+$ with a topology and assume that histories admit restrictions to initial segments. For a fixed organisation $\omega\in\mathcal O_\ast$, write $\widetilde\Gamma_\omega(a)$ for the dynamical trajectory induced by a sensation history $a$, i.e. $$ \widetilde\Gamma_\omega(a):= \big(\widetilde J_\ast(\Phi_\ast(\omega,a|_t))\big)_t, $$ where $a|_t$ denotes the initial segment of $a$ up to $t$. For each $\omega \in \mathcal O_\ast$, consider all continuous maps $f : M_+ \to Y$ into Hausdorff spaces $Y$ satisfying:
 
@@ -217,7 +217,7 @@ Therefore, every sensation history induces a well-defined information trajectory
 
 - $\widetilde\Gamma_\omega(a) = \widetilde\Gamma_\omega(b) \implies f(a) = f(b)$.
 
-The unconditional instantaneous information space at $\omega$ is the quotient $$ \mathcal I_{\ast,\omega}^0 := M_+ \bigg/ \bigcap_f \ker f, $$equipped with the quotient topology. This induces a canonical projection $p_\omega : M_+ \to \mathcal I_{\ast,\omega}^0$.
+The unconditional instantaneous information space at $\omega$ is the quotient $$ \mathcal I_{\omega}^0 := M_+ \bigg/ \bigcap_f \ker f, $$equipped with the quotient topology. This induces a canonical projection $p_\omega : M_+ \to \mathcal I_{\omega}^0$.
 
 ### 4.4 Markovianity!
 
@@ -259,7 +259,7 @@ We now state and prove the main result of this post. It states that trivial info
 To handle continuous-time systems (such as the ODE thermometer under uniform convergence) without demanding exact local equality of histories, we work with the fibre product monoid $$
 M \times_\tau M := \{(a, b) \in M^2 : \tau(a) = \tau(b)\}
 $$ and denote its fibres by $M_T := \tau^{-1}(T)$. Consider also the joint instantaneous information projection $$
-P \colon M_+ \longrightarrow \prod_{\omega \in \mathcal O_\ast} \mathcal I_{\ast,\omega}^0,
+P \colon M_+ \longrightarrow \prod_{\omega \in \mathcal O_\ast} \mathcal I_{\omega}^0,
 \qquad
 a \longmapsto (p_\omega(a))_{\omega \in \mathcal O_\ast}.
 $$
@@ -276,7 +276,7 @@ $$
 
 **Theorem (characterisation of mechanical systems).** Under the preceding assumption, the following are equivalent.
 
-- **(i)** The instantaneous information space is globally trivial, i.e. $|\mathcal I_{\ast,\omega}^0|=1$ for all $\omega\in \mathcal O_\ast$.
+- **(i)** The instantaneous information space is globally trivial, i.e. $|\mathcal I_{\omega}^0|=1$ for all $\omega\in \mathcal O_\ast$.
 
 - **(ii)** The system is entirely determined by $\tau$, i.e. for all $\omega\in\mathcal O_\ast$ and $a,b\in M$, $$\Phi_\ast(\omega,a)=\Phi_\ast(\omega,b)$$ whenever $\tau(a)=\tau(b)$.
 
@@ -311,15 +311,15 @@ $(iv) \Rightarrow (i)$. Finally, fix $\omega \in \mathcal O_\ast$ and let $a, b 
 = \widetilde J_\ast\!\big(\overline\Phi_\ast(\omega, \rho(t))\big)
 = \widetilde J_\ast\!\big(\overline\Phi_\ast(\omega, \pi_{\mathcal I_\ast}(b|_t))\big)
 = \widetilde\Gamma_\omega(b|_T)(t),
-$$so $\widetilde\Gamma_\omega(a|_T) = \widetilde\Gamma_\omega(b|_T)$. By the unique factorisation assumption on $\tau$, write $a = (a|_T)a'$ and $b = (b|_T)b'$ for some $a', b' \in M$. Now let $f : M_+ \to Y$ be any continuous map into a Hausdorff space $Y$ which is admissible according to the definition of $\mathcal I_{\ast,\omega}^0$. By right-extension invariance and determination by organisational trajectories, $$
+$$so $\widetilde\Gamma_\omega(a|_T) = \widetilde\Gamma_\omega(b|_T)$. By the unique factorisation assumption on $\tau$, write $a = (a|_T)a'$ and $b = (b|_T)b'$ for some $a', b' \in M$. Now let $f : M_+ \to Y$ be any continuous map into a Hausdorff space $Y$ which is admissible according to the definition of $\mathcal I_{\omega}^0$. By right-extension invariance and determination by organisational trajectories, $$
 f(a) = f(a|_T) = f(b|_T) = f(b).
-$$It follows that every admissible map $f$ is constant on $M_+$ and hence $|\mathcal I_{\ast,\omega}^0| = \big|M_+ / \bigcap_f \ker f\big| = 1$. $\square$
+$$It follows that every admissible map $f$ is constant on $M_+$ and hence $|\mathcal I_{\omega}^0| = \big|M_+ / \bigcap_f \ker f\big| = 1$. $\square$
 
 ## 6 Reconstruction of information
 
 This section should now justify the occurrence of this rather involved instantaneous information space, and inhowfar it is natural. We work in the setting of the previous section and denote by $a\vert{}_{[s,t]}$ the segments of some sensation sequence $a$. Through the joint instantaneous information projection $P$, any sensation sequence $a$ of time $T$ induces a trajectory $t \mapsto P(a\vert{}_{[t, T]})$ and a corresponding map $\widehat P(a)\colon [0, T) \rightarrow \operatorname{im} P$. This construction is compatible with concatenation: $$
 \widehat P(ab) = \widehat P(a)\widehat P(b).
-$$The reason is the invariance under right extensions of the maps defining $\mathcal I_{\ast,\omega}^0$. Therefore, these trajectories form a monoid $\mathcal H_\ast := \widehat P(M)$.
+$$The reason is the invariance under right extensions of the maps defining $\mathcal I_{\omega}^0$. Therefore, these trajectories form a monoid $\mathcal H_\ast := \widehat P(M)$.
 
 **Theorem (reconstruction of global information).** Let $D$ be a discriminator satisfying the regularity assumption of the previous section. For any two sensation histories $a, b \in M$ of equal time $T$, the following are equivalent:
 
@@ -334,7 +334,7 @@ $(i) \Rightarrow (ii)$. Assume $\widehat P(a) = \widehat P(b)$, and fix any $0 \
 r^\ast := \sup \bigl\{ r \in [0, L] : (u|_r, v|_r) \in U \bigr\}.
 $$This set is nonempty because $(e, e) \in U$, and by closure under increasing truncations (c), we have $(u|_{r^\ast}, v|_{r^\ast}) \in U$.
 
-Suppose for the sake of contradiction that $r^\ast < L$. Write $u = (u|_{r^\ast})u'$ and $v = (v|_{r^\ast})v'$ with $u', v' \in M_+$ of equal duration $L - r^\ast > 0$. By (i), we have $P(a|_{[s+r^\ast, T]}) = P(b|_{[s+r^\ast, T]})$. Because the maps defining $\mathcal I_{\ast,\omega}^0$ are invariant under right extensions, it follows that $$
+Suppose for the sake of contradiction that $r^\ast < L$. Write $u = (u|_{r^\ast})u'$ and $v = (v|_{r^\ast})v'$ with $u', v' \in M_+$ of equal duration $L - r^\ast > 0$. By (i), we have $P(a|_{[s+r^\ast, T]}) = P(b|_{[s+r^\ast, T]})$. Because the maps defining $\mathcal I_{\omega}^0$ are invariant under right extensions, it follows that $$
 P(u') = P(a|_{[s+r^\ast, t]}) = P(a|_{[s+r^\ast, T]}) = P(b|_{[s+r^\ast, T]}) = P(b|_{[s+r^\ast, t]}) = P(v').
 $$By locality (b), there exists $\varepsilon \in (0, L - r^\ast]$ such that $(u'|_\varepsilon, v'|_\varepsilon) \in U$. Since $U$ is a submonoid, $$
 (u|_{r^\ast + \varepsilon}, v|_{r^\ast + \varepsilon})
@@ -345,7 +345,7 @@ $$
 
 $(ii) \Rightarrow (i)$. Assume (ii), and fix $r \in [0, T)$ and $\omega \in \mathcal O_\ast$. For every $u \in (0, T - r]$, condition (ii) yields $\pi_{\mathcal I_\ast}(a|_{[r, r+u]}) = \pi_{\mathcal I_\ast}(b|_{[r, r+u]})$, so $$
 \Phi_\ast(\omega, a|_{[r, r+u]}) = \Phi_\ast(\omega, b|_{[r, r+u]}).
-$$Applying $\widetilde J_\ast$ gives $\widetilde\Gamma_\omega(a|_{[r,T]}) = \widetilde\Gamma_\omega(b|_{[r,T]})$. By the definition of the instantaneous information space, the trajectories $\widetilde\Gamma_\omega$ determine the test functions of $\mathcal I_{\ast,\omega}^0$, and a fortiori $p_\omega(a|_{[r,T]}) = p_\omega(b|_{[r,T]})$. It follows directly that $\widehat P(a) = \widehat P(b)$. $\square$
+$$Applying $\widetilde J_\ast$ gives $\widetilde\Gamma_\omega(a|_{[r,T]}) = \widetilde\Gamma_\omega(b|_{[r,T]})$. By the definition of the instantaneous information space, the trajectories $\widetilde\Gamma_\omega$ determine the test functions of $\mathcal I_{\omega}^0$, and a fortiori $p_\omega(a|_{[r,T]}) = p_\omega(b|_{[r,T]})$. It follows directly that $\widehat P(a) = \widehat P(b)$. $\square$
 
 **Consequence.** There exists a unique surjective monoid homomorphism $\rho : \mathcal H_\ast \to \mathcal I_\ast$ such that $$
 \pi_{\mathcal I_\ast} = \rho \circ \widehat P.
@@ -353,7 +353,7 @@ $$ This yields a canonical factorisation $M \overset{\widehat P}{\rightarrow} \m
 
 *Proof.* If $\widehat P(a) = \widehat P(b)$, then their domains coincide, so $\tau(a) = \tau(b) = T$. Applying (i) $\implies$ (ii) with $s = 0$ and $t = T$ yields $\pi_{\mathcal I_\ast}(a) = \pi_{\mathcal I_\ast}(b)$. Thus $\ker \widehat P \subseteq \ker \pi_{\mathcal I_\ast}$. Since $\widehat P : M \to \mathcal H_\ast$ and $\pi_{\mathcal I_\ast} : M \to \mathcal I_\ast$ are surjective monoid homomorphisms, there exists a unique surjective monoid homomorphism $\rho : \mathcal H_\ast \to \mathcal I_\ast$ satisfying $\pi_{\mathcal I_\ast} = \rho \circ \widehat P$. $\square$
 
-**Remark.** In particular, the theorem in the preceding section follows as a special case. If every instantaneous information space $\mathcal I_{\ast,\omega}^0$ is trivial, there is exactly one information sensation sequence of each time, so $\mathcal H_\ast \cong \mathbb R_{\ge 0}$, and the canonical factorisation reduces to $M\overset{\tau}{\rightarrow}\mathbb R_{\ge 0} \overset{\rho}{\rightarrow} \mathcal I_\ast.$
+**Remark.** In particular, the theorem in the preceding section follows as a special case. If every instantaneous information space $\mathcal I_{\omega}^0$ is trivial, there is exactly one information sensation sequence of each time, so $\mathcal H_\ast \cong \mathbb R_{\ge 0}$, and the canonical factorisation reduces to $M\overset{\tau}{\rightarrow}\mathbb R_{\ge 0} \overset{\rho}{\rightarrow} \mathcal I_\ast.$
 
 **Corollary (canonical temporal refinement).** The congruence $\ker \widehat P$ is the largest duration-preserving monoid congruence $R$ on $M$ satisfying:
 
@@ -378,7 +378,7 @@ The quick observation behind all of them is this: if the physical dynamics thems
 
 This holds regardless of the specified desirability preorder.
 
-Let's revisit the five examples. In every one, the gluing assumption from Section 5 holds almost trivially: just take $\mathscr U = \{M \times_\tau M\}$. Separation holds because the dynamics only depend on $\tau$, and both locality and closure under increasing truncations are immediate. So in all five cases, $\mathcal I_{\ast,\omega}^0 \cong \{\ast\}$ everywhere and $\mathcal H_\ast \cong \mathbb R_{\ge 0}$ (or $\mathbb N_0$ in discrete time).
+Let's revisit the five examples. In every one, the gluing assumption from Section 5 holds almost trivially: just take $\mathscr U = \{M \times_\tau M\}$. Separation holds because the dynamics only depend on $\tau$, and both locality and closure under increasing truncations are immediate. So in all five cases, $\mathcal I_{\omega}^0 \cong \{\ast\}$ everywhere and $\mathcal H_\ast \cong \mathbb R_{\ge 0}$ (or $\mathbb N_0$ in discrete time).
 
 #### 7.1.1 A rock
 
@@ -419,13 +419,13 @@ L_a(\mu) = \mathbb E_{\Theta \sim \mu,\, Z \sim a}\!\left[\ell(\Theta, Z)\right]
 $$assuming all expectations and updates are well-defined.
 
 With respect to the map $\widetilde J_\ast$, two weight distributions $\mu$ and $\nu$ are identified precisely when they produce the same expected losses $L_s$ along every sensation sequence $s \in M$. Because $M$ is a discrete-time free monoid, no continuity assumption is needed, and the instantaneous information space consists of the **families of instantaneous organisations resulting from a single update step**. $$
-\mathcal I_{\ast,\mu}^0 \cong \left\{\widetilde J_\ast(T_a(\mu)) : a \in \mathcal P(\mathcal Z)\right\}.
+\mathcal I_{\mu}^0 \cong \left\{\widetilde J_\ast(T_a(\mu)) : a \in \mathcal P(\mathcal Z)\right\}.
 $$
 To make this concrete, take a fully connected ReLU network with $L \ge 1$ hidden layers of width $m$, a scalar linear output, no biases, and all weights set to $1$ at $\theta_0$. Let $\mathcal Z = \{z_i = (e_i, 0) : 1 \le i \le d\}$ (where $e_i$ are the standard basis vectors), use half-squared loss, and set the step size to $\alpha = 1/(2m^{2L-1})$. A step on $z_i$ halves column $i$ of the first weight matrix along with all output weights, and multiplies every intermediate matrix by $1 - 1/(2m)$. If we put $$
 C = \frac{m^L}{2}\left(1 - \frac{1}{2m}\right)^{L-1},
 $$ we get $$
 L_{\delta_{z_i}}\!\big(T_a(\delta_{\theta_0})\big) = \frac{C^2}{8}\big(4 - 3a(\{z_i\})\big).
-$$ Since these losses recover every coordinate $a(\{z_i\})$, we obtain $\mathcal I_{\ast,\delta_{\theta_0}}^0 \cong \Delta^{d-1}$.
+$$ Since these losses recover every coordinate $a(\{z_i\})$, we obtain $\mathcal I_{\delta_{\theta_0}}^0 \cong \Delta^{d-1}$.
 
 ### 7.3 A neural network under empirical gradient descent
 
@@ -436,10 +436,10 @@ T_a(\theta, \eta) = \left(\theta - \alpha \nabla_\theta L_{\eta a}(\theta),\, \e
 $$ for each $a \in \mathcal Z$, ordered by minimising $L_s(\theta)$ over $s \in \mathcal Z^\ast$.
 
 Just as before, $\widetilde J_\ast$ identifies $(\theta, \eta)$ and $(\theta', \eta')$ precisely when they yield the same empirical-loss profiles along every sensation sequence $s \in \mathcal Z^\ast$. Since $M = \mathcal Z^\ast$ is discrete, no continuity assumption is needed, and $$
-\mathcal I_{\ast,(\theta,\eta)}^0 \cong \left\{\widetilde J_\ast(T_a(\theta, \eta)) : a \in \mathcal Z\right\}.
+\mathcal I_{(\theta,\eta)}^0 \cong \left\{\widetilde J_\ast(T_a(\theta, \eta)) : a \in \mathcal Z\right\}.
 $$Again, the system is Markovian with respect to $\widetilde J_\ast$ under the unmodified empirical-loss preorder.
 
-For the same ReLU network starting from $(\theta_0, e)$, the first update on $z_i$ predicts $C/2$ at $e_i$ and $C$ at every other basis vector. Hence $\mathcal I_{\ast,(\theta_0, e)}^0 \cong \{1, \ldots, d\}$—precisely the $d$ vertices of the simplex $\Delta^{d-1}$ from Section 7.2.
+For the same ReLU network starting from $(\theta_0, e)$, the first update on $z_i$ predicts $C/2$ at $e_i$ and $C$ at every other basis vector. Hence $\mathcal I_{(\theta_0, e)}^0 \cong \{1, \ldots, d\}$—precisely the $d$ vertices of the simplex $\Delta^{d-1}$ from Section 7.2.
 
 ### 7.4 Where I'm still stumped
 
