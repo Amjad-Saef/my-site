@@ -196,11 +196,11 @@ $$The *space of instantaneous organisations* is its image, $\mathcal O_\ast^0 :=
 
 ### 4.3 Instantaneous information – revisited
 
-To capture future-step evolution under $\Phi_\ast$ as well, we define the dynamical observation map $$
+To account for the evolution of organisations under $\Phi_\ast$, we define the map $$
 \widetilde J_\ast : \mathcal O_\ast \longrightarrow \prod_{a \in M} \mathcal O_\ast^0,
 \qquad
 \omega \longmapsto \big(J_\ast(\Phi_\ast(\omega, a))\big)_{a \in M},
-$$which sends each organisation to its full future desirability profile under every continuation $a \in M$.
+$$which associates each organisation with the family of instantaneous organisations arising under all possible sensation sequences.
 
 **Assumption.** Suppose that we can associate with each sensation sequence a measure of force (or time), i.e. a surjective homomorphism\
 $$ \tau \colon M\rightarrow[0,\infty). $$We further assume that we can invert each decomposition $\tau(a)=s+t$ uniquely as $a = bc$, for $a,b,c\in M$, where $\tau(b)=s$ and $\tau(c)=t.$ This in particular implies that $\tau(a) = 0$ if and only if $a$ is the identity.
