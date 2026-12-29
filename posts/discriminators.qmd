@@ -421,7 +421,6 @@ $$assuming all expectations and updates are well-defined.
 With respect to the map $\widetilde J_\ast$, two weight distributions $\mu$ and $\nu$ are identified precisely when they produce the same expected losses $L_s$ along every sensation sequence $s \in M$. Because $M$ is a discrete-time free monoid, no continuity assumption is needed, and the instantaneous information space consists of the **families of instantaneous organisations resulting from a single update step**. $$
 \mathcal I_{\ast,\mu}^0 \cong \left\{\widetilde J_\ast(T_a(\mu)) : a \in \mathcal P(\mathcal Z)\right\}.
 $$
-
 To make this concrete, take a fully connected ReLU network with $L \ge 1$ hidden layers of width $m$, a scalar linear output, no biases, and all weights set to $1$ at $\theta_0$. Let $\mathcal Z = \{z_i = (e_i, 0) : 1 \le i \le d\}$ (where $e_i$ are the standard basis vectors), use half-squared loss, and set the step size to $\alpha = 1/(2m^{2L-1})$. A step on $z_i$ halves column $i$ of the first weight matrix along with all output weights, and multiplies every intermediate matrix by $1 - 1/(2m)$. If we put $$
 C = \frac{m^L}{2}\left(1 - \frac{1}{2m}\right)^{L-1},
 $$ we get $$
