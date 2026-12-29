@@ -135,7 +135,7 @@ So I started investigating: *what goes wrong here*? There should be a condition 
 
 After some thinking, I suspected that this is because the current specification of its organisation is **not exhaustive**. That means that – although there is information that is sufficient to describe the update step under the gradient descent algorithm – the organisation itself does not contain all necessary information.
 
-In my conception of the kind of system I want to study, the current state of the system determines entirely how it reacts across a future sequence. This does not directly imply determinism, since organisational states themselves could be probability distributions, but a kind of **Markovianity assumption**.
+In my conception of the kind of system I want to study, the current state of the system determines entirely how it reacts across a sensation sequence. This does not directly imply determinism, since organisational states themselves could be probability distributions, but a kind of **Markovianity assumption**.
 
 So the global organisational state is not encoded through some mysterious sequence of possible future states, but through a current state which encodes all information about how it would evolve through different sensations. This might at first sound like a tautologous reformulation, but the difference in the latter definition, the sequence of current states provides instructions to reconstruct the possible trajectories.
 
@@ -262,7 +262,7 @@ $$with inverse $\omega \mapsto \Phi_\ast(\omega, -)$. By the preceding lemma, co
 $$Thus, Markovianity is equivalent to $\widetilde J_\ast^\sharp$ being injective on $\operatorname{ev}_e^{-1}(\mathcal R_t(\omega))$ for every $\omega$ and $t$. In essence, a discriminator is Markovian if and only if there is a canonical bijection $$
 \widetilde J_\ast(\mathcal R_t(\omega)) \cong
 \{f\in\operatorname{Hom}_M(M,\mathcal O_\ast):f(e)\in\mathcal R_t(\omega)\},
-$$meaning that, given an initial organisation and the time that passed, each reachable dynamical observation uniquely determines a function mapping future sensation sequences to organisations – exactly what the intuition was!
+$$meaning that, given an initial organisation and the time that passed, each reachable dynamical observation uniquely determines a function mapping sensation sequences to organisations – exactly what the intuition was!
 :::
 
 ## 5. Characterisation of mechanical systems
@@ -431,7 +431,7 @@ $$for each $a \in \mathcal P(\mathcal Z)$. We order organisations by minimising 
 L_a(\mu) = \mathbb E_{\Theta \sim \mu,\, Z \sim a}\!\left[\ell(\Theta, Z)\right],
 $$assuming all expectations and updates are well-defined.
 
-With respect to the map $\widetilde J_\ast$, two weight distributions $\mu$ and $\nu$ are identified precisely when they produce the same expected losses $L_s$ along every future sequence $s \in M$. Because $M$ is a discrete-time free monoid, no continuity assumption is needed, and the instantaneous information space simply reads off the next-step profiles: $$
+With respect to the map $\widetilde J_\ast$, two weight distributions $\mu$ and $\nu$ are identified precisely when they produce the same expected losses $L_s$ along every sensation sequence $s \in M$. Because $M$ is a discrete-time free monoid, no continuity assumption is needed, and the instantaneous information space simply reads off the next-step profiles: $$
 \mathcal I_{\ast,\mu}^0 \cong \left\{\widetilde J_\ast(T_a(\mu)) : a \in \mathcal P(\mathcal Z)\right\}.
 $$In particular, the system is automatically Markovian with respect to $\widetilde J_\ast$ under the unmodified expected-loss preorder.
 
@@ -449,7 +449,7 @@ $$ with $L_e(\theta) = 0$ by convention. Keeping the accumulated training data i
 T_a(\theta, \eta) = \left(\theta - \alpha \nabla_\theta L_{\eta a}(\theta),\, \eta a\right)
 $$ for each $a \in \mathcal Z$, ordered by minimising $L_s(\theta)$ over $s \in \mathcal Z^\ast$.
 
-Just as before, $\widetilde J_\ast$ identifies $(\theta, \eta)$ and $(\theta', \eta')$ precisely when they yield the same empirical-loss profiles along every future sequence $s \in \mathcal Z^\ast$. Since $M = \mathcal Z^\ast$ is discrete, no continuity assumption is needed, and $$
+Just as before, $\widetilde J_\ast$ identifies $(\theta, \eta)$ and $(\theta', \eta')$ precisely when they yield the same empirical-loss profiles along every sensation sequence $s \in \mathcal Z^\ast$. Since $M = \mathcal Z^\ast$ is discrete, no continuity assumption is needed, and $$
 \mathcal I_{\ast,(\theta,\eta)}^0 \cong \left\{\widetilde J_\ast(T_a(\theta, \eta)) : a \in \mathcal Z\right\}.
 $$Again, the system is Markovian with respect to $\widetilde J_\ast$ under the unmodified empirical-loss preorder.
 
