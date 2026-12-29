@@ -252,19 +252,6 @@ Now recall that $R_\ast = \bigcap_{R \in \mathfrak M_{\mathcal O}} R$. For each 
 \Phi_R(q_R(\omega), a) = q_R(\Phi_\ast(\omega, a)) \sim_s^R q_R(\Phi_\ast(\omega', a)) = \Phi_R(q_R(\omega'), a)
 $$for all $a, s \in M$. This means $q_R(\omega) \equiv_R q_R(\omega')$, and therefore $q_R(\omega) = q_R(\omega')$. Since this holds for every $R \in \mathfrak M_{\mathcal O}$, choosing representatives $\omega = [x]_{R_\ast}$ and $\omega' = [x']_{R_\ast}$ gives $(x, x') \in R$ for every maximal $R$, so $(x, x') \in R_\ast$ and thus $\omega = \omega'$. $\square$
 
-::: {.content-hidden when-format="html"}
-**Consequence.** This might seem like a kind of abstract, trivial property so I would like to elaborate on its interpretation. Let $\operatorname{Hom}_M(M, \mathcal O_\ast)$ denote the set of morphisms from $M$ to $\mathcal O_\ast$, i.e. maps $f : M \to \mathcal O_\ast$ which satisfy $f(ab) = \Phi_\ast(f(a), b)$ for all $a, b \in M$. Evaluation at the identity $e \in M$ yields a canonical bijection$$
-\operatorname{ev}_e : \operatorname{Hom}_M(M, \mathcal O_\ast) \overset{\sim}{\rightarrow} \mathcal O_\ast
-$$with inverse $\omega \mapsto \Phi_\ast(\omega, -)$. By the preceding lemma, composing with $\widetilde J_\ast$ gives a canonical bijection $$
-\widetilde J_\ast^\sharp=\widetilde J_\ast\circ\operatorname{ev}_e:
-\operatorname{Hom}_M(M,\mathcal O_\ast)
-\overset{\sim}{\longrightarrow}\operatorname{im}\widetilde J_\ast.
-$$Thus, Markovianity is equivalent to $\widetilde J_\ast^\sharp$ being injective on $\operatorname{ev}_e^{-1}(\mathcal R_t(\omega))$ for every $\omega$ and $t$. In essence, a discriminator is Markovian if and only if there is a canonical bijection $$
-\widetilde J_\ast(\mathcal R_t(\omega)) \cong
-\{f\in\operatorname{Hom}_M(M,\mathcal O_\ast):f(e)\in\mathcal R_t(\omega)\},
-$$meaning that, given an initial organisation and the time that passed, each reachable dynamical observation uniquely determines a function mapping sensation sequences to organisations – exactly what the intuition was!
-:::
-
 ## 5. Characterisation of mechanical systems
 
 We now state and prove the main result of this post. It states that trivial information spaces are, under some topological assumptions, equivalent to a system determined by only one linear variable. This is in my opinion really nice, since it directly characterises systems like clocks.
