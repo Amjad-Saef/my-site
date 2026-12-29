@@ -290,8 +290,8 @@ P(u&#39;) = P(a|_{[s+r^\ast, t]}) = P(a|_{[s+r^\ast, T]}) = P(b|_{[s+r^\ast, T]}
 <li><p>A system can be chaotic, infinite-dimensional, or carry out arbitrarily deep computations and still be mechanical.</p></li>
 <li><p>It can strictly improve its organisation under every nonempty sensation sequence and still be mechanical.</p></li>
 </ul>
-<p>The quick observation behind all of them is this: if the physical dynamics themselves only depend on elapsed time—that is, <span class="math inline">\(\Phi(x, a) = T_{\tau(a)}(x)\)</span> for some one-parameter semigroup <span class="math inline">\((T_t)_{t \ge 0}\)</span> on <span class="math inline">\(X\)</span>—then the organisational dynamics have to factor through time as well.</p>
-<p>This holds <strong>no matter what teleology we pick</strong>. You can be as clever as you like about specifying desirable reorganisations, and it still won’t turn such a system into a nonmechanical discriminator.</p>
+<p>The quick observation behind all of them is this: if the physical dynamics themselves only depend on elapsed time (that is, <span class="math inline">\(\Phi(x, a) = T_{\tau(a)}(x)\)</span> for some one-parameter semigroup <span class="math inline">\((T_t)_{t \ge 0}\)</span> on <span class="math inline">\(X\)</span>) then the organisational dynamics have to factor through time as well.</p>
+<p>This holds regardless of the specified desirability preorder.</p>
 <p>Let’s revisit the five examples. In every one, the gluing assumption from Section 5 holds almost trivially: just take <span class="math inline">\(\mathscr U = \{M \times_\tau M\}\)</span>. Separation holds because the dynamics only depend on <span class="math inline">\(\tau\)</span>, and both locality and closure under increasing truncations are immediate. So in all five cases, <span class="math inline">\(\mathcal I_{\ast,\omega}^0 \cong \{\ast\}\)</span> everywhere and <span class="math inline">\(\mathcal H_\ast \cong \mathbb R_{\ge 0}\)</span> (or <span class="math inline">\(\mathbb N_0\)</span> in discrete time).</p>
 <h4 id="a-rock">7.1.1 A rock</h4>
 <p>Take a rock of mass <span class="math inline">\(m\)</span> falling in a constant gravitational field <span class="math inline">\(g \in \mathbb R^3\)</span>. With state <span class="math inline">\((q, v) \in \mathbb R^6\)</span>, its dynamics are <span class="math display">\[
@@ -306,7 +306,6 @@ T_t(q, v) = \left(q + tv + \tfrac12 t^2 g,\ v + tg\right).
 <h4 id="a-clock">7.1.4 A clock</h4>
 <p>I think at this point, the example should be clear.</p>
 <h4 id="an-automated-theorem-prover">7.1.5 An automated theorem prover</h4>
-<p>This one is probably the most interesting example..</p>
 <p>We investigate a deterministic automated theorem prover running on a fixed set of axioms and a single conjecture. Let <span class="math inline">\(X\)</span> be its space of configurations and <span class="math inline">\(F \colon X \to X\)</span> a single computation step (fixing terminal states). Measuring time in steps gives <span class="math inline">\(\Phi(x, a) = F^{\tau(a)}(x)\)</span>.</p>
 <p>Give it the goal of finding a valid proof. As long as it can possibly succeed from some starting configuration, it’s a discriminator. However, the information space is trivial.</p>
 <p>At first glance, this might look undesirable, since a theorem prover is obviously doing real computation. The catch is that doing a computation isn’t the same as discriminating between incoming sensations. Once it starts, a closed theorem prover is purely determined by the time that passed and the memory of previously derived statements.</p>
