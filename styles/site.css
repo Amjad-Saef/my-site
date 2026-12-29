@@ -449,11 +449,7 @@ body:has(.story) .skip:focus {
     font-size:.8rem
   }
 
-  body:has(.story, #blog) .page-label {
-    font-size:1.4rem
-  }
-
-  body:has(.story, #blog) nav a {
+  body:has(.story, #blog) main nav a {
     font-size:.768rem
   }
 
