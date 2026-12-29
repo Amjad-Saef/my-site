@@ -387,9 +387,9 @@ We now come back to the examples from Section 2 and the objection that "with the
 
 - It can strictly improve its organisation under every nonempty sensation sequence and still be mechanical.
 
-The quick observation behind all of them is this: if the physical dynamics themselves only depend on elapsed time—that is, $\Phi(x, a) = T_{\tau(a)}(x)$ for some one-parameter semigroup $(T_t)_{t \ge 0}$ on $X$—then the organisational dynamics have to factor through time as well.
+The quick observation behind all of them is this: if the physical dynamics themselves only depend on elapsed time (that is, $\Phi(x, a) = T_{\tau(a)}(x)$ for some one-parameter semigroup $(T_t)_{t \ge 0}$ on $X$) then the organisational dynamics have to factor through time as well.
 
-This holds **no matter what teleology we pick**. You can be as clever as you like about specifying desirable reorganisations, and it still won't turn such a system into a nonmechanical discriminator.
+This holds regardless of the specified desirability preorder.
 
 Let's revisit the five examples. In every one, the gluing assumption from Section 5 holds almost trivially: just take $\mathscr U = \{M \times_\tau M\}$. Separation holds because the dynamics only depend on $\tau$, and both locality and closure under increasing truncations are immediate. So in all five cases, $\mathcal I_{\ast,\omega}^0 \cong \{\ast\}$ everywhere and $\mathcal H_\ast \cong \mathbb R_{\ge 0}$ (or $\mathbb N_0$ in discrete time).
 
@@ -416,8 +416,6 @@ We get a little bit more abstruse. We look at noninteracting ions diffusing in a
 I think at this point, the example should be clear.
 
 #### 7.1.5 An automated theorem prover
-
-This one is probably the most interesting example..
 
 We investigate a deterministic automated theorem prover running on a fixed set of axioms and a single conjecture. Let $X$ be its space of configurations and $F \colon X \to X$ a single computation step (fixing terminal states). Measuring time in steps gives $\Phi(x, a) = F^{\tau(a)}(x)$.
 
