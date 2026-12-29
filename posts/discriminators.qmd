@@ -417,13 +417,11 @@ I think at this point, the example should be clear.
 
 #### 7.1.5 An automated theorem prover
 
-We investigate a deterministic automated theorem prover running on a fixed set of axioms and a single conjecture. Let $X$ be its space of configurations and $F \colon X \to X$ a single computation step (fixing terminal states). Measuring time in steps gives $\Phi(x, a) = F^{\tau(a)}(x)$.
+The most interesting example is that of a deterministic automated theorem prover that seeks to derive a sentence from a set of axioms. Let $X$ be its space of configurations and $F \colon X \to X$ a single computation step. Measuring time in steps gives $\Phi(x, a) = F^{\tau(a)}(x)$.
 
-Give it the goal of finding a valid proof. As long as it can possibly succeed from some starting configuration, it's a discriminator. However, the information space is trivial.
+There's a variety of teleologies to choose here, but we choose the simplest one: Reorganise into a state which constitutes a proof of the desired statement. Assuming that the sentence is indeed provable, this is a discriminator -- with trivial instantaneous information.
 
-At first glance, this might look undesirable, since a theorem prover is obviously doing real computation. The catch is that doing a computation isn't the same as discriminating between incoming sensations. Once it starts, a closed theorem prover is purely determined by the time that passed and the memory of previously derived statements.
-
-If it were to receive new axioms, conjectures, or hints in an online fashion – with the possibility of changing the derivation trajectory – the story would be a different one..
+The reason is that a mechanical theorem prover is purely determined by the time that passed, given sufficient memory. If it could possibly alter the derivation trajectory due to arising cues, it would not be characterised as purely mechanical anymore.
 
 ### 7.2 A neural network under stochastic gradient descent
 
